@@ -21,6 +21,7 @@ import { supabase, isSupabaseConfigured } from '../../lib/supabase';
 import { formatDate } from '../../lib/utils';
 import { toast } from 'sonner';
 import LightboxModal, { isPdfUrl } from '../../components/certifications/LightboxModal';
+import { getCertificateTheme } from '../../components/certifications/CertificateFolderCard';
 
 export default function AdminCertificationsPage() {
   const { certifications, refreshCertifications, setCertifications } = useData();
@@ -215,59 +216,68 @@ export default function AdminCertificationsPage() {
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {certifications.map((cert) => {
           const isPdf = isPdfUrl(cert.image_url);
+          const theme = getCertificateTheme(cert.title, cert.issuing_organization);
           return (
             <div
               key={cert.id}
-              className="bg-white rounded-2xl border border-brand-border overflow-hidden shadow-subtle hover:shadow-card transition-all flex flex-col justify-between"
+              className="bg-white rounded-3xl border border-brand-border overflow-hidden shadow-subtle hover:shadow-card transition-all flex flex-col justify-between"
             >
               <div>
-                <div 
-                  onClick={() => setPreviewCert(cert)}
-                  className="relative h-48 bg-slate-50 p-4 border-b border-brand-border flex items-center justify-center cursor-pointer group"
+                {/* Clickable Folder Cover opening directly in new tab */}
+                <a
+                  href={cert.image_url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="block relative h-52 p-3.5 border-b border-brand-border bg-slate-50/70 group"
+                  title="Open official PDF in new tab"
                 >
-                  {isPdf ? (
-                    <div className="w-full h-full bg-white rounded-xl border border-slate-200 p-3 shadow-2xs flex flex-col justify-between group-hover:border-red-200 transition-colors">
-                      <div className="flex items-center justify-between">
-                        <span className="px-2 py-0.5 rounded text-[10px] font-bold uppercase bg-red-50 text-red-600 border border-red-200 flex items-center gap-1">
-                          <FileText className="w-3 h-3 text-red-600" />
-                          <span>PDF</span>
-                        </span>
-                        <span className="text-[10px] font-mono text-slate-400">Doc</span>
-                      </div>
-                      <div className="text-center py-1">
-                        <div className="w-9 h-9 rounded-xl bg-red-50 text-red-600 border border-red-100 mx-auto flex items-center justify-center group-hover:scale-110 transition-transform">
-                          <FileCheck className="w-5 h-5" />
-                        </div>
-                        <p className="text-xs font-bold text-brand-navy truncate mt-1">
-                          {cert.title}
-                        </p>
-                      </div>
-                      <div className="text-[10px] text-center text-brand-blue font-semibold">
-                        Click to Open PDF &rarr;
-                      </div>
+                  <div className={`w-full h-full rounded-2xl border-2 border-slate-200/90 shadow-2xs p-3.5 flex flex-col justify-between relative overflow-hidden ${theme.folderBg}`}>
+                    <div className="flex items-center justify-between">
+                      <span className={`px-2 py-0.5 rounded text-[10px] font-black uppercase tracking-wider border ${theme.badgeBg}`}>
+                        {theme.tag}
+                      </span>
+                      <span className="text-[10px] font-mono text-slate-500 bg-white/80 px-2 py-0.5 rounded border border-slate-200 flex items-center gap-1">
+                        <ExternalLink className="w-2.5 h-2.5 text-brand-blue" />
+                        <span>PDF</span>
+                      </span>
                     </div>
-                  ) : (
-                    <img
-                      src={cert.image_url}
-                      alt={cert.title}
-                      className="max-h-full max-w-full object-contain rounded"
-                    />
-                  )}
 
-                  <div className="absolute inset-0 bg-brand-navy/30 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center pointer-events-none">
-                    <span className="bg-brand-navy/90 text-white text-[11px] font-semibold px-3 py-1.5 rounded-lg flex items-center gap-1.5 shadow">
-                      <ZoomIn className="w-3.5 h-3.5" />
-                      <span>{isPdf ? 'View Complete PDF' : 'Enlarge Preview'}</span>
+                    <div className="text-center py-1">
+                      <h3 className={`text-3xl font-black tracking-tight bg-gradient-to-r ${theme.accentColor} bg-clip-text text-transparent`}>
+                        {theme.acronym}
+                      </h3>
+                      <p className="text-[11px] font-bold text-brand-navy truncate mt-0.5">
+                        {cert.title}
+                      </p>
+                      <p className="text-[10px] text-brand-muted truncate">
+                        {cert.issuing_organization}
+                      </p>
+                    </div>
+
+                    <div className="pt-1.5 border-t border-slate-200/70 flex items-center justify-between text-[10px] font-mono text-slate-500">
+                      <span className="truncate max-w-[130px]">{cert.certificate_number || 'Accredited Record'}</span>
+                      <span className="text-brand-blue font-sans font-bold flex items-center gap-0.5">
+                        <span>Open &rarr;</span>
+                      </span>
+                    </div>
+                  </div>
+
+                  {/* Hover Overlay */}
+                  <div className="absolute inset-0 bg-brand-navy/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center p-3 backdrop-blur-[1px]">
+                    <span className="bg-white text-brand-navy text-xs font-bold px-3.5 py-2 rounded-xl flex items-center gap-1.5 shadow-md">
+                      <ExternalLink className="w-3.5 h-3.5 text-brand-blue" />
+                      <span>Open {theme.acronym} in New Tab</span>
                     </span>
                   </div>
 
                   <button
                     type="button"
                     onClick={(e) => {
+                      e.preventDefault();
                       e.stopPropagation();
                       handleTogglePublish(cert);
                     }}
-                    className={`absolute top-3 right-3 px-2 py-0.5 rounded-full text-[10px] font-bold shadow-xs flex items-center gap-1 z-10 ${
+                    className={`absolute top-5 right-5 px-2.5 py-0.5 rounded-full text-[10px] font-bold shadow-xs flex items-center gap-1 z-10 ${
                       cert.is_published !== false
                         ? 'bg-emerald-100 text-emerald-800'
                         : 'bg-slate-200 text-slate-700'
@@ -276,7 +286,7 @@ export default function AdminCertificationsPage() {
                     {cert.is_published !== false ? <Eye className="w-3 h-3" /> : <EyeOff className="w-3 h-3" />}
                     <span>{cert.is_published !== false ? 'Published' : 'Hidden'}</span>
                   </button>
-                </div>
+                </a>
 
                 <div className="p-5 space-y-2">
                   <span className="text-[11px] font-bold uppercase tracking-wider text-brand-blue block">
@@ -298,14 +308,25 @@ export default function AdminCertificationsPage() {
               </div>
 
               <div className="p-4 border-t border-brand-border/60 bg-brand-bg/40 flex items-center justify-between">
-                <button
-                  type="button"
-                  onClick={() => setPreviewCert(cert)}
-                  className="inline-flex items-center gap-1.5 text-xs text-brand-blue font-semibold hover:underline"
-                >
-                  <Eye className="w-3.5 h-3.5" />
-                  <span>Preview</span>
-                </button>
+                <div className="flex items-center gap-2">
+                  <a
+                    href={cert.image_url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 text-xs text-brand-blue font-bold hover:underline"
+                  >
+                    <ExternalLink className="w-3.5 h-3.5" />
+                    <span>Open Tab</span>
+                  </a>
+                  <span className="text-slate-300">|</span>
+                  <button
+                    type="button"
+                    onClick={() => setPreviewCert(cert)}
+                    className="text-xs text-slate-600 hover:text-brand-navy"
+                  >
+                    Preview
+                  </button>
+                </div>
                 <div className="flex items-center gap-1">
                   <button
                     onClick={() => openEditModal(cert)}
