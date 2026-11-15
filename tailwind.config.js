@@ -14,7 +14,7 @@ export default {
           blue: "#2563EB",
           blueLight: "#3B82F6",
           blueDark: "#1D4ED8",
-          bg: "#F5F7FA",
+          bg: "#C8C5CB",
           surface: "#FFFFFF",
           text: "#182230",
           muted: "#667085",

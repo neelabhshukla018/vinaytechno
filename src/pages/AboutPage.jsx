@@ -23,7 +23,7 @@ export default function AboutPage() {
   const { companyProfile } = useData();
 
   return (
-    <div className="bg-white">
+    <div className="bg-brand-bg">
       {/* Page Header */}
       <section className="relative py-20 bg-brand-navy text-white overflow-hidden border-b border-brand-border">
         <div className="absolute inset-0 bg-tech-grid opacity-20 pointer-events-none" />
@@ -43,7 +43,7 @@ export default function AboutPage() {
       </section>
 
       {/* A. Company Overview */}
-      <section className="py-20 bg-white border-b border-brand-border">
+      <section className="py-20 bg-brand-bg border-b border-brand-border">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             <div className="lg:col-span-7 space-y-6">
@@ -197,7 +197,7 @@ export default function AboutPage() {
       </section>
 
       {/* C. Quality Management & D. Competitive Pricing */}
-      <section className="py-20 bg-white border-b border-brand-border">
+      <section className="py-20 bg-brand-bg border-b border-brand-border">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
             
@@ -334,7 +334,7 @@ export default function AboutPage() {
       </section>
 
       {/* CTA Strip */}
-      <section className="py-14 bg-white">
+      <section className="py-14 bg-brand-bg">
         <div className="max-w-5xl mx-auto px-4 text-center space-y-5">
           <h3 className="text-2xl font-bold text-brand-navy">
             Equip Your Technical Institute With Certified Standards

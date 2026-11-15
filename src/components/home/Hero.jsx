@@ -6,7 +6,7 @@ import RotatingHeadline from '../ui/RotatingHeadline';
 
 export default function Hero() {
   return (
-    <section className="relative overflow-hidden bg-white border-b border-brand-border pt-8 pb-16 lg:pt-16 lg:pb-24">
+    <section className="relative overflow-hidden bg-brand-bg border-b border-brand-border pt-8 pb-16 lg:pt-16 lg:pb-24">
       {/* Background subtle technical grid */}
       <div className="absolute inset-0 bg-tech-grid opacity-60 pointer-events-none" />
 

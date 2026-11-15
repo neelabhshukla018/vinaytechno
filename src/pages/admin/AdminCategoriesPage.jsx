@@ -278,7 +278,7 @@ export default function AdminCategoriesPage() {
                   placeholder="electrical-lab-equipment"
                   value={formData.slug}
                   onChange={(e) => setFormData({ ...formData, slug: slugify(e.target.value) })}
-                  className="w-full px-3.5 py-2 text-xs font-mono rounded-xl skeuo-input bg-brand-bg text-slate-700"
+                  className="w-full px-3.5 py-2 text-xs font-mono rounded-xl skeuo-input bg-slate-50 text-slate-700"
                 />
               </div>
 

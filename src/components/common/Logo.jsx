@@ -10,12 +10,12 @@ export default function Logo({ className = "", isDark = false, iconOnly = false,
 
   return (
     <Link to="/" className={`inline-flex items-center gap-3 sm:gap-3.5 group transition-opacity hover:opacity-95 ${className}`}>
-      {/* Soft Skeuomorphic Interlocking SS Emblem Badge with Balanced Spacing */}
+      {/* Precision Engineering Monochrome SS Emblem Badge */}
       <div
-        className={`relative flex-shrink-0 ${iconSizes[size] || iconSizes.md} rounded-xl sm:rounded-2xl overflow-hidden p-1 sm:p-1.5 transition-transform duration-300 group-hover:scale-105 shadow-skeuo-card ${
+        className={`relative flex-shrink-0 ${iconSizes[size] || iconSizes.md} rounded-xl sm:rounded-2xl overflow-hidden p-0.5 sm:p-1 transition-transform duration-300 group-hover:scale-105 ${
           isDark
-            ? 'bg-gradient-to-b from-[#FAF9F6] to-[#ECEAE4] border border-white/20'
-            : 'bg-gradient-to-b from-[#FAF9F6] to-[#ECEAE4] border border-[#DDD9D0]'
+            ? 'bg-[#171717] border border-slate-700/80 shadow-[inset_0_1px_0_rgba(255,255,255,0.15),0_2px_6px_rgba(0,0,0,0.4)]'
+            : 'bg-[#171717] border border-slate-800 shadow-[inset_0_1px_0_rgba(255,255,255,0.12),0_2px_6px_rgba(20,43,69,0.12)]'
         }`}
       >
         <img

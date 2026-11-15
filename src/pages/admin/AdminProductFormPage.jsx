@@ -408,7 +408,7 @@ export default function AdminProductFormPage() {
                 placeholder="e.g. 3-phase-induction-motor-test-bench"
                 value={formData.slug}
                 onChange={(e) => setFormData({ ...formData, slug: slugify(e.target.value) })}
-                className="w-full px-3 py-2 text-xs font-mono rounded-xl skeuo-input bg-brand-bg text-slate-700"
+                className="w-full px-3 py-2 text-xs font-mono rounded-xl skeuo-input bg-slate-50 text-slate-700"
               />
             </div>
 

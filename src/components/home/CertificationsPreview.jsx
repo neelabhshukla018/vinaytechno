@@ -13,7 +13,7 @@ export default function CertificationsPreview() {
   const published = certifications.filter(c => c.is_published !== false);
 
   return (
-    <section className="py-20 bg-white border-b border-brand-border">
+    <section className="py-20 bg-brand-bg border-b border-brand-border">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
         {/* Section Header */}

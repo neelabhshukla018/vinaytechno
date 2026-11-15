@@ -26,10 +26,8 @@ export default function Navbar({ onOpenQuoteModal }) {
   }, [location.pathname]);
 
   const navLinkClass = ({ isActive }) =>
-    `text-sm font-medium transition-all py-1.5 px-3 rounded-lg ${
-      isActive
-        ? 'text-brand-navy font-semibold bg-[#EDE7DD] shadow-xs'
-        : 'text-slate-700 hover:text-brand-navy hover:bg-[#F2ECE2]'
+    `text-sm font-medium transition-colors hover:text-brand-blue py-1.5 ${
+      isActive ? 'text-brand-blue font-semibold' : 'text-brand-text'
     }`;
 
   const categoryIcons = {
@@ -66,21 +64,21 @@ export default function Navbar({ onOpenQuoteModal }) {
         </div>
       </div>
 
-      {/* Main Sticky Navbar in #FAF6F0 */}
+      {/* Main Sticky Navbar */}
       <header
         className={`sticky top-0 z-40 transition-all duration-300 ${
           isScrolled
-            ? 'bg-[#FAF6F0]/95 backdrop-blur-md shadow-skeuo-card border-b border-[#E8E2D8]'
-            : 'bg-[#FAF6F0] border-b border-[#EFE9DF] shadow-[0_2px_12px_rgba(20,43,69,0.04)]'
+            ? 'bg-white/95 backdrop-blur-md shadow-skeuo-card border-b border-brand-border'
+            : 'bg-white border-b border-brand-border/60'
         }`}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-20">
             {/* Brand Logo */}
-            <Logo size="md" isDark={false} />
+            <Logo size="md" />
 
             {/* Desktop Navigation */}
-            <nav className="hidden lg:flex items-center gap-6">
+            <nav className="hidden lg:flex items-center gap-8">
               <NavLink to="/" className={navLinkClass}>
                 Home
               </NavLink>
@@ -97,21 +95,19 @@ export default function Navbar({ onOpenQuoteModal }) {
               >
                 <Link
                   to="/products"
-                  className={`inline-flex items-center gap-1.5 text-sm font-medium py-1.5 px-3 rounded-lg transition-all ${
-                    location.pathname.startsWith('/products')
-                      ? 'text-brand-navy font-semibold bg-[#EDE7DD] shadow-xs'
-                      : 'text-slate-700 hover:text-brand-navy hover:bg-[#F2ECE2]'
+                  className={`inline-flex items-center gap-1 text-sm font-medium py-1.5 transition-colors hover:text-brand-blue ${
+                    location.pathname.startsWith('/products') ? 'text-brand-blue font-semibold' : 'text-brand-text'
                   }`}
                 >
                   <span>Products</span>
-                  <ChevronDown className={`w-4 h-4 transition-transform duration-200 ${productsDropdownOpen ? 'rotate-180 text-brand-blue' : 'text-slate-400'}`} />
+                  <ChevronDown className={`w-4 h-4 transition-transform duration-200 ${productsDropdownOpen ? 'rotate-180 text-brand-blue' : 'text-brand-muted'}`} />
                 </Link>
 
                 {/* Dropdown Menu */}
                 {productsDropdownOpen && (
                   <div className="absolute top-full left-0 w-80 pt-2 z-50">
-                    <div className="bg-[#FAF6F0] rounded-2xl skeuo-modal p-2.5 border border-[#E8E2D8] shadow-2xl">
-                      <div className="px-3 py-2 text-xs font-semibold uppercase tracking-wider text-brand-muted border-b border-[#E8E2D8]/80 mb-1">
+                    <div className="bg-white rounded-2xl skeuo-modal p-2.5">
+                      <div className="px-3 py-2 text-xs font-semibold uppercase tracking-wider text-brand-muted border-b border-brand-border/60 mb-1">
                         Equipment Categories
                       </div>
                       {categories.map((cat) => {
@@ -120,7 +116,7 @@ export default function Navbar({ onOpenQuoteModal }) {
                           <Link
                             key={cat.id}
                             to={`/products?category=${cat.slug}`}
-                            className="flex items-start gap-3 p-2.5 rounded-xl hover:bg-[#F2ECE2] transition-colors group"
+                            className="flex items-start gap-3 p-2.5 rounded-xl hover:bg-brand-bg transition-colors group"
                           >
                             <div className="w-8 h-8 rounded-lg bg-blue-50 text-brand-blue flex items-center justify-center flex-shrink-0 group-hover:bg-brand-blue group-hover:text-white transition-colors skeuo-icon-well">
                               <Icon className="w-4 h-4" />
@@ -136,7 +132,7 @@ export default function Navbar({ onOpenQuoteModal }) {
                           </Link>
                         );
                       })}
-                      <div className="pt-2 mt-1 border-t border-[#E8E2D8]/80">
+                      <div className="pt-2 mt-1 border-t border-brand-border/60">
                         <Link
                           to="/products"
                           className="flex items-center justify-between px-3 py-2 text-xs font-semibold text-brand-blue hover:text-brand-blueDark transition-colors"
@@ -175,7 +171,7 @@ export default function Navbar({ onOpenQuoteModal }) {
               <button
                 type="button"
                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                className="p-2 rounded-lg text-brand-navy hover:bg-[#EDE7DD] transition-colors focus:outline-none"
+                className="p-2 rounded-lg text-brand-navy hover:bg-slate-100 transition-colors focus:outline-none"
                 aria-label="Toggle navigation"
               >
                 {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
@@ -186,17 +182,17 @@ export default function Navbar({ onOpenQuoteModal }) {
 
         {/* Mobile Navigation Drawer */}
         {mobileMenuOpen && (
-          <div className="lg:hidden border-t border-[#E8E2D8] bg-[#FAF6F0] px-4 pt-3 pb-6 shadow-xl animate-in slide-in-from-top-4 duration-200">
+          <div className="lg:hidden border-t border-brand-border bg-white px-4 pt-3 pb-6 shadow-xl animate-in slide-in-from-top-4 duration-200">
             <div className="space-y-1">
               <NavLink
                 to="/"
-                className="block px-3 py-2.5 rounded-lg text-base font-medium text-slate-800 hover:bg-[#EDE7DD] hover:text-brand-navy transition-colors"
+                className="block px-3 py-2.5 rounded-lg text-base font-medium text-brand-text hover:bg-brand-bg hover:text-brand-blue transition-colors"
               >
                 Home
               </NavLink>
               <NavLink
                 to="/about"
-                className="block px-3 py-2.5 rounded-lg text-base font-medium text-slate-800 hover:bg-[#EDE7DD] hover:text-brand-navy transition-colors"
+                className="block px-3 py-2.5 rounded-lg text-base font-medium text-brand-text hover:bg-brand-bg hover:text-brand-blue transition-colors"
               >
                 About Us
               </NavLink>
@@ -209,7 +205,7 @@ export default function Navbar({ onOpenQuoteModal }) {
                   <Link
                     key={cat.id}
                     to={`/products?category=${cat.slug}`}
-                    className="block px-3 py-2 rounded-lg text-sm text-slate-800 hover:bg-[#EDE7DD] hover:text-brand-blue pl-6 transition-colors"
+                    className="block px-3 py-2 rounded-lg text-sm text-brand-text hover:bg-brand-bg hover:text-brand-blue pl-6 transition-colors"
                   >
                     • {cat.name}
                   </Link>
@@ -224,22 +220,22 @@ export default function Navbar({ onOpenQuoteModal }) {
 
               <NavLink
                 to="/certifications"
-                className="block px-3 py-2.5 rounded-lg text-base font-medium text-slate-800 hover:bg-[#EDE7DD] hover:text-brand-navy transition-colors"
+                className="block px-3 py-2.5 rounded-lg text-base font-medium text-brand-text hover:bg-brand-bg hover:text-brand-blue transition-colors"
               >
                 Certifications
               </NavLink>
               <NavLink
                 to="/contact"
-                className="block px-3 py-2.5 rounded-lg text-base font-medium text-slate-800 hover:bg-[#EDE7DD] hover:text-brand-navy transition-colors"
+                className="block px-3 py-2.5 rounded-lg text-base font-medium text-brand-text hover:bg-brand-bg hover:text-brand-blue transition-colors"
               >
                 Contact Us
               </NavLink>
             </div>
 
-            <div className="mt-5 pt-5 border-t border-[#E8E2D8] space-y-3">
+            <div className="mt-5 pt-5 border-t border-brand-border space-y-3">
               <Link
                 to="/contact?type=quote"
-                className="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-xl skeuo-btn-navy text-white text-base font-medium shadow-subtle transition-all"
+                className="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-xl skeuo-btn-navy text-sm font-semibold active:scale-[0.98] transition-all"
               >
                 <span>Request a Quote</span>
                 <ArrowRight className="w-4 h-4" />

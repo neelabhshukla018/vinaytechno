@@ -36,7 +36,7 @@ export default function TrustIndicators() {
   ];
 
   return (
-    <section className="py-12 bg-white border-b border-brand-border">
+    <section className="py-12 bg-brand-bg border-b border-brand-border">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-2xl mx-auto mb-10">
           <h3 className="text-xs font-bold uppercase tracking-widest text-brand-blue mb-1">

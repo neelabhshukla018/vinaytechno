@@ -31,39 +31,9 @@ export default function Footer() {
   return (
     <footer className="bg-brand-navyDark text-slate-300 border-t border-slate-800">
       {/* Upper Footer: Credentials & Quick Action Ribbon */}
-      <div className="border-b border-slate-800/80 bg-brand-navy/60 py-5 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
-          <div className="flex items-center gap-3 text-center sm:text-left">
-            <div className="w-10 h-10 rounded-xl bg-blue-500/10 border border-blue-500/30 flex items-center justify-center text-brand-blueLight flex-shrink-0 shadow-[inset_0_1px_0_rgba(255,255,255,0.15)]">
-              <ShieldCheck className="w-5 h-5" />
-            </div>
-            <div>
-              <p className="text-sm font-bold text-white">Accredited Laboratory &amp; Workshop Equipment Supplier</p>
-              <p className="text-xs text-slate-400">MSME Registered • GeM Seller • ISO 9001:2015 Compliant Quality Assurance</p>
-            </div>
-          </div>
+     
+       
 
-          <div className="flex items-center gap-3 flex-wrap justify-center">
-            <a
-              href="https://wa.me/918707486915?text=Hello%20SS%20Technology%2C%20I%20would%20like%20to%20inquire%20about%20laboratory%20equipment."
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-600/20 hover:bg-emerald-600 text-emerald-400 hover:text-white border border-emerald-500/30 text-xs font-semibold shadow-[inset_0_1px_0_rgba(255,255,255,0.15),0_1px_2px_rgba(0,0,0,0.2)] active:translate-y-[1px] active:shadow-[inset_0_2px_4px_rgba(0,0,0,0.3)] transition-all"
-            >
-              <MessageSquare className="w-3.5 h-3.5" />
-              <span>WhatsApp Us</span>
-            </a>
-
-            <Link
-              to="/contact?type=quote"
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl skeuo-btn-blue text-xs font-semibold active:scale-[0.98]"
-            >
-              <span>Request Industrial Quotation</span>
-              <ArrowRight className="w-3.5 h-3.5" />
-            </Link>
-          </div>
-        </div>
-      </div>
 
       {/* Main Footer Content */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">

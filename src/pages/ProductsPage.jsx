@@ -122,7 +122,7 @@ export default function ProductsPage() {
   return (
     <div className="bg-brand-bg min-h-screen pb-24">
       {/* Page Title Banner */}
-      <section className="bg-white border-b border-brand-border py-12">
+      <section className="bg-brand-bg border-b border-brand-border py-12">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
             <div>
@@ -177,7 +177,7 @@ export default function ProductsPage() {
                 <select
                   value={sortBy}
                   onChange={(e) => setSortBy(e.target.value)}
-                  className="appearance-none pl-3 pr-8 py-2.5 text-xs font-semibold text-brand-navy rounded-xl skeuo-input bg-brand-bg cursor-pointer"
+                  className="appearance-none pl-3 pr-8 py-2.5 text-xs font-semibold text-brand-navy rounded-xl skeuo-input bg-white cursor-pointer"
                 >
                   <option value="newest">Sort: Newest First</option>
                   <option value="name-asc">Sort: A to Z</option>
