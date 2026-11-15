@@ -35,21 +35,21 @@ export default function Footer() {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-10">
 
           {/* Column 1: Brand Info & Accreditations (4 cols) */}
-          <div className="sm:col-span-2 lg:col-span-4 space-y-4">
+          <div className="sm:col-span-2 lg:col-span-4 space-y-4 flex flex-col items-center sm:items-start text-center sm:text-left">
             <Logo isDark={true} size="md" className="sm:hidden" />
             <Logo isDark={true} size="lg" className="hidden sm:inline-flex" />
-            <p className="text-slate-400 text-sm leading-relaxed max-w-sm">
+            <p className="text-slate-400 text-sm leading-relaxed max-w-sm mx-auto sm:mx-0">
               {companyProfile?.description ||
                 "Precision engineering solutions, electrical laboratory trainers, and workshop equipment built for excellence in technical institutions, polytechnics, ITIs, and industrial facilities across India."}
             </p>
           </div>
 
           {/* Column 2: Navigation Links (2 cols) */}
-          <div className="lg:col-span-2 space-y-3">
+          <div className="lg:col-span-2 space-y-3 text-center sm:text-left">
             <h4 className="text-xs font-bold uppercase tracking-widest text-white">
               Navigation
             </h4>
-            <ul className="space-y-2.5 text-sm">
+            <ul className="space-y-2.5 text-sm flex flex-col items-center sm:items-start">
               <li>
                 <Link to="/" className="text-slate-400 hover:text-white transition-colors">Home</Link>
               </li>
@@ -72,16 +72,16 @@ export default function Footer() {
           </div>
 
           {/* Column 3: Equipment Categories (3 cols) */}
-          <div className="lg:col-span-3 space-y-3">
+          <div className="lg:col-span-3 space-y-3 text-center sm:text-left">
             <h4 className="text-xs font-bold uppercase tracking-widest text-white">
               Equipment Categories
             </h4>
-            <ul className="space-y-2.5 text-sm">
+            <ul className="space-y-2.5 text-sm flex flex-col items-center sm:items-start">
               {categories.map((cat) => (
                 <li key={cat.id}>
                   <Link
                     to={`/products?category=${cat.slug}`}
-                    className="text-slate-400 hover:text-white transition-colors line-clamp-1 flex items-center gap-1.5"
+                    className="text-slate-400 hover:text-white transition-colors line-clamp-1 flex items-center justify-center sm:justify-start gap-1.5"
                   >
                     <span className="text-brand-accent">•</span>
                     <span>{cat.name}</span>
@@ -101,32 +101,32 @@ export default function Footer() {
           </div>
 
           {/* Column 4: Contact & Location (3 cols) */}
-          <div className="lg:col-span-3 space-y-3">
+          <div className="lg:col-span-3 space-y-3 text-center sm:text-left">
             <h4 className="text-xs font-bold uppercase tracking-widest text-white">
               Corporate Office &amp; Support
             </h4>
-            <div className="space-y-3 text-xs text-slate-400">
-              <div className="flex items-start gap-2.5 group">
-                <MapPin className="w-4 h-4 text-brand-accent flex-shrink-0 mt-0.5 group-hover:text-white transition-colors" />
+            <div className="space-y-3 text-xs text-slate-400 flex flex-col items-center sm:items-start">
+              <div className="flex flex-col sm:flex-row items-center sm:items-start justify-center sm:justify-start gap-1.5 sm:gap-2.5 group max-w-xs sm:max-w-none mx-auto sm:mx-0">
+                <MapPin className="w-4 h-4 text-brand-accent flex-shrink-0 sm:mt-0.5 group-hover:text-white transition-colors" />
                 <a
                   href={mapsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="leading-snug hover:text-white hover:underline transition-colors cursor-pointer"
+                  className="leading-snug hover:text-white hover:underline transition-colors cursor-pointer text-center sm:text-left"
                   title="Click to view location on Google Maps"
                 >
                   {addressText}
                 </a>
               </div>
 
-              <div className="flex items-center gap-2.5">
+              <div className="flex items-center justify-center sm:justify-start gap-2.5">
                 <Phone className="w-4 h-4 text-brand-accent flex-shrink-0" />
                 <a href={`tel:${phoneNum}`} className="hover:text-white transition-colors font-semibold text-slate-300">
                   {phoneNum}
                 </a>
               </div>
 
-              <div className="flex items-center gap-2.5">
+              <div className="flex items-center justify-center sm:justify-start gap-2.5">
                 <Mail className="w-4 h-4 text-brand-accent flex-shrink-0" />
                 <a href={`mailto:${emailAddr}`} className="hover:text-white transition-colors font-medium">
                   {emailAddr}
@@ -142,7 +142,7 @@ export default function Footer() {
           {/* Left: Copyright & Developer Credit */}
           <div className="text-center md:text-left space-y-1">
             <p className="text-xs">
-              &copy; {currentYear} <strong className="text-slate-300">SS Technology</strong>. All rights reserved. Engineering Excellence &amp; Quality Equipment.
+              &copy; {currentYear} <strong className="text-slate-300">SS Technology</strong>. All rights reserved.
             </p>
             <p className="text-[11px] sm:text-[12px] text-slate-400">
               Designed &amp; Developed by{' '}
