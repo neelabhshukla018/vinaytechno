@@ -16,12 +16,12 @@ export default function FloatingWhatsApp() {
   const waUrl = `https://wa.me/${waNumber}?text=${defaultMsg}`;
 
   return (
-    <div className="fixed bottom-6 right-6 z-50 flex items-center gap-3">
+    <div className="fixed bottom-6 right-6 z-50 flex items-center gap-3 pointer-events-none">
       {/* Tooltip badge on hover or subtle callout */}
       <div
         className={`hidden sm:flex items-center gap-2 bg-white text-brand-navy px-3.5 py-2 rounded-2xl shadow-xl border border-brand-border text-xs font-semibold transition-all duration-300 origin-right ${
           isHovered
-            ? 'opacity-100 scale-100 translate-x-0'
+            ? 'opacity-100 scale-100 translate-x-0 pointer-events-auto'
             : 'opacity-0 scale-95 translate-x-2 pointer-events-none'
         }`}
       >
@@ -37,7 +37,7 @@ export default function FloatingWhatsApp() {
         aria-label="Chat with SS Technology on WhatsApp"
         onMouseEnter={() => setIsHovered(true)}
         onMouseLeave={() => setIsHovered(false)}
-        className="relative group flex items-center justify-center w-14 h-14 rounded-full bg-[#25D366] text-white shadow-2xl hover:bg-[#20ba59] hover:scale-105 active:scale-95 transition-all duration-300 focus:outline-none focus:ring-4 focus:ring-emerald-300"
+        className="pointer-events-auto relative group flex items-center justify-center w-14 h-14 rounded-full bg-[#25D366] text-white shadow-2xl hover:bg-[#20ba59] hover:scale-105 active:scale-95 transition-all duration-300 focus:outline-none focus:ring-4 focus:ring-emerald-300 cursor-pointer"
       >
         {/* Pulsing ring animation */}
         <span className="absolute -inset-1 rounded-full bg-[#25D366] opacity-30 group-hover:opacity-60 animate-ping pointer-events-none" />

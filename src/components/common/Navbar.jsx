@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
-import { Menu, X, ChevronDown, Phone, Mail, ArrowRight, ShieldCheck, Wrench, Zap, Cpu } from 'lucide-react';
+import { Menu, X, ChevronDown, Phone, Mail, ArrowRight, ShieldCheck, Wrench, Zap, Cpu, Lock } from 'lucide-react';
 import Logo from './Logo';
 import { useData } from '../../context/DataContext';
 
@@ -50,14 +50,23 @@ export default function Navbar({ onOpenQuoteModal }) {
             <span className="text-slate-300">ISO 9001:2015 Compliant Laboratory Equipment</span>
           </div>
           <div className="flex items-center gap-6">
-            <a href={`tel:${companyProfile?.phone || '+918707486915'}`} className="flex items-center gap-1.5 hover:text-white transition-colors">
+            <a href={`tel:${companyProfile?.phone || '+918707486915'}`} className="flex items-center gap-1.5 hover:text-white transition-colors cursor-pointer">
               <Phone className="w-3 h-3 text-brand-blueLight" />
               <span>{companyProfile?.phone || '+91-8707486915'}</span>
             </a>
-            <a href={`mailto:${companyProfile?.email || 'sst3052020@gmail.com'}`} className="flex items-center gap-1.5 hover:text-white transition-colors">
+            <a href={`mailto:${companyProfile?.email || 'sst3052020@gmail.com'}`} className="flex items-center gap-1.5 hover:text-white transition-colors cursor-pointer">
               <Mail className="w-3 h-3 text-brand-blueLight" />
               <span>{companyProfile?.email || 'sst3052020@gmail.com'}</span>
             </a>
+            <span className="text-slate-600">|</span>
+            <Link
+              to="/admin"
+              className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-slate-300 hover:text-white hover:bg-slate-800 transition-colors cursor-pointer"
+              title="Admin CMS"
+            >
+              <Lock className="w-3 h-3 text-brand-blueLight" />
+              <span>Admin Portal</span>
+            </Link>
           </div>
         </div>
       </div>

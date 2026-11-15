@@ -76,21 +76,7 @@ export default function Footer() {
                 "Precision engineering solutions, electrical laboratory trainers, and workshop equipment built for excellence in technical institutions, polytechnics, ITIs, and industrial facilities across India."}
             </p>
 
-            <div className="pt-2 flex flex-wrap items-center gap-2 text-xs text-slate-300">
-              <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-slate-800/90 text-slate-300 border border-slate-700/80 font-mono text-[11px]">
-                <ShieldCheck className="w-3 h-3 text-brand-blueLight" />
-                GeM Verified
-              </span>
-              <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-slate-800/90 text-slate-300 border border-slate-700/80 font-mono text-[11px]">
-                Udyam MSME
-              </span>
-              <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-slate-800/90 text-slate-300 border border-slate-700/80 font-mono text-[11px]">
-                ISO 9001:2015
-              </span>
-              <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-slate-800/90 text-slate-300 border border-slate-700/80 font-mono text-[11px]">
-                GST Registered
-              </span>
-            </div>
+           
 
             <div className="pt-2 flex items-center gap-2 text-xs text-slate-400">
               <Clock className="w-3.5 h-3.5 text-brand-blueLight" />
@@ -220,21 +206,21 @@ export default function Footer() {
                 href="https://neel-xdev-ipu2.vercel.app/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-semibold text-sky-400 hover:text-sky-300 underline decoration-sky-500/40 hover:decoration-sky-300 transition-colors"
+                className="font-semibold text-sky-400 hover:text-sky-300 underline decoration-sky-500/40 hover:decoration-sky-300 transition-colors cursor-pointer"
               >
                 Neelabh Shukla
               </a>
             </p>
           </div>
 
-          {/* Right: Properly Aligned Interactive Quick Badges */}
-          <div className="flex flex-wrap items-center justify-center md:justify-end gap-3 sm:gap-4">
+          {/* Right: Properly Aligned Interactive Quick Badges (with clearance for floating widget) */}
+          <div className="flex flex-wrap items-center justify-center md:justify-end gap-2.5 sm:gap-3.5 relative z-20 md:pr-16">
             
             {/* Privacy & Terms Modal Trigger */}
             <button
               type="button"
               onClick={() => setIsTermsOpen(true)}
-              className="inline-flex items-center gap-1.5 text-slate-400 hover:text-white transition-colors py-1 px-2 rounded-md hover:bg-slate-800/60 focus:outline-none"
+              className="cursor-pointer inline-flex items-center gap-1.5 text-slate-400 hover:text-white transition-all py-1.5 px-2.5 rounded-lg hover:bg-slate-800/80 focus:outline-none"
               title="View Institutional Privacy Policy and Terms of Supply"
             >
               <FileText className="w-3.5 h-3.5 text-slate-400" />
@@ -246,7 +232,7 @@ export default function Footer() {
             {/* Customer Support Link */}
             <Link
               to="/contact?type=support"
-              className="inline-flex items-center gap-1.5 text-slate-400 hover:text-white transition-colors py-1 px-2 rounded-md hover:bg-slate-800/60"
+              className="cursor-pointer inline-flex items-center gap-1.5 text-slate-400 hover:text-white transition-all py-1.5 px-2.5 rounded-lg hover:bg-slate-800/80"
               title="Technical Support & Calibration Desk"
             >
               <Headphones className="w-3.5 h-3.5 text-brand-blueLight" />
@@ -255,14 +241,14 @@ export default function Footer() {
 
             <span className="text-slate-700 hidden sm:inline">•</span>
 
-            {/* Admin Portal Button */}
+            {/* Admin Portal Button - Prominent, instant hover clickability */}
             <Link
               to="/admin"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800/90 hover:bg-brand-navy text-slate-300 hover:text-white border border-slate-700/80 hover:border-brand-blue/60 transition-all font-medium text-xs shadow-xs group"
-              title="Authorized Personnel Admin Content Management System"
+              className="cursor-pointer inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800/90 hover:bg-brand-blue text-slate-200 hover:text-white border border-slate-700 hover:border-brand-blue shadow-sm hover:shadow-lg hover:shadow-blue-500/25 transition-all duration-200 hover:scale-105 active:scale-95 group font-medium text-xs select-none"
+              title="Access SS Technology Admin CMS"
             >
-              <Lock className="w-3.5 h-3.5 text-brand-blueLight group-hover:text-brand-blue transition-colors" />
-              <span className="font-semibold">Admin Portal</span>
+              <Lock className="w-3.5 h-3.5 text-brand-blueLight group-hover:text-white transition-colors" />
+              <span className="font-semibold tracking-wide">Admin Portal</span>
             </Link>
 
           </div>
