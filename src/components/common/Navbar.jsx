@@ -62,12 +62,12 @@ export default function Navbar() {
         </div>
       </div>
 
-      {/* Main Sticky Navbar — Raised up from screen ("coming out of window") with 3D skeuomorphic elevation shadow */}
+      {/* Main Sticky Navbar — Using #E5E5E5 with 3D skeuomorphic elevation */}
       <header
         className={`sticky top-0 z-40 w-full transition-all duration-300 ${
           isScrolled
-            ? 'bg-white/95 backdrop-blur-md border-b-2 border-brand-border shadow-[inset_0_2px_0_rgba(255,255,255,1),0_14px_30px_-5px_rgba(41,39,37,0.18),0_28px_48px_-10px_rgba(41,39,37,0.14)]'
-            : 'bg-white border-b-2 border-brand-border shadow-[inset_0_2px_0_rgba(255,255,255,1),0_12px_26px_-4px_rgba(41,39,37,0.16),0_24px_42px_-8px_rgba(41,39,37,0.12),0_1px_3px_rgba(41,39,37,0.06)]'
+            ? 'bg-[#E5E5E5]/95 backdrop-blur-md border-b-2 border-[#D1D1D1] shadow-[inset_0_2px_0_rgba(255,255,255,0.95),0_14px_30px_-5px_rgba(41,39,37,0.18),0_28px_48px_-10px_rgba(41,39,37,0.14)]'
+            : 'bg-[#E5E5E5] border-b-2 border-[#D1D1D1] shadow-[inset_0_2px_0_rgba(255,255,255,0.95),0_12px_26px_-4px_rgba(41,39,37,0.16),0_24px_42px_-8px_rgba(41,39,37,0.12),0_1px_3px_rgba(41,39,37,0.06)]'
         }`}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -180,7 +180,7 @@ export default function Navbar() {
 
         {/* Mobile Navigation Drawer */}
         {mobileMenuOpen && (
-          <div className="lg:hidden border-t border-brand-border bg-white px-4 pt-3 pb-6 shadow-xl animate-in slide-in-from-top-4 duration-200">
+          <div className="lg:hidden border-t-2 border-[#D1D1D1] bg-[#E5E5E5] px-4 pt-3 pb-6 shadow-xl animate-in slide-in-from-top-4 duration-200">
             <div className="space-y-1">
               <NavLink
                 to="/"
