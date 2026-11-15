@@ -315,7 +315,8 @@ INSERT INTO public.company_profile (
     vision
 ) VALUES (
     'SS Technology',
-    'SS Technology is a premier supplier and procurement specialist for precision industrial equipment, electrician training systems, electrical laboratory machines, and fitter workshop tools. Serving ITIs, polytechnics, engineering colleges, and government technical education initiatives across India.',
+    'education initiatives across India. make it short
+SS Technology supplies precision industrial equipment, electrical training systems and workshop solutions to ITIs, polytechnics, engineering colleges and government institutions across India.',
     'RajaRam Market Shop No -02 Basement PrayagRaj Road Payagipur Sultanpur - 228001, India',
     'sst3052020@gmail.com',
     '+91-8707486915',

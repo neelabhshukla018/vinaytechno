@@ -143,13 +143,13 @@ export default function Footer() {
             <p>
               &copy; {currentYear} <strong className="text-slate-300">SS Technology</strong>. All rights reserved. Engineering Excellence &amp; Quality Equipment.
             </p>
-            <p className="text-[11px] text-slate-400">
+            <p className="text-[12px] text-slate-400">
               Designed &amp; Developed by{' '}
               <a
                 href="https://neel-xdev-ipu2.vercel.app/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-semibold text-brand-accent hover:text-white underline decoration-[#B96840]/50 hover:decoration-white transition-colors cursor-pointer"
+                className="font-semibold text-[12px] text-brand-accent hover:text-white underline decoration-[#B96840]/50 hover:decoration-white transition-colors cursor-pointer"
               >
                 Neelabh Shukla
               </a>
