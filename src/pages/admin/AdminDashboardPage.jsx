@@ -44,22 +44,14 @@ export default function AdminDashboardPage() {
       
       {/* Top Banner if Supabase not configured */}
       {!isSupabaseConfigured && (
-        <div className="p-4 rounded-2xl bg-amber-50 border border-amber-200 text-amber-900 text-xs sm:text-sm flex items-start justify-between gap-3 shadow-subtle">
-          <div className="flex items-start gap-3">
-            <AlertCircle className="w-5 h-5 text-amber-600 flex-shrink-0 mt-0.5" />
-            <div>
-              <p className="font-bold text-amber-800">Supabase Connection Pending</p>
-              <p className="mt-0.5 text-amber-700">
-                You are currently viewing initial starter data. To connect to your Supabase PostgreSQL instance and enable real-time cloud storage, provide your credentials in the <Link to="/admin/settings" className="font-semibold underline">Settings tab</Link> or in your <code className="font-mono bg-amber-100 px-1 py-0.5 rounded">.env</code> file.
-              </p>
-            </div>
+        <div className="p-4 rounded-2xl bg-amber-50 border border-amber-200 text-amber-900 text-xs sm:text-sm flex items-start gap-3 shadow-subtle">
+          <AlertCircle className="w-5 h-5 text-amber-600 flex-shrink-0 mt-0.5" />
+          <div>
+            <p className="font-bold text-amber-800">Supabase Connection Pending</p>
+            <p className="mt-0.5 text-amber-700">
+              You are currently viewing initial starter data. To connect to your Supabase PostgreSQL instance and enable real-time cloud storage, provide your credentials in your <code className="font-mono bg-amber-100 px-1 py-0.5 rounded">.env</code> file.
+            </p>
           </div>
-          <Link
-            to="/admin/settings"
-            className="flex-shrink-0 px-3 py-1.5 rounded-lg bg-amber-600 text-white font-semibold text-xs hover:bg-amber-700"
-          >
-            Configure
-          </Link>
         </div>
       )}
 

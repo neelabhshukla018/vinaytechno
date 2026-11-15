@@ -10,18 +10,24 @@ import {
   ShieldCheck, 
   X,
   Calendar,
-  Building
+  Building,
+  FileText,
+  FileCheck,
+  ExternalLink,
+  ZoomIn
 } from 'lucide-react';
 import { useData } from '../../context/DataContext';
 import { supabase, isSupabaseConfigured } from '../../lib/supabase';
 import { formatDate } from '../../lib/utils';
 import { toast } from 'sonner';
+import LightboxModal, { isPdfUrl } from '../../components/certifications/LightboxModal';
 
 export default function AdminCertificationsPage() {
   const { certifications, refreshCertifications, setCertifications } = useData();
 
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [editingCert, setEditingCert] = useState(null);
+  const [previewCert, setPreviewCert] = useState(null);
   const [loading, setLoading] = useState(false);
   const [uploadingFile, setUploadingFile] = useState(false);
 
@@ -207,69 +213,119 @@ export default function AdminCertificationsPage() {
 
       {/* Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {certifications.map((cert) => (
-          <div
-            key={cert.id}
-            className="bg-white rounded-2xl border border-brand-border overflow-hidden shadow-subtle hover:shadow-card transition-all flex flex-col justify-between"
-          >
-            <div>
-              <div className="relative h-48 bg-slate-50 p-4 border-b border-brand-border flex items-center justify-center">
-                <img
-                  src={cert.image_url}
-                  alt={cert.title}
-                  className="max-h-full max-w-full object-contain rounded"
-                />
+        {certifications.map((cert) => {
+          const isPdf = isPdfUrl(cert.image_url);
+          return (
+            <div
+              key={cert.id}
+              className="bg-white rounded-2xl border border-brand-border overflow-hidden shadow-subtle hover:shadow-card transition-all flex flex-col justify-between"
+            >
+              <div>
+                <div 
+                  onClick={() => setPreviewCert(cert)}
+                  className="relative h-48 bg-slate-50 p-4 border-b border-brand-border flex items-center justify-center cursor-pointer group"
+                >
+                  {isPdf ? (
+                    <div className="w-full h-full bg-white rounded-xl border border-slate-200 p-3 shadow-2xs flex flex-col justify-between group-hover:border-red-200 transition-colors">
+                      <div className="flex items-center justify-between">
+                        <span className="px-2 py-0.5 rounded text-[10px] font-bold uppercase bg-red-50 text-red-600 border border-red-200 flex items-center gap-1">
+                          <FileText className="w-3 h-3 text-red-600" />
+                          <span>PDF</span>
+                        </span>
+                        <span className="text-[10px] font-mono text-slate-400">Doc</span>
+                      </div>
+                      <div className="text-center py-1">
+                        <div className="w-9 h-9 rounded-xl bg-red-50 text-red-600 border border-red-100 mx-auto flex items-center justify-center group-hover:scale-110 transition-transform">
+                          <FileCheck className="w-5 h-5" />
+                        </div>
+                        <p className="text-xs font-bold text-brand-navy truncate mt-1">
+                          {cert.title}
+                        </p>
+                      </div>
+                      <div className="text-[10px] text-center text-brand-blue font-semibold">
+                        Click to Open PDF &rarr;
+                      </div>
+                    </div>
+                  ) : (
+                    <img
+                      src={cert.image_url}
+                      alt={cert.title}
+                      className="max-h-full max-w-full object-contain rounded"
+                    />
+                  )}
+
+                  <div className="absolute inset-0 bg-brand-navy/30 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center pointer-events-none">
+                    <span className="bg-brand-navy/90 text-white text-[11px] font-semibold px-3 py-1.5 rounded-lg flex items-center gap-1.5 shadow">
+                      <ZoomIn className="w-3.5 h-3.5" />
+                      <span>{isPdf ? 'View Complete PDF' : 'Enlarge Preview'}</span>
+                    </span>
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      handleTogglePublish(cert);
+                    }}
+                    className={`absolute top-3 right-3 px-2 py-0.5 rounded-full text-[10px] font-bold shadow-xs flex items-center gap-1 z-10 ${
+                      cert.is_published !== false
+                        ? 'bg-emerald-100 text-emerald-800'
+                        : 'bg-slate-200 text-slate-700'
+                    }`}
+                  >
+                    {cert.is_published !== false ? <Eye className="w-3 h-3" /> : <EyeOff className="w-3 h-3" />}
+                    <span>{cert.is_published !== false ? 'Published' : 'Hidden'}</span>
+                  </button>
+                </div>
+
+                <div className="p-5 space-y-2">
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-brand-blue block">
+                    {cert.issuing_organization}
+                  </span>
+                  <h3 className="text-sm font-bold text-brand-navy line-clamp-1">
+                    {cert.title}
+                  </h3>
+                  {cert.certificate_number && (
+                    <p className="text-xs font-mono text-slate-500">
+                      Reg No: {cert.certificate_number}
+                    </p>
+                  )}
+                  <p className="text-[11px] text-brand-muted">
+                    Issued: {cert.issue_date ? formatDate(cert.issue_date) : 'N/A'} 
+                    {cert.expiry_date ? ` • Exp: ${formatDate(cert.expiry_date)}` : ' • Permanent'}
+                  </p>
+                </div>
+              </div>
+
+              <div className="p-4 border-t border-brand-border/60 bg-brand-bg/40 flex items-center justify-between">
                 <button
                   type="button"
-                  onClick={() => handleTogglePublish(cert)}
-                  className={`absolute top-3 right-3 px-2 py-0.5 rounded-full text-[10px] font-bold shadow-xs flex items-center gap-1 ${
-                    cert.is_published !== false
-                      ? 'bg-emerald-100 text-emerald-800'
-                      : 'bg-slate-200 text-slate-700'
-                  }`}
+                  onClick={() => setPreviewCert(cert)}
+                  className="inline-flex items-center gap-1.5 text-xs text-brand-blue font-semibold hover:underline"
                 >
-                  {cert.is_published !== false ? <Eye className="w-3 h-3" /> : <EyeOff className="w-3 h-3" />}
-                  <span>{cert.is_published !== false ? 'Published' : 'Hidden'}</span>
+                  <Eye className="w-3.5 h-3.5" />
+                  <span>Preview</span>
                 </button>
-              </div>
-
-              <div className="p-5 space-y-2">
-                <span className="text-[11px] font-bold uppercase tracking-wider text-brand-blue block">
-                  {cert.issuing_organization}
-                </span>
-                <h3 className="text-sm font-bold text-brand-navy line-clamp-1">
-                  {cert.title}
-                </h3>
-                {cert.certificate_number && (
-                  <p className="text-xs font-mono text-slate-500">
-                    Reg No: {cert.certificate_number}
-                  </p>
-                )}
-                <p className="text-[11px] text-brand-muted">
-                  Issued: {cert.issue_date ? formatDate(cert.issue_date) : 'N/A'} 
-                  {cert.expiry_date ? ` • Exp: ${formatDate(cert.expiry_date)}` : ' • Permanent'}
-                </p>
+                <div className="flex items-center gap-1">
+                  <button
+                    onClick={() => openEditModal(cert)}
+                    className="p-1.5 rounded-lg text-slate-500 hover:text-brand-navy hover:bg-slate-200"
+                    title="Edit Certificate"
+                  >
+                    <Edit className="w-4 h-4" />
+                  </button>
+                  <button
+                    onClick={() => handleDelete(cert.id)}
+                    className="p-1.5 rounded-lg text-slate-500 hover:text-rose-600 hover:bg-rose-50"
+                    title="Delete Certificate"
+                  >
+                    <Trash2 className="w-4 h-4" />
+                  </button>
+                </div>
               </div>
             </div>
-
-            <div className="p-4 border-t border-brand-border/60 bg-brand-bg/40 flex items-center justify-end gap-2">
-              <button
-                onClick={() => openEditModal(cert)}
-                className="p-1.5 rounded-lg text-slate-500 hover:text-brand-navy hover:bg-slate-200"
-                title="Edit Certificate"
-              >
-                <Edit className="w-4 h-4" />
-              </button>
-              <button
-                onClick={() => handleDelete(cert.id)}
-                className="p-1.5 rounded-lg text-slate-500 hover:text-rose-600 hover:bg-rose-50"
-                title="Delete Certificate"
-              >
-                <Trash2 className="w-4 h-4" />
-              </button>
-            </div>
-          </div>
-        ))}
+          );
+        })}
       </div>
 
       {/* Add / Edit Modal */}
@@ -426,6 +482,14 @@ export default function AdminCertificationsPage() {
             </form>
           </div>
         </div>
+      )}
+
+      {/* Document / PDF Lightbox Preview */}
+      {previewCert && (
+        <LightboxModal
+          certificate={previewCert}
+          onClose={() => setPreviewCert(null)}
+        />
       )}
 
     </div>

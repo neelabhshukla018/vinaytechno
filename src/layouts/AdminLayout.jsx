@@ -7,7 +7,6 @@ import {
   Award, 
   Mail, 
   Building, 
-  Settings, 
   LogOut, 
   ChevronRight, 
   Menu, 
@@ -53,7 +52,6 @@ export default function AdminLayout() {
       badge: newEnquiriesCount > 0 ? newEnquiriesCount : null 
     },
     { name: 'Company Profile', path: '/admin/company-profile', icon: Building },
-    { name: 'Settings & Supabase', path: '/admin/settings', icon: Settings },
   ];
 
   // Derive page title from path
