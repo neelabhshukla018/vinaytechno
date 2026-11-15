@@ -62,12 +62,12 @@ export default function Navbar() {
         </div>
       </div>
 
-      {/* Main Sticky Navbar */}
+      {/* Main Sticky Navbar — Raised up from screen ("coming out of window") with 3D skeuomorphic elevation shadow */}
       <header
-        className={`sticky top-0 z-40 transition-all duration-300 ${
+        className={`sticky top-0 z-40 w-full transition-all duration-300 ${
           isScrolled
-            ? 'bg-white/95 backdrop-blur-md shadow-skeuo-card border-b border-brand-border'
-            : 'bg-white border-b border-brand-border/60'
+            ? 'bg-white/95 backdrop-blur-md border-b-2 border-brand-border shadow-[inset_0_2px_0_rgba(255,255,255,1),0_14px_30px_-5px_rgba(41,39,37,0.18),0_28px_48px_-10px_rgba(41,39,37,0.14)]'
+            : 'bg-white border-b-2 border-brand-border shadow-[inset_0_2px_0_rgba(255,255,255,1),0_12px_26px_-4px_rgba(41,39,37,0.16),0_24px_42px_-8px_rgba(41,39,37,0.12),0_1px_3px_rgba(41,39,37,0.06)]'
         }`}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
