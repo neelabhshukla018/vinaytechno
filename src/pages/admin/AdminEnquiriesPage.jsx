@@ -125,8 +125,72 @@ export default function AdminEnquiriesPage() {
         </div>
       </div>
 
-      {/* Table */}
-      <div className="bg-white rounded-2xl border border-brand-border skeuo-card overflow-hidden">
+      {/* Mobile Enquiries Cards List (< 768px) */}
+      <div className="block md:hidden space-y-3">
+        {filtered.length === 0 ? (
+          <div className="bg-white rounded-2xl border border-brand-border p-8 text-center text-brand-muted text-xs skeuo-card">
+            No inquiries found matching your filters.
+          </div>
+        ) : (
+          filtered.map((enq) => (
+            <div key={enq.id} className="bg-white p-4 rounded-2xl border border-brand-border skeuo-card space-y-3">
+              <div className="flex items-start justify-between gap-2">
+                <div>
+                  <h4 className="font-bold text-sm text-brand-text">{enq.name}</h4>
+                  <p className="text-xs text-brand-muted flex items-center gap-1 mt-0.5">
+                    <Building className="w-3 h-3 text-brand-neutral" />
+                    <span>{enq.organization || 'Individual / Non-specified'}</span>
+                  </p>
+                </div>
+                <select
+                  value={enq.status}
+                  onChange={(e) => handleUpdateStatus(enq.id, e.target.value)}
+                  className={`text-[10px] font-bold px-2 py-0.5 rounded-full border skeuo-badge cursor-pointer ${
+                    enq.status === 'New'
+                      ? 'bg-rose-50 text-rose-700 border-rose-200'
+                      : enq.status === 'Contacted'
+                        ? 'bg-[#F5ECE6] text-brand-accent border-[#D4CDC5]'
+                        : 'bg-emerald-50 text-emerald-700 border-emerald-200'
+                  }`}
+                >
+                  <option value="New">New</option>
+                  <option value="Contacted">Contacted</option>
+                  <option value="Resolved">Resolved</option>
+                </select>
+              </div>
+
+              <div className="p-2.5 bg-brand-bg rounded-xl text-xs space-y-1">
+                <p className="font-semibold text-brand-text truncate">{enq.subject}</p>
+                <p className="text-[11px] text-brand-muted line-clamp-2">{enq.message}</p>
+              </div>
+
+              <div className="pt-1 flex items-center justify-between text-xs text-brand-muted">
+                <span>{formatDate(enq.created_at)}</span>
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => setSelectedEnquiry(enq)}
+                    className="px-3 py-1.5 rounded-lg skeuo-btn-light text-xs font-semibold active:scale-95"
+                  >
+                    Details
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => handleDelete(enq.id)}
+                    className="p-1.5 rounded-lg text-rose-500 hover:text-rose-700 skeuo-btn-light active:scale-95"
+                    title="Delete Record"
+                  >
+                    <Trash2 className="w-3.5 h-3.5" />
+                  </button>
+                </div>
+              </div>
+            </div>
+          ))
+        )}
+      </div>
+
+      {/* Desktop & Tablet Table (>= 768px) */}
+      <div className="hidden md:block bg-white rounded-2xl border border-brand-border skeuo-card overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
             <thead className="skeuo-table-header text-brand-muted uppercase tracking-wider font-semibold border-b border-brand-border">
@@ -228,8 +292,8 @@ export default function AdminEnquiriesPage() {
 
       {/* Detail Slideout / Modal */}
       {selectedEnquiry && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs animate-in fade-in duration-200">
-          <div className="bg-white rounded-3xl max-w-xl w-full p-6 skeuo-modal space-y-5">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/60 backdrop-blur-xs animate-in fade-in duration-200">
+          <div className="bg-white rounded-3xl max-w-xl w-full p-4 sm:p-6 skeuo-modal space-y-4 sm:space-y-5 max-h-[92vh] overflow-y-auto">
             <div className="flex items-center justify-between border-b border-brand-border pb-3">
               <div className="flex items-center gap-2">
                 <span className={`px-2.5 py-0.5 rounded-full text-xs font-bold border skeuo-badge ${
@@ -266,12 +330,12 @@ export default function AdminEnquiriesPage() {
                 </p>
               </div>
 
-              <div className="grid grid-cols-2 gap-4 p-3 bg-brand-bg rounded-xl border border-brand-border skeuo-well">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 p-3 bg-brand-bg rounded-xl border border-brand-border skeuo-well">
                 <div>
                   <span className="text-[10px] font-bold uppercase tracking-wider text-brand-neutral block">
                     Email Address
                   </span>
-                  <a href={`mailto:${selectedEnquiry.email}`} className="font-semibold text-brand-accent hover:underline mt-0.5 block">
+                  <a href={`mailto:${selectedEnquiry.email}`} className="font-semibold text-brand-accent hover:underline mt-0.5 block break-all">
                     {selectedEnquiry.email}
                   </a>
                 </div>
@@ -298,14 +362,14 @@ export default function AdminEnquiriesPage() {
                 <span className="text-[10px] font-bold uppercase tracking-wider text-brand-neutral block mb-1">
                   Client Requirements / Message
                 </span>
-                <div className="p-4 bg-brand-bgSecondary/40 border border-brand-border rounded-xl text-brand-text leading-relaxed whitespace-pre-wrap font-sans text-xs skeuo-well">
+                <div className="p-3.5 sm:p-4 bg-brand-bgSecondary/40 border border-brand-border rounded-xl text-brand-text leading-relaxed whitespace-pre-wrap font-sans text-xs skeuo-well">
                   {selectedEnquiry.message}
                 </div>
               </div>
 
               {/* Status Update Controls */}
-              <div className="pt-2 border-t border-brand-border flex items-center justify-between">
-                <div className="flex items-center gap-2">
+              <div className="pt-2 border-t border-brand-border flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+                <div className="flex flex-wrap items-center gap-2">
                   <span className="text-xs font-semibold text-brand-text">Set Status:</span>
                   <button
                     onClick={() => handleUpdateStatus(selectedEnquiry.id, 'New')}
@@ -335,7 +399,7 @@ export default function AdminEnquiriesPage() {
 
                 <a
                   href={`mailto:${selectedEnquiry.email}?subject=${encodeURIComponent(`RE: ${selectedEnquiry.subject}`)}`}
-                  className="px-4 py-2 rounded-xl skeuo-btn-accent text-white text-xs font-semibold active:scale-[0.98]"
+                  className="px-4 py-2 rounded-xl skeuo-btn-accent text-white text-xs font-semibold text-center active:scale-[0.98]"
                 >
                   Reply via Email
                 </a>

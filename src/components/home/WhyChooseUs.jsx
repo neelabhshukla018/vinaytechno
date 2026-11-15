@@ -37,30 +37,30 @@ export default function WhyChooseUs() {
   ];
 
   return (
-    <section className="py-20 bg-brand-bg border-b border-brand-border">
+    <section className="py-12 sm:py-20 bg-brand-bg border-b border-brand-border">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
         {/* Header */}
-        <div className="text-center max-w-3xl mx-auto mb-16">
+        <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-16">
           <span className="text-xs font-bold uppercase tracking-widest text-brand-accent mb-2 block">
             The SS Technology Edge
           </span>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-brand-text tracking-tight">
+          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-brand-text tracking-tight">
             Why Technical Institutions Choose SS Technology
           </h2>
-          <p className="mt-3 text-base sm:text-lg text-brand-muted">
+          <p className="mt-3 text-sm sm:text-base lg:text-lg text-brand-muted">
             We bridge academic curricula and industrial realities through precision-crafted equipment backed by reliable engineering warranties.
           </p>
         </div>
 
         {/* 6 Feature Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6 lg:gap-8">
           {features.map((item, index) => {
             const Icon = item.icon;
             return (
               <div
                 key={index}
-                className="p-7 rounded-2xl border border-brand-border bg-white shadow-skeuo-card hover:shadow-skeuo-card-hover hover:-translate-y-1 hover:border-brand-accent/40 transition-all duration-300 flex flex-col justify-between group"
+                className="p-5 sm:p-7 rounded-2xl border border-brand-border bg-white shadow-skeuo-card hover:shadow-skeuo-card-hover hover:-translate-y-1 hover:border-brand-accent/40 transition-all duration-300 flex flex-col justify-between group"
               >
                 <div>
                   <div className="w-12 h-12 rounded-xl bg-[#F5ECE6] text-brand-accent flex items-center justify-center mb-5 group-hover:bg-brand-accent group-hover:text-white transition-colors duration-300 skeuo-icon-well">

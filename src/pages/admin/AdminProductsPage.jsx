@@ -170,8 +170,93 @@ export default function AdminProductsPage() {
         </div>
       </div>
 
-      {/* Products Table */}
-      <div className="bg-white rounded-2xl border border-brand-border skeuo-card overflow-hidden">
+      {/* Mobile Products Cards List (< 768px) */}
+      <div className="block md:hidden space-y-3">
+        {filtered.length === 0 ? (
+          <div className="bg-white rounded-2xl border border-brand-border p-8 text-center text-brand-muted text-xs skeuo-card">
+            No products found matching your current filters.
+          </div>
+        ) : (
+          filtered.map((item) => (
+            <div key={item.id} className="bg-white p-4 rounded-2xl border border-brand-border skeuo-card space-y-3">
+              <div className="flex items-start gap-3">
+                <img
+                  src={item.main_image || DEFAULT_PRODUCT_IMAGE}
+                  alt={item.name}
+                  className="w-14 h-14 rounded-xl object-cover bg-brand-bgSecondary border border-brand-border flex-shrink-0"
+                  onError={(e) => handleImageError(e, DEFAULT_PRODUCT_IMAGE)}
+                />
+                <div className="min-w-0 flex-1">
+                  <h4 className="font-bold text-sm text-brand-text leading-tight">{item.name}</h4>
+                  <p className="text-[11px] text-brand-neutral font-mono mt-0.5">/{item.slug}</p>
+                  <span className="inline-block mt-1 text-[10px] font-bold text-brand-accent bg-[#F5ECE6] px-2 py-0.5 rounded-md">
+                    {item.category_name || item.category?.name || 'General'}
+                  </span>
+                </div>
+              </div>
+
+              <div className="pt-2 border-t border-brand-border/60 flex items-center justify-between gap-2">
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => handleToggleStatus(item)}
+                    className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-bold border skeuo-badge active:scale-95 ${
+                      item.status === 'draft'
+                        ? 'bg-amber-50 text-amber-800 border-amber-200'
+                        : 'bg-emerald-50 text-emerald-800 border-emerald-200'
+                    }`}
+                  >
+                    {item.status === 'draft' ? <EyeOff className="w-3 h-3" /> : <Eye className="w-3 h-3" />}
+                    <span>{item.status === 'draft' ? 'Draft' : 'Published'}</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => handleToggleFeatured(item)}
+                    className={`p-1.5 rounded-lg border transition-all active:scale-95 ${
+                      item.is_featured
+                        ? 'bg-[#F5ECE6] border-[#D4CDC5] text-brand-accent skeuo-badge'
+                        : 'border-[#D4CDC5] text-brand-neutral skeuo-btn-light'
+                    }`}
+                    title="Toggle featured flag"
+                  >
+                    <Zap className={`w-3.5 h-3.5 ${item.is_featured ? 'fill-brand-accent' : ''}`} />
+                  </button>
+                </div>
+
+                <div className="flex items-center gap-1.5">
+                  <Link
+                    to={`/products/${item.slug}`}
+                    target="_blank"
+                    className="p-2 rounded-xl text-brand-muted hover:text-brand-accent skeuo-btn-light active:scale-95"
+                    title="View on Public Website"
+                  >
+                    <ExternalLink className="w-3.5 h-3.5" />
+                  </Link>
+                  <Link
+                    to={`/admin/products/edit/${item.id}`}
+                    className="p-2 rounded-xl text-brand-text hover:text-brand-accent skeuo-btn-light active:scale-95"
+                    title="Edit Product"
+                  >
+                    <Edit className="w-3.5 h-3.5" />
+                  </Link>
+                  <button
+                    type="button"
+                    onClick={() => setDeleteCandidate(item)}
+                    className="p-2 rounded-xl text-rose-500 hover:text-rose-700 skeuo-btn-light active:scale-95"
+                    title="Delete Product"
+                  >
+                    <Trash2 className="w-3.5 h-3.5" />
+                  </button>
+                </div>
+              </div>
+            </div>
+          ))
+        )}
+      </div>
+
+      {/* Desktop & Tablet Products Table (>= 768px) */}
+      <div className="hidden md:block bg-white rounded-2xl border border-brand-border skeuo-card overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
             <thead className="skeuo-table-header text-brand-muted uppercase tracking-wider font-semibold border-b border-brand-border">

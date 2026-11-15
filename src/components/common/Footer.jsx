@@ -31,12 +31,13 @@ export default function Footer() {
   return (
     <footer className="bg-[#1E1D1B] text-slate-300 border-t border-[#383431]">
       {/* Main Footer Content */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-10">
 
           {/* Column 1: Brand Info & Accreditations (4 cols) */}
-          <div className="lg:col-span-4 space-y-4">
-            <Logo isDark={true} size="lg" />
+          <div className="sm:col-span-2 lg:col-span-4 space-y-4">
+            <Logo isDark={true} size="md" className="sm:hidden" />
+            <Logo isDark={true} size="lg" className="hidden sm:inline-flex" />
             <p className="text-slate-400 text-sm leading-relaxed max-w-sm">
               {companyProfile?.description ||
                 "Precision engineering solutions, electrical laboratory trainers, and workshop equipment built for excellence in technical institutions, polytechnics, ITIs, and industrial facilities across India."}
@@ -136,20 +137,20 @@ export default function Footer() {
         </div>
 
         {/* Bottom Bar: Copyright, Developer Credits, Support, Privacy & Admin Portal */}
-        <div className="mt-12 pt-8 border-t border-[#383431] flex flex-col md:flex-row items-center justify-between gap-5 text-xs text-slate-400">
+        <div className="mt-10 sm:mt-12 pt-6 sm:pt-8 border-t border-[#383431] flex flex-col md:flex-row items-center justify-between gap-5 text-xs text-slate-400">
 
           {/* Left: Copyright & Developer Credit */}
           <div className="text-center md:text-left space-y-1">
-            <p>
+            <p className="text-xs">
               &copy; {currentYear} <strong className="text-slate-300">SS Technology</strong>. All rights reserved. Engineering Excellence &amp; Quality Equipment.
             </p>
-            <p className="text-[12px] text-slate-400">
+            <p className="text-[11px] sm:text-[12px] text-slate-400">
               Designed &amp; Developed by{' '}
               <a
                 href="https://neel-xdev-ipu2.vercel.app/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-semibold text-[12px] text-brand-accent hover:text-white underline decoration-[#B96840]/50 hover:decoration-white transition-colors cursor-pointer"
+                className="font-semibold text-brand-accent hover:text-white underline decoration-[#B96840]/50 hover:decoration-white transition-colors cursor-pointer"
               >
                 Neelabh Shukla
               </a>
@@ -157,7 +158,7 @@ export default function Footer() {
           </div>
 
           {/* Right: Interactive Quick Badges */}
-          <div className="flex flex-wrap items-center justify-center md:justify-end gap-2.5 sm:gap-3.5 relative z-20 md:pr-16">
+          <div className="flex flex-wrap items-center justify-center md:justify-end gap-2 sm:gap-3.5 relative z-20 md:pr-16">
 
             {/* Privacy & Terms Modal Trigger */}
             <button

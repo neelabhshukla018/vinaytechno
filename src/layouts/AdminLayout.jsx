@@ -14,7 +14,8 @@ import {
   ExternalLink,
   ShieldCheck,
   User,
-  Plus
+  Plus,
+  Settings
 } from 'lucide-react';
 import Logo from '../components/common/Logo';
 import { useAuth } from '../context/AuthContext';
@@ -52,6 +53,7 @@ export default function AdminLayout() {
       badge: newEnquiriesCount > 0 ? newEnquiriesCount : null 
     },
     { name: 'Company Profile', path: '/admin/company-profile', icon: Building },
+    { name: 'Settings', path: '/admin/settings', icon: Settings },
   ];
 
   // Derive page title from path
@@ -184,13 +186,13 @@ export default function AdminLayout() {
             </button>
 
             {/* Breadcrumb / Title */}
-            <div>
-              <div className="flex items-center gap-1.5 text-xs text-brand-muted">
-                <span>SS Technology CMS</span>
-                <ChevronRight className="w-3.5 h-3.5 text-slate-400" />
-                <span className="text-brand-text font-semibold">{pageTitle}</span>
+            <div className="min-w-0">
+              <div className="flex items-center gap-1.5 text-xs text-brand-muted truncate">
+                <span className="hidden sm:inline">SS Technology CMS</span>
+                <ChevronRight className="w-3.5 h-3.5 text-slate-400 flex-shrink-0 hidden sm:inline" />
+                <span className="text-brand-text font-semibold truncate">{pageTitle}</span>
               </div>
-              <h2 className="text-xl font-extrabold text-brand-text">
+              <h2 className="text-base sm:text-xl font-extrabold text-brand-text truncate">
                 {pageTitle}
               </h2>
             </div>

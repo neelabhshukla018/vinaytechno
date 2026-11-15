@@ -27,21 +27,22 @@ export default function Hero() {
             {/* Main Headline with Continuously Rotating Upward Sliding Text Animation */}
             <RotatingHeadline
               as="h1"
-              className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-brand-text leading-[1.12]"
+              className="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-brand-text leading-[1.12]"
+              minHeightClassName="min-h-[3.6em] sm:min-h-[2.4em] lg:min-h-[2.3em]"
               interval={1300}
               transitionDuration={0.35}
             />
 
             {/* Supporting Text */}
-            <p className="text-lg sm:text-xl text-brand-muted font-normal leading-relaxed max-w-2xl">
+            <p className="text-base sm:text-lg lg:text-xl text-brand-muted font-normal leading-relaxed max-w-2xl">
               Delivering dependable electrical laboratory equipment, electrician training systems and engineering workshop solutions tailored for technical institutions, ITIs, and industrial research facilities across India.
             </p>
 
             {/* CTA Buttons */}
-            <div className="flex flex-wrap items-center gap-4 pt-2">
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4 pt-2">
               <Link
                 to="/products"
-                className="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl skeuo-btn-accent text-base font-semibold active:scale-[0.98]"
+                className="inline-flex items-center justify-center gap-2 px-6 sm:px-7 py-3.5 rounded-xl skeuo-btn-accent text-sm sm:text-base font-semibold active:scale-[0.98] text-center"
               >
                 <span>Explore Products</span>
                 <ArrowRight className="w-5 h-5" />
@@ -49,25 +50,25 @@ export default function Hero() {
 
               <Link
                 to="/contact?type=quote"
-                className="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl skeuo-btn-light text-base font-semibold active:scale-[0.98]"
+                className="inline-flex items-center justify-center gap-2 px-6 sm:px-7 py-3.5 rounded-xl skeuo-btn-light text-sm sm:text-base font-semibold active:scale-[0.98] text-center"
               >
                 <span>Contact Us</span>
               </Link>
             </div>
 
             {/* Micro Highlights with subtle embossed well styling */}
-            <div className="pt-6 border-t border-brand-border/80 grid grid-cols-3 gap-3 sm:gap-4">
-              <div className="p-3 rounded-xl bg-white/70 border border-brand-border/60 skeuo-badge">
-                <div className="text-2xl font-extrabold text-brand-text font-heading">100%</div>
-                <div className="text-xs text-brand-muted mt-0.5">DGT / NCVT Aligned</div>
+            <div className="pt-6 border-t border-brand-border/80 grid grid-cols-3 gap-2 sm:gap-4">
+              <div className="p-2 sm:p-3 rounded-xl bg-white/70 border border-brand-border/60 skeuo-badge">
+                <div className="text-lg sm:text-2xl font-extrabold text-brand-text font-heading">100%</div>
+                <div className="text-[10px] sm:text-xs text-brand-muted mt-0.5 leading-tight">DGT / NCVT Aligned</div>
               </div>
-              <div className="p-3 rounded-xl bg-white/70 border border-brand-border/60 skeuo-badge">
-                <div className="text-2xl font-extrabold text-brand-accent font-heading">GeM</div>
-                <div className="text-xs text-brand-muted mt-0.5">Verified Seller</div>
+              <div className="p-2 sm:p-3 rounded-xl bg-white/70 border border-brand-border/60 skeuo-badge">
+                <div className="text-lg sm:text-2xl font-extrabold text-brand-accent font-heading">GeM</div>
+                <div className="text-[10px] sm:text-xs text-brand-muted mt-0.5 leading-tight">Verified Seller</div>
               </div>
-              <div className="p-3 rounded-xl bg-white/70 border border-brand-border/60 skeuo-badge">
-                <div className="text-2xl font-extrabold text-brand-text font-heading">ISO</div>
-                <div className="text-xs text-brand-muted mt-0.5">9001:2015 Quality</div>
+              <div className="p-2 sm:p-3 rounded-xl bg-white/70 border border-brand-border/60 skeuo-badge">
+                <div className="text-lg sm:text-2xl font-extrabold text-brand-text font-heading">ISO</div>
+                <div className="text-[10px] sm:text-xs text-brand-muted mt-0.5 leading-tight">9001:2015 Quality</div>
               </div>
             </div>
           </motion.div>
@@ -84,23 +85,23 @@ export default function Hero() {
               <img
                 src="https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=1000&q=80"
                 alt="Precision Industrial Electrical Equipment Lab"
-                className="w-full h-[420px] sm:h-[480px] object-cover group-hover:scale-105 transition-transform duration-700 ease-out brightness-[0.95]"
+                className="w-full h-[280px] xs:h-[340px] sm:h-[420px] lg:h-[480px] object-cover group-hover:scale-105 transition-transform duration-700 ease-out brightness-[0.95]"
                 loading="eager"
               />
 
               {/* Overlay Badge */}
-              <div className="absolute bottom-4 left-4 right-4 p-4 rounded-xl glass-panel shadow-lg border border-white/60">
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-lg bg-[#292725] text-white flex items-center justify-center flex-shrink-0 skeuo-icon-well shadow-subtle">
-                      <Factory className="w-5 h-5 text-brand-accent" />
+              <div className="absolute bottom-3 left-3 right-3 sm:bottom-4 sm:left-4 sm:right-4 p-3 sm:p-4 rounded-xl glass-panel shadow-lg border border-white/60">
+                <div className="flex items-center justify-between gap-2">
+                  <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
+                    <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-lg bg-[#292725] text-white flex items-center justify-center flex-shrink-0 skeuo-icon-well shadow-subtle">
+                      <Factory className="w-4 h-4 sm:w-5 sm:h-5 text-brand-accent" />
                     </div>
-                    <div>
-                      <h4 className="text-sm font-bold text-brand-text">Industrial Grade Quality</h4>
-                      <p className="text-xs text-brand-muted">Calibrated testing &amp; vocational trainers</p>
+                    <div className="min-w-0">
+                      <h4 className="text-xs sm:text-sm font-bold text-brand-text truncate">Industrial Grade Quality</h4>
+                      <p className="text-[10px] sm:text-xs text-brand-muted truncate">Calibrated testing &amp; vocational trainers</p>
                     </div>
                   </div>
-                  <span className="text-xs font-semibold text-brand-accent flex items-center gap-0.5">
+                  <span className="text-[11px] sm:text-xs font-semibold text-brand-accent flex items-center gap-0.5 flex-shrink-0">
                     Certified <CheckCircle2 className="w-3.5 h-3.5" />
                   </span>
                 </div>

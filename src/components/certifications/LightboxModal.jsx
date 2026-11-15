@@ -63,27 +63,27 @@ export default function LightboxModal({ certificate, onClose }) {
         onClick={(e) => e.stopPropagation()}
       >
         {/* Top Interactive Header */}
-        <div className="flex flex-wrap items-center justify-between gap-3 p-3.5 sm:p-4 border-b border-brand-border bg-gradient-to-b from-white to-[#F8F7F4] flex-shrink-0">
+        <div className="flex items-center justify-between gap-2 p-3 sm:p-4 border-b border-brand-border bg-gradient-to-b from-white to-[#F8F7F4] flex-shrink-0">
           
           {/* Certificate Title & Status */}
-          <div className="flex items-center gap-3 min-w-0 flex-1">
-            <div className={`w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0 skeuo-icon-well ${
+          <div className="flex items-center gap-2.5 sm:gap-3 min-w-0 flex-1">
+            <div className={`w-8 h-8 sm:w-9 sm:h-9 rounded-xl flex items-center justify-center flex-shrink-0 skeuo-icon-well ${
               isPdf ? 'bg-red-50 text-red-600 border border-red-200' : 'bg-[#F5ECE6] text-brand-accent border border-[#D4CDC5]'
             }`}>
-              {isPdf ? <FileText className="w-5 h-5" /> : <ShieldCheck className="w-5 h-5" />}
+              {isPdf ? <FileText className="w-4 h-4 sm:w-5 sm:h-5" /> : <ShieldCheck className="w-4 h-4 sm:w-5 sm:h-5" />}
             </div>
             <div className="min-w-0">
-              <div className="flex items-center gap-2">
-                <h3 className="text-sm sm:text-base font-bold text-brand-text truncate">
+              <div className="flex items-center gap-1.5 sm:gap-2">
+                <h3 className="text-xs sm:text-base font-bold text-brand-text truncate">
                   {certificate.title}
                 </h3>
                 {isPdf && (
-                  <span className="px-2 py-0.5 rounded text-[10px] font-extrabold uppercase tracking-wide bg-red-100 text-red-700 border border-red-200 flex-shrink-0 skeuo-badge">
-                    PDF Document
+                  <span className="px-1.5 sm:px-2 py-0.5 rounded text-[9px] sm:text-[10px] font-extrabold uppercase tracking-wide bg-red-100 text-red-700 border border-red-200 flex-shrink-0 skeuo-badge">
+                    PDF
                   </span>
                 )}
               </div>
-              <p className="text-xs text-brand-muted truncate">
+              <p className="text-[10px] sm:text-xs text-brand-muted truncate">
                 {certificate.issuing_organization} • Verified Accreditation
               </p>
             </div>
@@ -96,10 +96,10 @@ export default function LightboxModal({ certificate, onClose }) {
               href={certificate.image_url}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg skeuo-btn-light active:scale-[0.98]"
+              className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 text-xs font-semibold rounded-lg skeuo-btn-light active:scale-[0.98]"
               title="Open full document in new tab"
             >
-              <ExternalLink className="w-3.5 h-3.5" />
+              <ExternalLink className="w-3.5 h-3.5 text-brand-accent" />
               <span className="hidden sm:inline">Open in Tab</span>
             </a>
 
@@ -109,7 +109,7 @@ export default function LightboxModal({ certificate, onClose }) {
               download={`${certificate.title || 'certificate'}.pdf`}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg skeuo-btn-light active:scale-[0.98]"
+              className="hidden xs:inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 text-xs font-semibold rounded-lg skeuo-btn-light active:scale-[0.98]"
               title="Download official file"
             >
               <Download className="w-3.5 h-3.5" />
@@ -140,13 +140,13 @@ export default function LightboxModal({ certificate, onClose }) {
               </button>
             )}
 
-            {/* Close Button */}
+            {/* Prominent Always-Visible Close Button */}
             <button
               onClick={onClose}
-              className="p-1.5 sm:p-2 rounded-xl text-slate-500 hover:text-brand-text skeuo-btn-light active:scale-95 ml-1"
+              className="p-1.5 sm:p-2 rounded-xl text-slate-600 hover:text-brand-text skeuo-btn-light active:scale-95 ml-0.5 sm:ml-1 flex-shrink-0"
               aria-label="Close modal"
             >
-              <X className="w-5 h-5" />
+              <X className="w-5 h-5 text-brand-text" />
             </button>
           </div>
         </div>

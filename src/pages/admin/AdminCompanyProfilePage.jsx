@@ -140,7 +140,7 @@ export default function AdminCompanyProfilePage() {
     <div className="max-w-4xl mx-auto space-y-6 pb-12">
       
       {/* Header */}
-      <div className="flex items-center justify-between">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h2 className="text-xl font-extrabold text-brand-text">Company Profile &amp; Leadership</h2>
           <p className="text-xs text-brand-muted">
@@ -152,7 +152,7 @@ export default function AdminCompanyProfilePage() {
           type="button"
           disabled={loading}
           onClick={handleSave}
-          className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl skeuo-btn-accent text-white text-xs font-semibold disabled:opacity-50 active:scale-[0.98]"
+          className="inline-flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-xl skeuo-btn-accent text-white text-xs font-semibold disabled:opacity-50 active:scale-[0.98] self-start sm:self-auto"
         >
           <Save className="w-4 h-4" />
           <span>{loading ? 'Saving...' : 'Save Profile Changes'}</span>
@@ -162,7 +162,7 @@ export default function AdminCompanyProfilePage() {
       <form onSubmit={handleSave} className="space-y-6">
         
         {/* Section 1: Business Overview */}
-        <div className="bg-white p-6 rounded-2xl border border-brand-border skeuo-card space-y-4">
+        <div className="bg-white p-4 sm:p-6 rounded-2xl border border-brand-border skeuo-card space-y-4">
           <div className="flex items-center gap-2 border-b border-brand-border/60 pb-3">
             <Building className="w-4 h-4 text-brand-accent" />
             <h3 className="text-sm font-bold text-brand-text">Company Core Details</h3>
@@ -236,7 +236,7 @@ export default function AdminCompanyProfilePage() {
         </div>
 
         {/* Section 2: Owner / Leadership Profile */}
-        <div className="bg-white p-6 rounded-2xl border border-brand-border skeuo-card space-y-4">
+        <div className="bg-white p-4 sm:p-6 rounded-2xl border border-brand-border skeuo-card space-y-4">
           <div className="flex items-center gap-2 border-b border-brand-border/60 pb-3">
             <User className="w-4 h-4 text-brand-accent" />
             <h3 className="text-sm font-bold text-brand-text">
@@ -336,7 +336,7 @@ export default function AdminCompanyProfilePage() {
         </div>
 
         {/* Section 3: Mission & Vision */}
-        <div className="bg-white p-6 rounded-2xl border border-brand-border skeuo-card space-y-4">
+        <div className="bg-white p-4 sm:p-6 rounded-2xl border border-brand-border skeuo-card space-y-4">
           <div className="flex items-center gap-2 border-b border-brand-border/60 pb-3">
             <Target className="w-4 h-4 text-brand-accent" />
             <h3 className="text-sm font-bold text-brand-text">Mission &amp; Vision</h3>
@@ -374,7 +374,7 @@ export default function AdminCompanyProfilePage() {
           <button
             type="submit"
             disabled={loading}
-            className="px-6 py-3 rounded-xl skeuo-btn-accent text-white text-xs font-bold disabled:opacity-50"
+            className="w-full sm:w-auto px-6 py-3 rounded-xl skeuo-btn-accent text-white text-xs font-bold disabled:opacity-50 active:scale-[0.98]"
           >
             {loading ? 'Saving to Database...' : 'Save All Company Details'}
           </button>

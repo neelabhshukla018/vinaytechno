@@ -7,6 +7,7 @@ import { useData } from '../../context/DataContext';
 export default function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [mobileProductsOpen, setMobileProductsOpen] = useState(true);
   const [productsDropdownOpen, setProductsDropdownOpen] = useState(false);
   const location = useLocation();
   const { categories, companyProfile } = useData();
@@ -43,20 +44,20 @@ export default function Navbar() {
       {/* Top micro bar for corporate credentials */}
       <div className="bg-[#242220] text-[#D4CDC5] text-xs py-2 px-4 border-b border-[#383431] hidden md:block">
         <div className="max-w-7xl mx-auto flex items-center justify-between">
-          <div className="flex items-center gap-6">
-            <span className="flex items-center gap-1.5 text-[#D4CDC5]">
-              <ShieldCheck className="w-3.5 h-3.5 text-brand-accent" />
-              <span>MSME Certified &amp; GeM Registered Supplier</span>
+          <div className="flex items-center gap-3 xl:gap-6 min-w-0">
+            <span className="flex items-center gap-1.5 text-[#D4CDC5] truncate">
+              <ShieldCheck className="w-3.5 h-3.5 text-brand-accent flex-shrink-0" />
+              <span className="truncate">MSME Certified &amp; GeM Registered Supplier</span>
             </span>
-            <span className="text-[#A69B8D]">•</span>
-            <span className="text-[#D4CDC5]">ISO 9001:2015 Compliant Laboratory Equipment</span>
+            <span className="text-[#A69B8D] hidden xl:inline">•</span>
+            <span className="text-[#D4CDC5] hidden xl:inline truncate">ISO 9001:2015 Compliant Laboratory Equipment</span>
           </div>
-          <div className="flex items-center gap-6">
+          <div className="flex items-center gap-4 xl:gap-6 flex-shrink-0">
             <a href={`tel:${companyProfile?.phone || '+918707486915'}`} className="flex items-center gap-1.5 hover:text-white transition-colors cursor-pointer">
               <Phone className="w-3 h-3 text-brand-accent" />
               <span>{companyProfile?.phone || '+91-8707486915'}</span>
             </a>
-            <a href={`mailto:${companyProfile?.email || 'sst3052020@gmail.com'}`} className="flex items-center gap-1.5 hover:text-white transition-colors cursor-pointer">
+            <a href={`mailto:${companyProfile?.email || 'sst3052020@gmail.com'}`} className="hidden lg:flex items-center gap-1.5 hover:text-white transition-colors cursor-pointer">
               <Mail className="w-3 h-3 text-brand-accent" />
               <span>{companyProfile?.email || 'sst3052020@gmail.com'}</span>
             </a>
@@ -78,7 +79,7 @@ export default function Navbar() {
             <Logo size="md" />
 
             {/* Desktop Navigation */}
-            <nav className="hidden lg:flex items-center gap-8">
+            <nav className="hidden lg:flex items-center gap-4 xl:gap-8">
               <NavLink to="/" className={navLinkClass}>
                 Home
               </NavLink>
@@ -95,7 +96,7 @@ export default function Navbar() {
               >
                 <Link
                   to="/products"
-                  className={`inline-flex items-center gap-1 text-sm font-semibold py-1.5 px-3 rounded-lg transition-all duration-200 hover:text-brand-accent hover:bg-black/[0.03] ${
+                  className={`inline-flex items-center gap-1 text-sm font-semibold py-1.5 px-2.5 xl:px-3 rounded-lg transition-all duration-200 hover:text-brand-accent hover:bg-black/[0.03] ${
                     location.pathname.startsWith('/products') ? 'text-brand-accent bg-black/[0.04] shadow-[inset_0_1px_2px_rgba(41,39,37,0.06)]' : 'text-brand-text'
                   }`}
                 >
@@ -156,10 +157,10 @@ export default function Navbar() {
             </nav>
 
             {/* Desktop Actions */}
-            <div className="hidden lg:flex items-center gap-4">
+            <div className="hidden lg:flex items-center gap-3 xl:gap-4">
               <Link
                 to="/contact?type=quote"
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl skeuo-btn-accent text-sm font-semibold active:scale-[0.98]"
+                className="inline-flex items-center gap-2 px-4 xl:px-5 py-2.5 rounded-xl skeuo-btn-accent text-xs xl:text-sm font-semibold active:scale-[0.98]"
               >
                 <span>Get a Quote</span>
                 <ArrowRight className="w-4 h-4" />
@@ -171,80 +172,118 @@ export default function Navbar() {
               <button
                 type="button"
                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                className="p-2 rounded-lg text-brand-text hover:bg-slate-100 transition-colors focus:outline-none"
+                className="p-2.5 rounded-xl text-brand-text hover:bg-black/[0.05] transition-colors focus:outline-none skeuo-btn-light active:scale-95"
                 aria-label="Toggle navigation"
               >
-                {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+                {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
               </button>
             </div>
           </div>
         </div>
 
+        {/* Mobile Backdrop */}
+        {mobileMenuOpen && (
+          <div
+            className="fixed inset-0 top-[80px] z-30 bg-black/40 backdrop-blur-xs lg:hidden"
+            onClick={() => setMobileMenuOpen(false)}
+          />
+        )}
+
         {/* Mobile Navigation Drawer */}
         {mobileMenuOpen && (
-          <div className="lg:hidden border-t border-[#D8D8D8] bg-[#E5E5E5] px-4 pt-3 pb-6 shadow-lg animate-in slide-in-from-top-4 duration-200">
+          <div className="relative z-40 lg:hidden border-t border-[#D8D8D8] bg-[#E5E5E5] px-4 pt-3 pb-6 shadow-xl animate-in slide-in-from-top-4 duration-200 max-h-[calc(100vh-80px)] overflow-y-auto">
             <div className="space-y-1">
               <NavLink
                 to="/"
-                className="block px-3 py-2.5 rounded-lg text-base font-medium text-brand-text hover:bg-brand-bg hover:text-brand-accent transition-colors"
+                onClick={() => setMobileMenuOpen(false)}
+                className="block px-3.5 py-2.5 rounded-xl text-sm font-semibold text-brand-text hover:bg-brand-bg hover:text-brand-accent transition-colors"
               >
                 Home
               </NavLink>
               <NavLink
                 to="/about"
-                className="block px-3 py-2.5 rounded-lg text-base font-medium text-brand-text hover:bg-brand-bg hover:text-brand-accent transition-colors"
+                onClick={() => setMobileMenuOpen(false)}
+                className="block px-3.5 py-2.5 rounded-xl text-sm font-semibold text-brand-text hover:bg-brand-bg hover:text-brand-accent transition-colors"
               >
                 About Us
               </NavLink>
 
-              <div className="py-2">
-                <div className="px-3 text-xs font-semibold uppercase tracking-wider text-brand-muted mb-1">
-                  Product Categories
-                </div>
-                {categories.map((cat) => (
-                  <Link
-                    key={cat.id}
-                    to={`/products?category=${cat.slug}`}
-                    className="block px-3 py-2 rounded-lg text-sm text-brand-text hover:bg-brand-bg hover:text-brand-accent pl-6 transition-colors"
-                  >
-                    • {cat.name}
-                  </Link>
-                ))}
-                <Link
-                  to="/products"
-                  className="block px-3 py-2 text-sm font-medium text-brand-accent pl-6 hover:underline"
+              {/* Responsive Products Accordion Dropdown */}
+              <div className="py-1">
+                <button
+                  type="button"
+                  onClick={() => setMobileProductsOpen(!mobileProductsOpen)}
+                  className="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-semibold text-brand-text hover:bg-brand-bg hover:text-brand-accent transition-colors"
                 >
-                  View All Products &rarr;
-                </Link>
+                  <span className="flex items-center gap-2">
+                    <span>Products</span>
+                    <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-brand-accent text-white">
+                      {categories.length}
+                    </span>
+                  </span>
+                  <ChevronDown className={`w-4 h-4 transition-transform duration-200 ${mobileProductsOpen ? 'rotate-180 text-brand-accent' : 'text-brand-muted'}`} />
+                </button>
+
+                {mobileProductsOpen && (
+                  <div className="mt-1 ml-2 pl-3 border-l-2 border-brand-accent/40 space-y-1 py-1 animate-in fade-in duration-150">
+                    {categories.map((cat) => {
+                      const Icon = categoryIcons[cat.slug] || Zap;
+                      return (
+                        <Link
+                          key={cat.id}
+                          to={`/products?category=${cat.slug}`}
+                          onClick={() => setMobileMenuOpen(false)}
+                          className="flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs font-medium text-brand-text hover:bg-brand-bg hover:text-brand-accent transition-colors"
+                        >
+                          <div className="w-6 h-6 rounded-md bg-[#F5ECE6] text-brand-accent flex items-center justify-center flex-shrink-0">
+                            <Icon className="w-3.5 h-3.5" />
+                          </div>
+                          <span className="truncate">{cat.name}</span>
+                        </Link>
+                      );
+                    })}
+                    <Link
+                      to="/products"
+                      onClick={() => setMobileMenuOpen(false)}
+                      className="flex items-center justify-between px-3 py-2 text-xs font-bold text-brand-accent hover:underline pt-1"
+                    >
+                      <span>Explore All Products</span>
+                      <ArrowRight className="w-3.5 h-3.5" />
+                    </Link>
+                  </div>
+                )}
               </div>
 
               <NavLink
                 to="/certifications"
-                className="block px-3 py-2.5 rounded-lg text-base font-medium text-brand-text hover:bg-brand-bg hover:text-brand-accent transition-colors"
+                onClick={() => setMobileMenuOpen(false)}
+                className="block px-3.5 py-2.5 rounded-xl text-sm font-semibold text-brand-text hover:bg-brand-bg hover:text-brand-accent transition-colors"
               >
                 Certifications
               </NavLink>
               <NavLink
                 to="/contact"
-                className="block px-3 py-2.5 rounded-lg text-base font-medium text-brand-text hover:bg-brand-bg hover:text-brand-accent transition-colors"
+                onClick={() => setMobileMenuOpen(false)}
+                className="block px-3.5 py-2.5 rounded-xl text-sm font-semibold text-brand-text hover:bg-brand-bg hover:text-brand-accent transition-colors"
               >
                 Contact Us
               </NavLink>
             </div>
 
-            <div className="mt-5 pt-5 border-t border-brand-border space-y-3">
+            <div className="mt-4 pt-4 border-t border-brand-border space-y-3">
               <Link
                 to="/contact?type=quote"
+                onClick={() => setMobileMenuOpen(false)}
                 className="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-xl skeuo-btn-accent text-sm font-semibold active:scale-[0.98] transition-all"
               >
                 <span>Request a Quote</span>
                 <ArrowRight className="w-4 h-4" />
               </Link>
 
-              <div className="text-center pt-2">
-                <span className="text-xs text-brand-muted">
+              <div className="text-center pt-1 flex flex-col items-center gap-1 text-xs text-brand-muted">
+                <a href={`tel:${companyProfile?.phone || '+918707486915'}`} className="hover:text-brand-accent font-medium">
                   Support: {companyProfile?.phone || '+91-8707486915'}
-                </span>
+                </a>
               </div>
             </div>
           </div>

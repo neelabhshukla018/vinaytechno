@@ -112,15 +112,15 @@ export default function CertificateFolderCard({ certificate, onQuickPreview }) {
         href={certificate.image_url}
         target="_blank"
         rel="noopener noreferrer"
-        className="block relative h-64 p-5 overflow-hidden border-b border-brand-border/80 cursor-pointer focus:outline-none"
+        className="block relative h-56 sm:h-64 p-3.5 sm:p-5 overflow-hidden border-b border-brand-border/80 cursor-pointer focus:outline-none"
         title={`Open ${certificate.title} in new tab`}
       >
         {/* Certificate Folder Cover Art with physical folder depth */}
-        <div className={`w-full h-full rounded-2xl border border-brand-border shadow-[inset_0_1px_0_rgba(255,255,255,0.95),0_2px_6px_rgba(41,39,37,0.06)] p-4 flex flex-col justify-between relative overflow-hidden transition-all duration-500 group-hover:scale-[1.02] group-hover:border-brand-accent/40 ${theme.folderBg}`}>
+        <div className={`w-full h-full rounded-2xl border border-brand-border shadow-[inset_0_1px_0_rgba(255,255,255,0.95),0_2px_6px_rgba(41,39,37,0.06)] p-3 sm:p-4 flex flex-col justify-between relative overflow-hidden transition-all duration-500 group-hover:scale-[1.02] group-hover:border-brand-accent/40 ${theme.folderBg}`}>
           
           {/* Top Folder Tab & Badges */}
           <div className="flex items-center justify-between relative z-10">
-            <span className={`px-2.5 py-1 rounded-lg text-[11px] font-black tracking-wider uppercase border skeuo-badge flex items-center gap-1.5 ${theme.badgeBg}`}>
+            <span className={`px-2.5 py-1 rounded-lg text-[10px] sm:text-[11px] font-black tracking-wider uppercase border skeuo-badge flex items-center gap-1.5 ${theme.badgeBg}`}>
               <FileText className="w-3.5 h-3.5 text-current flex-shrink-0" />
               <span>{theme.tag}</span>
             </span>
@@ -134,7 +134,7 @@ export default function CertificateFolderCard({ certificate, onQuickPreview }) {
           {/* Centerpiece: Prominent Bold Lettering (MSME, ISO, GST, etc.) */}
           <div className="text-center relative z-10 py-1 my-auto">
             {/* Giant Acronym stamped on folder */}
-            <h2 className={`text-4xl sm:text-5xl font-black tracking-tighter bg-gradient-to-r ${theme.accentColor} bg-clip-text text-transparent drop-shadow-xs font-heading`}>
+            <h2 className={`text-3xl sm:text-4xl lg:text-5xl font-black tracking-tighter bg-gradient-to-r ${theme.accentColor} bg-clip-text text-transparent drop-shadow-xs font-heading`}>
               {theme.acronym}
             </h2>
             <p className="text-[11px] font-bold text-brand-text tracking-tight mt-1 line-clamp-1">

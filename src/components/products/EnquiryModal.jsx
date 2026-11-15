@@ -62,24 +62,24 @@ export default function EnquiryModal({ product, isOpen, onClose }) {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#292725]/80 backdrop-blur-sm animate-in fade-in duration-200"
+      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-[#292725]/80 backdrop-blur-sm animate-in fade-in duration-200"
       onClick={onClose}
     >
       <div
-        className="relative max-w-xl w-full bg-white rounded-3xl skeuo-modal overflow-hidden max-h-[95vh] flex flex-col"
+        className="relative max-w-xl w-full bg-white rounded-2xl sm:rounded-3xl skeuo-modal overflow-hidden max-h-[92vh] flex flex-col"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
-        <div className="flex items-center justify-between p-5 border-b border-brand-border bg-gradient-to-b from-white to-brand-bg/50">
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-[#F5ECE6] text-brand-accent flex items-center justify-center skeuo-icon-well">
-              <Package className="w-5 h-5" />
+        <div className="flex items-center justify-between p-4 sm:p-5 border-b border-brand-border bg-gradient-to-b from-white to-brand-bg/50">
+          <div className="flex items-center gap-2.5 sm:gap-3">
+            <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-[#F5ECE6] text-brand-accent flex items-center justify-center skeuo-icon-well flex-shrink-0">
+              <Package className="w-4 h-4 sm:w-5 sm:h-5" />
             </div>
             <div>
-              <h3 className="text-lg font-bold text-brand-text">
+              <h3 className="text-base sm:text-lg font-bold text-brand-text">
                 {product ? 'Request Product Quotation' : 'Equipment Inquiry'}
               </h3>
-              <p className="text-xs text-brand-muted">
+              <p className="text-[11px] sm:text-xs text-brand-muted line-clamp-1">
                 {product ? product.name : 'Prompt response from SS Technology engineering team'}
               </p>
             </div>
@@ -87,24 +87,24 @@ export default function EnquiryModal({ product, isOpen, onClose }) {
 
           <button
             onClick={onClose}
-            className="p-2 rounded-xl text-slate-500 hover:text-brand-text skeuo-btn-light active:scale-95 transition-colors"
+            className="p-1.5 sm:p-2 rounded-xl text-slate-500 hover:text-brand-text skeuo-btn-light active:scale-95 transition-colors"
           >
-            <X className="w-5 h-5" />
+            <X className="w-4 h-4 sm:w-5 sm:h-5" />
           </button>
         </div>
 
         {/* Modal Body */}
-        <div className="p-6 overflow-y-auto">
+        <div className="p-4 sm:p-6 overflow-y-auto">
           {success ? (
-            <div className="text-center py-8 space-y-4">
-              <div className="w-16 h-16 bg-[#F5ECE6] text-brand-accent rounded-full flex items-center justify-center mx-auto skeuo-icon-well">
-                <CheckCircle2 className="w-10 h-10" />
+            <div className="text-center py-6 sm:py-8 space-y-4">
+              <div className="w-14 h-14 sm:w-16 sm:h-16 bg-[#F5ECE6] text-brand-accent rounded-full flex items-center justify-center mx-auto skeuo-icon-well">
+                <CheckCircle2 className="w-8 h-8 sm:w-10 sm:h-10" />
               </div>
-              <h4 className="text-xl font-bold text-brand-text">Quotation Request Received!</h4>
-              <p className="text-sm text-brand-muted max-w-sm mx-auto leading-relaxed">
+              <h4 className="text-lg sm:text-xl font-bold text-brand-text">Quotation Request Received!</h4>
+              <p className="text-xs sm:text-sm text-brand-muted max-w-sm mx-auto leading-relaxed">
                 Thank you for your interest. Our technical sales team will review your specifications and contact you shortly with an official quotation.
               </p>
-              <div className="pt-4">
+              <div className="pt-3 sm:pt-4">
                 <button
                   onClick={handleReset}
                   className="px-6 py-2.5 skeuo-btn-accent rounded-xl text-sm font-semibold active:scale-[0.98]"
@@ -114,23 +114,23 @@ export default function EnquiryModal({ product, isOpen, onClose }) {
               </div>
             </div>
           ) : (
-            <form onSubmit={handleSubmit} className="space-y-4">
+            <form onSubmit={handleSubmit} className="space-y-3.5 sm:space-y-4">
               {product && (
-                <div className="p-3 bg-brand-bg rounded-xl border border-brand-border skeuo-well flex items-center gap-3">
+                <div className="p-2.5 sm:p-3 bg-brand-bg rounded-xl border border-brand-border skeuo-well flex items-center gap-3">
                   <img
                     src={product.main_image || DEFAULT_PRODUCT_IMAGE}
                     alt={product.name}
-                    className="w-12 h-12 object-cover rounded-lg border border-brand-border shadow-xs"
+                    className="w-10 h-10 sm:w-12 sm:h-12 object-cover rounded-lg border border-brand-border shadow-xs flex-shrink-0"
                     onError={(e) => handleImageError(e, DEFAULT_PRODUCT_IMAGE)}
                   />
-                  <div>
+                  <div className="min-w-0">
                     <span className="text-[10px] uppercase font-bold text-brand-accent tracking-wider block">Selected Item</span>
                     <span className="text-xs font-bold text-brand-text line-clamp-1">{product.name}</span>
                   </div>
                 </div>
               )}
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
                 <div>
                   <label className="block text-xs font-semibold text-brand-text mb-1">
                     Your Name *
@@ -166,7 +166,7 @@ export default function EnquiryModal({ product, isOpen, onClose }) {
                 </div>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
                 <div>
                   <label className="block text-xs font-semibold text-brand-text mb-1">
                     Phone / WhatsApp

@@ -26,22 +26,22 @@ export default function CategoryCards() {
   };
 
   return (
-    <section className="py-20 bg-brand-bgSecondary border-b border-brand-border">
+    <section className="py-12 sm:py-20 bg-brand-bgSecondary border-b border-brand-border">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
         {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 sm:gap-6 mb-8 sm:mb-12">
           <div>
             <span className="text-xs font-bold uppercase tracking-widest text-brand-accent mb-2 block">
               Core Equipment Domains
             </span>
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-brand-text tracking-tight">
+            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-brand-text tracking-tight">
               Specialized Laboratory &amp; Workshop Categories
             </h2>
           </div>
           <Link
             to="/products"
-            className="inline-flex items-center gap-2 text-sm font-semibold text-brand-text hover:text-brand-accent transition-colors group"
+            className="inline-flex items-center gap-2 text-sm font-semibold text-brand-text hover:text-brand-accent transition-colors group self-start md:self-auto"
           >
             <span>View Full Product Catalogue</span>
             <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
@@ -49,7 +49,7 @@ export default function CategoryCards() {
         </div>
 
         {/* 3 Premium Category Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
           {categories.slice(0, 3).map((cat) => {
             const visual = categoryVisuals[cat.slug] || {
               icon: Zap,

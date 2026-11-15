@@ -143,7 +143,7 @@ export default function AdminCategoriesPage() {
     <div className="space-y-6">
       
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
         <div>
           <h2 className="text-xl font-extrabold text-brand-text">Equipment Categories</h2>
           <p className="text-xs text-brand-muted">
@@ -153,7 +153,7 @@ export default function AdminCategoriesPage() {
 
         <button
           onClick={openAddModal}
-          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl skeuo-btn-accent text-white text-xs font-semibold self-start sm:self-auto active:scale-[0.98]"
+          className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl skeuo-btn-accent text-white text-xs font-semibold active:scale-[0.98] min-h-[44px] sm:min-h-0"
         >
           <Plus className="w-4 h-4" />
           <span>Add New Category</span>
@@ -161,7 +161,7 @@ export default function AdminCategoriesPage() {
       </div>
 
       {/* Categories Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
         {categories.map((cat) => {
           const productCount = products.filter(
             p => p.category_id === cat.id || p.category?.slug === cat.slug
@@ -233,8 +233,8 @@ export default function AdminCategoriesPage() {
 
       {/* Add / Edit Category Modal */}
       {isModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs animate-in fade-in duration-200">
-          <div className="bg-white rounded-3xl max-w-lg w-full p-6 skeuo-modal space-y-5">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/60 backdrop-blur-xs animate-in fade-in duration-200">
+          <div className="bg-white rounded-2xl sm:rounded-3xl max-w-lg w-full p-4 sm:p-6 skeuo-modal space-y-4 sm:space-y-5 max-h-[90vh] overflow-y-auto">
             <div className="flex items-center justify-between border-b border-brand-border pb-3">
               <h3 className="text-base font-bold text-brand-text">
                 {editingCategory ? 'Edit Category' : 'Create New Category'}

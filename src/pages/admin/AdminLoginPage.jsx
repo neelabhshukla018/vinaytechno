@@ -52,7 +52,7 @@ export default function AdminLoginPage() {
   };
 
   return (
-    <div className="min-h-screen bg-brand-bg flex flex-col justify-center py-12 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-brand-bg flex flex-col justify-center py-8 sm:py-12 px-4 sm:px-6 lg:px-8">
       {/* Background subtle technical pattern */}
       <div className="absolute inset-0 bg-tech-grid opacity-30 pointer-events-none" />
 
@@ -66,8 +66,8 @@ export default function AdminLoginPage() {
         </p>
       </div>
 
-      <div className="mt-8 sm:mx-auto sm:w-full sm:max-w-md relative z-10">
-        <div className="bg-white py-8 px-6 skeuo-card rounded-3xl sm:px-10">
+      <div className="mt-6 sm:mt-8 sm:mx-auto sm:w-full sm:max-w-md relative z-10">
+        <div className="bg-white py-6 sm:py-8 px-4 sm:px-10 skeuo-card rounded-3xl">
           
           {isSecretKey && (
             <div className="mb-6 p-4 rounded-2xl bg-rose-50 border border-rose-300 text-rose-900 text-xs space-y-2 skeuo-badge">

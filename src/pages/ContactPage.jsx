@@ -105,17 +105,17 @@ export default function ContactPage() {
   return (
     <div className="bg-brand-bg min-h-screen pb-24">
       {/* Banner */}
-      <section className="bg-[#242220] text-white py-16 border-b border-[#383431] relative overflow-hidden">
+      <section className="bg-[#242220] text-white py-12 sm:py-16 border-b border-[#383431] relative overflow-hidden">
         <div className="absolute inset-0 bg-tech-grid opacity-20 pointer-events-none" />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
           <div className="max-w-3xl">
-            <span className="text-xs font-bold uppercase tracking-widest text-brand-accent mb-3 block">
+            <span className="text-xs font-bold uppercase tracking-widest text-brand-accent mb-2 sm:mb-3 block">
               Contact &amp; Procurement
             </span>
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight font-heading text-white">
+            <h1 className="text-2xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight font-heading text-white">
               Direct Engineering Consultation &amp; Quotations
             </h1>
-            <p className="mt-3 text-slate-300 text-sm sm:text-base leading-relaxed">
+            <p className="mt-2.5 sm:mt-3 text-slate-300 text-xs sm:text-base leading-relaxed">
               Reach out to our sales and technical team for tender inquiries, laboratory equipment sizing, proforma invoices, or custom manufacturing requirements.
             </p>
           </div>
@@ -123,17 +123,17 @@ export default function ContactPage() {
       </section>
 
       {/* Main Grid */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 sm:pt-12">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
           
           {/* Left Column: Contact Cards & Info */}
           <div className="lg:col-span-5 space-y-6">
-            <div className="skeuo-card p-6 sm:p-8 space-y-6">
-              <h3 className="text-xl font-bold text-brand-text">
+            <div className="skeuo-card p-5 sm:p-8 space-y-5 sm:space-y-6">
+              <h3 className="text-lg sm:text-xl font-bold text-brand-text">
                 Corporate Office &amp; Operations
               </h3>
 
-              <div className="space-y-4 text-sm text-slate-700">
+              <div className="space-y-4 text-xs sm:text-sm text-slate-700">
                 {/* Address */}
                 <div className="flex items-start gap-3.5 group">
                   <div className="w-10 h-10 rounded-xl skeuo-icon-well flex items-center justify-center flex-shrink-0 mt-0.5 group-hover:bg-[#292725] group-hover:text-white transition-all">
@@ -192,7 +192,7 @@ export default function ContactPage() {
                   href={`https://wa.me/918707486915?text=${encodeURIComponent("Hello SS Technology, I would like to inquire about laboratory equipment.")}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-emerald-600 text-white font-semibold text-sm hover:bg-emerald-700 shadow-md shadow-emerald-700/20 border-t border-white/20 active:translate-y-[1px] active:scale-[0.98] transition-all"
+                  className="w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-emerald-600 text-white font-semibold text-xs sm:text-sm hover:bg-emerald-700 shadow-md shadow-emerald-700/20 border-t border-white/20 active:translate-y-[1px] active:scale-[0.98] transition-all min-h-[44px]"
                 >
                   <MessageSquare className="w-4 h-4" />
                   <span>Chat on WhatsApp (+91-8707486915)</span>
@@ -201,20 +201,20 @@ export default function ContactPage() {
             </div>
 
             {/* Facility & Operations Center Visual */}
-            <div className="skeuo-card overflow-hidden p-3">
-              <div className="w-full h-44 rounded-2xl overflow-hidden bg-slate-900 relative group shadow-skeuo-well">
+            <div className="skeuo-card overflow-hidden p-2.5 sm:p-3">
+              <div className="w-full h-36 sm:h-44 rounded-xl sm:rounded-2xl overflow-hidden bg-slate-900 relative group shadow-skeuo-well">
                 <img
                   src="https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=800&q=80"
                   alt="SS Technology Equipment & Supply Facility"
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                   loading="lazy"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#242220]/80 via-transparent to-transparent flex items-end p-4">
+                <div className="absolute inset-0 bg-gradient-to-t from-[#242220]/80 via-transparent to-transparent flex items-end p-3.5 sm:p-4">
                   <div>
                     <span className="text-[10px] font-bold text-brand-accent uppercase tracking-wider block">
                       Central Facility &amp; Dispatch
                     </span>
-                    <span className="text-sm font-bold text-white">
+                    <span className="text-xs sm:text-sm font-bold text-white">
                       Sultanpur Testing &amp; Operations Hub
                     </span>
                   </div>
@@ -223,8 +223,8 @@ export default function ContactPage() {
             </div>
 
             {/* Google Map Box */}
-            <div className="skeuo-card overflow-hidden p-3">
-              <div className="w-full h-56 rounded-2xl overflow-hidden bg-slate-100 relative shadow-skeuo-well">
+            <div className="skeuo-card overflow-hidden p-2.5 sm:p-3">
+              <div className="w-full h-48 sm:h-56 rounded-xl sm:rounded-2xl overflow-hidden bg-slate-100 relative shadow-skeuo-well">
                 <iframe
                   title="SS Technology Sultanpur Location"
                   src="https://maps.google.com/maps?q=RajaRam%20Market%20Payagipur%20Prayagraj%20Road%20Sultanpur%20Uttar%20Pradesh%20228001&t=&z=15&ie=UTF8&iwloc=&output=embed"
@@ -249,16 +249,16 @@ export default function ContactPage() {
 
           {/* Right Column: Contact & Quotation Form */}
           <div className="lg:col-span-7">
-            <div className="skeuo-card p-8 sm:p-10">
+            <div className="skeuo-card p-5 sm:p-8 lg:p-10">
               
               <div className="mb-6">
                 <span className="text-xs font-bold uppercase tracking-widest text-brand-accent mb-1 block">
                   Official Communication Channel
                 </span>
-                <h2 className="text-2xl sm:text-3xl font-extrabold text-brand-text tracking-tight">
+                <h2 className="text-xl sm:text-2xl lg:text-3xl font-extrabold text-brand-text tracking-tight">
                   Request Quotation / Technical Inquiry
                 </h2>
-                <p className="mt-2 text-sm text-brand-muted">
+                <p className="mt-2 text-xs sm:text-sm text-brand-muted">
                   Complete the form below to receive itemized pricing, delivery timelines, and official catalogs.
                 </p>
               </div>

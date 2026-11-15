@@ -5,26 +5,26 @@ export default function TermsModal({ isOpen, onClose }) {
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 overflow-y-auto bg-black/60 backdrop-blur-xs flex items-center justify-center p-4 animate-in fade-in duration-200">
+    <div className="fixed inset-0 z-50 overflow-y-auto bg-black/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4 animate-in fade-in duration-200">
       <div
-        className="relative bg-white rounded-3xl max-w-2xl w-full max-h-[85vh] flex flex-col skeuo-modal overflow-hidden"
+        className="relative bg-white rounded-2xl sm:rounded-3xl max-w-2xl w-full max-h-[88vh] sm:max-h-[85vh] flex flex-col skeuo-modal overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
-        <div className="p-6 bg-[#242220] text-white flex items-center justify-between border-b border-[#383431] flex-shrink-0 shadow-[inset_0_1px_0_rgba(255,255,255,0.12)]">
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-[#B96840]/20 border border-[#B96840]/30 flex items-center justify-center text-brand-accent skeuo-icon-well">
-              <ShieldCheck className="w-5 h-5" />
+        <div className="p-4 sm:p-6 bg-[#242220] text-white flex items-center justify-between border-b border-[#383431] flex-shrink-0 shadow-[inset_0_1px_0_rgba(255,255,255,0.12)]">
+          <div className="flex items-center gap-2.5 sm:gap-3">
+            <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-[#B96840]/20 border border-[#B96840]/30 flex items-center justify-center text-brand-accent skeuo-icon-well flex-shrink-0">
+              <ShieldCheck className="w-4 h-4 sm:w-5 sm:h-5" />
             </div>
             <div>
-              <h3 className="text-lg font-bold">Privacy Policy &amp; Terms of Supply</h3>
-              <p className="text-xs text-slate-300">SS Technology • Institutional Standards &amp; Client Rights</p>
+              <h3 className="text-base sm:text-lg font-bold">Privacy Policy &amp; Terms of Supply</h3>
+              <p className="text-[11px] sm:text-xs text-slate-300">SS Technology • Institutional Standards &amp; Client Rights</p>
             </div>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors shadow-[inset_0_1px_0_rgba(255,255,255,0.2)] active:scale-95 focus:outline-none"
+            className="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors shadow-[inset_0_1px_0_rgba(255,255,255,0.2)] active:scale-95 focus:outline-none flex-shrink-0"
             aria-label="Close dialog"
           >
             <X className="w-4 h-4" />
@@ -32,7 +32,7 @@ export default function TermsModal({ isOpen, onClose }) {
         </div>
 
         {/* Content Body */}
-        <div className="p-6 overflow-y-auto space-y-6 text-sm text-slate-600 leading-relaxed">
+        <div className="p-4 sm:p-6 overflow-y-auto space-y-5 sm:space-y-6 text-xs sm:text-sm text-slate-600 leading-relaxed">
           {/* Section 1 */}
           <div>
             <h4 className="text-base font-bold text-brand-text flex items-center gap-2 mb-2">

@@ -10,7 +10,7 @@ export default function ProductCard({ product, onEnquire }) {
     <div className="bg-white rounded-2xl border border-brand-border overflow-hidden skeuo-card-interactive flex flex-col group">
 
       {/* Product Image Frame with soft physical well */}
-      <div className="relative h-60 bg-slate-100 overflow-hidden shadow-[inset_0_2px_4px_rgba(41,39,37,0.06)] border-b border-brand-border/60">
+      <div className="relative h-48 sm:h-56 lg:h-60 bg-slate-100 overflow-hidden shadow-[inset_0_2px_4px_rgba(41,39,37,0.06)] border-b border-brand-border/60">
         <img
           src={product.main_image || DEFAULT_PRODUCT_IMAGE}
           alt={product.name}
@@ -48,25 +48,25 @@ export default function ProductCard({ product, onEnquire }) {
       </div>
 
       {/* Product Content */}
-      <div className="p-6 flex-1 flex flex-col justify-between space-y-4">
+      <div className="p-4 sm:p-5 lg:p-6 flex-1 flex flex-col justify-between space-y-3 sm:space-y-4">
         <div>
           {product.subcategory && (
-            <span className="text-xs font-semibold text-brand-accent uppercase tracking-wider block mb-1">
+            <span className="text-[11px] sm:text-xs font-semibold text-brand-accent uppercase tracking-wider block mb-1">
               {product.subcategory}
             </span>
           )}
-          <h3 className="text-lg font-bold text-brand-text group-hover:text-brand-accent transition-colors line-clamp-2 leading-snug">
+          <h3 className="text-base sm:text-lg font-bold text-brand-text group-hover:text-brand-accent transition-colors line-clamp-2 leading-snug">
             <Link to={`/products/${product.slug}`}>
               {product.name}
             </Link>
           </h3>
-          <p className="text-xs sm:text-sm text-brand-muted mt-2 line-clamp-2 leading-relaxed">
+          <p className="text-xs sm:text-sm text-brand-muted mt-1.5 sm:mt-2 line-clamp-2 leading-relaxed">
             {product.short_description || product.description}
           </p>
         </div>
 
         {/* Tactile Action Buttons */}
-        <div className="pt-4 border-t border-brand-border/70 flex items-center gap-2.5">
+        <div className="pt-3 sm:pt-4 border-t border-brand-border/70 flex items-center gap-2 sm:gap-2.5">
           <Link
             to={`/products/${product.slug}`}
             className="flex-1 inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl skeuo-btn-light text-xs font-semibold active:scale-[0.98]"

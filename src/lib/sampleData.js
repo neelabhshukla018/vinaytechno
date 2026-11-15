@@ -1,7 +1,7 @@
 export const INITIAL_COMPANY_PROFILE = {
   company_name: "SS Technology",
   tagline: "Engineering Excellence. Quality Equipment. Trusted Solutions.",
-  description: "SS Technology is a premier supplier and procurement specialist for precision industrial equipment, electrician training systems, electrical laboratory machines, and fitter workshop tools. Serving ITIs, polytechnics, engineering colleges, and government technical education initiatives across India.",
+  description: "SS Technology provides reliable industrial equipment, electrical laboratory systems, and workshop solutions to technical institutions and industries across India.",
   address: "RajaRam Market Shop No -02 Basement PrayagRaj Road Payagipur Sultanpur - 228001, India",
   email: "sst3052020@gmail.com",
   phone: "+91 87074 86915",

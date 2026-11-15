@@ -331,31 +331,31 @@ export default function AdminProductFormPage() {
     <div className="max-w-4xl mx-auto space-y-6 pb-12">
       
       {/* Top Header */}
-      <div className="flex items-center justify-between">
-        <div className="flex items-center gap-3">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="flex items-center gap-3 min-w-0">
           <Link
             to="/admin/products"
-            className="p-2 rounded-xl text-brand-neutral hover:text-brand-text skeuo-btn-light active:scale-95"
+            className="p-2 rounded-xl text-brand-neutral hover:text-brand-text skeuo-btn-light active:scale-95 flex-shrink-0"
           >
             <ArrowLeft className="w-4 h-4" />
           </Link>
-          <div>
-            <h2 className="text-xl font-extrabold text-brand-text">
+          <div className="min-w-0">
+            <h2 className="text-lg sm:text-xl font-extrabold text-brand-text truncate">
               {isEditMode ? 'Edit Product' : 'Quick Add Product (Under 2 Minutes)'}
             </h2>
-            <p className="text-xs text-brand-muted">
+            <p className="text-xs text-brand-muted truncate">
               {isEditMode ? 'Update equipment details & specifications.' : 'Fill in the 5 simple steps below to publish instantly.'}
             </p>
           </div>
         </div>
 
         {/* Action Buttons */}
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 self-stretch sm:self-auto">
           <button
             type="button"
             disabled={loading}
             onClick={() => handleSubmit('draft')}
-            className="px-4 py-2 rounded-xl text-xs font-semibold skeuo-btn-light disabled:opacity-50 active:scale-[0.98]"
+            className="flex-1 sm:flex-none px-4 py-2 rounded-xl text-xs font-semibold skeuo-btn-light disabled:opacity-50 active:scale-[0.98] text-center"
           >
             Save as Draft
           </button>
@@ -363,7 +363,7 @@ export default function AdminProductFormPage() {
             type="button"
             disabled={loading}
             onClick={() => handleSubmit('published')}
-            className="px-5 py-2 rounded-xl text-xs font-semibold skeuo-btn-accent text-white flex items-center gap-1.5 disabled:opacity-50 active:scale-[0.98]"
+            className="flex-1 sm:flex-none px-5 py-2 rounded-xl text-xs font-semibold skeuo-btn-accent text-white flex items-center justify-center gap-1.5 disabled:opacity-50 active:scale-[0.98]"
           >
             <Save className="w-3.5 h-3.5" />
             <span>{isEditMode ? 'Save Changes' : 'Publish Product'}</span>
@@ -374,7 +374,7 @@ export default function AdminProductFormPage() {
       <div className="space-y-6">
         
         {/* STEP 1 & 2: Name, Category, Subcategory */}
-        <div className="bg-white p-6 rounded-2xl border border-brand-border skeuo-card space-y-5">
+        <div className="bg-white p-4 sm:p-6 rounded-2xl border border-brand-border skeuo-card space-y-5">
           <div className="flex items-center gap-2 border-b border-brand-border/60 pb-3">
             <span className="w-6 h-6 rounded-full bg-[#F5ECE6] text-brand-accent flex items-center justify-center font-bold text-xs skeuo-icon-well">
               1
@@ -460,7 +460,7 @@ export default function AdminProductFormPage() {
         </div>
 
         {/* STEP 3: Photographs Upload & Drag-and-Drop */}
-        <div className="bg-white p-6 rounded-2xl border border-brand-border skeuo-card space-y-5">
+        <div className="bg-white p-4 sm:p-6 rounded-2xl border border-brand-border skeuo-card space-y-5">
           <div className="flex items-center gap-2 border-b border-brand-border/60 pb-3">
             <span className="w-6 h-6 rounded-full bg-[#F5ECE6] text-brand-accent flex items-center justify-center font-bold text-xs skeuo-icon-well">
               2
@@ -571,7 +571,7 @@ export default function AdminProductFormPage() {
         </div>
 
         {/* STEP 4: Description, Specifications & Features */}
-        <div className="bg-white p-6 rounded-2xl border border-brand-border skeuo-card space-y-5">
+        <div className="bg-white p-4 sm:p-6 rounded-2xl border border-brand-border skeuo-card space-y-5">
           <div className="flex items-center gap-2 border-b border-brand-border/60 pb-3">
             <span className="w-6 h-6 rounded-full bg-[#F5ECE6] text-brand-accent flex items-center justify-center font-bold text-xs skeuo-icon-well">
               3
@@ -693,7 +693,7 @@ export default function AdminProductFormPage() {
         </div>
 
         {/* STEP 5: Final Publish Bar */}
-        <div className="p-6 bg-[#242220] text-white rounded-2xl shadow-[inset_0_1px_0_rgba(255,255,255,0.12),0_8px_20px_-4px_rgba(41,39,37,0.4)] flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div className="p-4 sm:p-6 bg-[#242220] text-white rounded-2xl shadow-[inset_0_1px_0_rgba(255,255,255,0.12),0_8px_20px_-4px_rgba(41,39,37,0.4)] flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
           <div>
             <h4 className="text-sm font-bold">Ready to Publish?</h4>
             <p className="text-xs text-[#E9E5DE]">
@@ -701,12 +701,12 @@ export default function AdminProductFormPage() {
             </p>
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2 sm:gap-3">
             <button
               type="button"
               disabled={loading}
               onClick={() => handleSubmit('draft')}
-              className="px-4 py-2 rounded-xl text-xs font-semibold bg-[#1E1D1B] text-[#E9E5DE] border border-[#3D3A37] shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] hover:bg-[#2C2926] active:translate-y-[1px] transition-all"
+              className="flex-1 sm:flex-none px-4 py-2.5 rounded-xl text-xs font-semibold bg-[#1E1D1B] text-[#E9E5DE] border border-[#3D3A37] shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] hover:bg-[#2C2926] active:translate-y-[1px] transition-all text-center"
             >
               Save as Draft
             </button>
@@ -714,7 +714,7 @@ export default function AdminProductFormPage() {
               type="button"
               disabled={loading}
               onClick={() => handleSubmit('published')}
-              className="px-6 py-2.5 rounded-xl text-xs font-bold skeuo-btn-accent text-white active:scale-[0.98]"
+              className="flex-1 sm:flex-none px-6 py-2.5 rounded-xl text-xs font-bold skeuo-btn-accent text-white active:scale-[0.98] text-center"
             >
               {isEditMode ? 'Update Product' : 'Publish Product Now'}
             </button>
