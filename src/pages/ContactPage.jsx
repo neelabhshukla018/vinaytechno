@@ -135,15 +135,21 @@ export default function ContactPage() {
 
               <div className="space-y-4 text-sm text-slate-700">
                 {/* Address */}
-                <div className="flex items-start gap-3.5">
-                  <div className="w-10 h-10 rounded-xl bg-blue-50 text-brand-blue flex items-center justify-center flex-shrink-0 mt-0.5">
+                <div className="flex items-start gap-3.5 group">
+                  <div className="w-10 h-10 rounded-xl bg-blue-50 text-brand-blue flex items-center justify-center flex-shrink-0 mt-0.5 group-hover:bg-brand-navy group-hover:text-white transition-colors">
                     <MapPin className="w-5 h-5" />
                   </div>
                   <div>
                     <span className="text-xs font-bold text-brand-muted uppercase tracking-wider block">Office Address</span>
-                    <p className="font-semibold text-brand-navy mt-0.5 leading-snug">
+                    <a
+                      href={`https://maps.google.com/?q=${encodeURIComponent(companyProfile?.address || "RajaRam Market Shop No -02 Basement PrayagRaj Road Payagipur Sultanpur - 228001, India")}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="font-semibold text-brand-navy hover:text-brand-blue hover:underline transition-colors mt-0.5 leading-snug block cursor-pointer"
+                      title="Click to view location on Google Maps"
+                    >
                       {companyProfile?.address || "RajaRam Market Shop No -02 Basement PrayagRaj Road Payagipur Sultanpur - 228001, India"}
-                    </p>
+                    </a>
                   </div>
                 </div>
 
@@ -230,9 +236,15 @@ export default function ContactPage() {
                 />
               </div>
               <div className="p-3 text-center">
-                <span className="text-xs text-brand-muted">
+                <a
+                  href="https://maps.google.com/?q=RajaRam+Market+Payagipur+Prayagraj+Road+Sultanpur+Uttar+Pradesh+228001"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-xs text-brand-muted hover:text-brand-blue hover:underline transition-colors inline-block cursor-pointer"
+                  title="Click to open full Google Maps directions"
+                >
                   RajaRam Market Shop No -02 Basement, PrayagRaj Road, Payagipur, Sultanpur - 228001
-                </span>
+                </a>
               </div>
             </div>
           </div>

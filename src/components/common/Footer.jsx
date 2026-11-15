@@ -26,6 +26,7 @@ export default function Footer() {
   const phoneNum = companyProfile?.phone || '+91-8707486915';
   const emailAddr = companyProfile?.email || 'sst3052020@gmail.com';
   const addressText = companyProfile?.address || 'RajaRam Market Shop No -02 Basement PrayagRaj Road Payagipur Sultanpur - 228001, India';
+  const mapsUrl = `https://maps.google.com/?q=${encodeURIComponent(addressText)}`;
 
   return (
     <footer className="bg-brand-navyDark text-slate-300 border-t border-slate-800">
@@ -146,9 +147,17 @@ export default function Footer() {
               Corporate Office &amp; Support
             </h4>
             <div className="space-y-3 text-xs text-slate-400">
-              <div className="flex items-start gap-2.5">
-                <MapPin className="w-4 h-4 text-brand-blueLight flex-shrink-0 mt-0.5" />
-                <span className="leading-snug">{addressText}</span>
+              <div className="flex items-start gap-2.5 group">
+                <MapPin className="w-4 h-4 text-brand-blueLight flex-shrink-0 mt-0.5 group-hover:text-white transition-colors" />
+                <a
+                  href={mapsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="leading-snug hover:text-white hover:underline transition-colors cursor-pointer"
+                  title="Click to view location on Google Maps"
+                >
+                  {addressText}
+                </a>
               </div>
 
               <div className="flex items-center gap-2.5">
@@ -158,17 +167,7 @@ export default function Footer() {
                 </a>
               </div>
 
-              <div className="flex items-center gap-2.5">
-                <MessageSquare className="w-4 h-4 text-emerald-400 flex-shrink-0" />
-                <a 
-                  href="https://wa.me/918707486915?text=Hello%20SS%20Technology%2C%20I%20would%20like%20to%20inquire%20about%20laboratory%20equipment."
-                  target="_blank" 
-                  rel="noopener noreferrer" 
-                  className="text-emerald-400 hover:text-emerald-300 transition-colors font-semibold"
-                >
-                  WhatsApp: +91 87074 86915
-                </a>
-              </div>
+            
 
               <div className="flex items-center gap-2.5">
                 <Mail className="w-4 h-4 text-brand-blueLight flex-shrink-0" />
@@ -177,17 +176,7 @@ export default function Footer() {
                 </a>
               </div>
 
-              <div className="pt-1">
-                <a
-                  href="https://maps.google.com/?q=RajaRam+Market+Payagipur+Prayagraj+Road+Sultanpur+Uttar+Pradesh+228001"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-xs text-brand-blueLight hover:underline font-medium"
-                >
-                  <ExternalLink className="w-3 h-3" />
-                  <span>Pinpoint on Google Maps</span>
-                </a>
-              </div>
+           
             </div>
           </div>
         </div>
