@@ -27,15 +27,17 @@ export default function AboutPage() {
       {/* Page Header */}
       <section className="relative py-20 bg-[#242220] text-white overflow-hidden border-b border-[#383431]">
         <div className="absolute inset-0 bg-tech-grid opacity-20 pointer-events-none" />
+        <div className="absolute -top-24 -right-24 w-96 h-96 bg-brand-accent/10 rounded-full blur-3xl pointer-events-none" />
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl">
-            <span className="text-xs font-bold uppercase tracking-widest text-brand-accent mb-3 block">
-              About SS Technology
-            </span>
-            <h1 className="text-4xl sm:text-5xl font-extrabold tracking-tight font-heading">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-accent/15 border border-brand-accent/30 text-brand-accent text-xs font-semibold mb-4">
+              <Building2 className="w-3.5 h-3.5" />
+              <span>About SS Technology • Engineering Since 2020</span>
+            </div>
+            <h1 className="text-4xl sm:text-5xl font-extrabold tracking-tight font-heading text-white leading-tight">
               Engineering Excellence &amp; Trusted Laboratory Solutions
             </h1>
-            <p className="mt-4 text-base sm:text-lg text-slate-300 font-normal leading-relaxed">
+            <p className="mt-4 text-base sm:text-lg text-[#D4CDC5] font-normal leading-relaxed">
               Equipping Indian polytechnics, industrial training institutes, engineering colleges, and research facilities with certified, heavy-duty electrical and workshop testing systems.
             </p>
           </div>

@@ -26,8 +26,10 @@ export default function Navbar() {
   }, [location.pathname]);
 
   const navLinkClass = ({ isActive }) =>
-    `text-sm font-medium transition-colors hover:text-brand-accent py-1.5 ${
-      isActive ? 'text-brand-accent font-semibold' : 'text-brand-text'
+    `text-sm font-semibold transition-all duration-200 py-1.5 px-3 rounded-lg relative ${
+      isActive
+        ? 'text-brand-accent bg-black/[0.04] shadow-[inset_0_1px_2px_rgba(41,39,37,0.06)]'
+        : 'text-brand-text hover:text-brand-accent hover:bg-black/[0.03]'
     }`;
 
   const categoryIcons = {
@@ -39,15 +41,15 @@ export default function Navbar() {
   return (
     <>
       {/* Top micro bar for corporate credentials */}
-      <div className="bg-[#242220] text-slate-300 text-xs py-2 px-4 border-b border-[#383431] hidden md:block">
+      <div className="bg-[#242220] text-[#D4CDC5] text-xs py-2 px-4 border-b border-[#383431] hidden md:block">
         <div className="max-w-7xl mx-auto flex items-center justify-between">
           <div className="flex items-center gap-6">
-            <span className="flex items-center gap-1.5 text-slate-300">
+            <span className="flex items-center gap-1.5 text-[#D4CDC5]">
               <ShieldCheck className="w-3.5 h-3.5 text-brand-accent" />
               <span>MSME Certified &amp; GeM Registered Supplier</span>
             </span>
             <span className="text-[#A69B8D]">•</span>
-            <span className="text-slate-300">ISO 9001:2015 Compliant Laboratory Equipment</span>
+            <span className="text-[#D4CDC5]">ISO 9001:2015 Compliant Laboratory Equipment</span>
           </div>
           <div className="flex items-center gap-6">
             <a href={`tel:${companyProfile?.phone || '+918707486915'}`} className="flex items-center gap-1.5 hover:text-white transition-colors cursor-pointer">
@@ -93,8 +95,8 @@ export default function Navbar() {
               >
                 <Link
                   to="/products"
-                  className={`inline-flex items-center gap-1 text-sm font-medium py-1.5 transition-colors hover:text-brand-accent ${
-                    location.pathname.startsWith('/products') ? 'text-brand-accent font-semibold' : 'text-brand-text'
+                  className={`inline-flex items-center gap-1 text-sm font-semibold py-1.5 px-3 rounded-lg transition-all duration-200 hover:text-brand-accent hover:bg-black/[0.03] ${
+                    location.pathname.startsWith('/products') ? 'text-brand-accent bg-black/[0.04] shadow-[inset_0_1px_2px_rgba(41,39,37,0.06)]' : 'text-brand-text'
                   }`}
                 >
                   <span>Products</span>
