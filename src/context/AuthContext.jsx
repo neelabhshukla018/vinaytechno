@@ -141,7 +141,20 @@ export function AuthProvider({ children }) {
     });
     if (error) throw error;
     if (data?.user) {
-      await fetchProfile(data.user.id, data.user.email);
+      setUser(data.user);
+      setSession(data.session);
+      if (
+        AUTHORIZED_ADMIN_UUIDS.includes(data.user.id) || 
+        AUTHORIZED_ADMIN_EMAILS.includes(data.user.email?.toLowerCase())
+      ) {
+        setIsAdmin(true);
+        setProfile({ id: data.user.id, email: data.user.email, role: 'admin' });
+      }
+      try {
+        await fetchProfile(data.user.id, data.user.email);
+      } catch (profileErr) {
+        console.warn('Non-fatal profile fetch warning:', profileErr);
+      }
     }
     return data;
   };
