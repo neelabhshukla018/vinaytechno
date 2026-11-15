@@ -45,7 +45,7 @@ function ProtectedAdminRoute({ children }) {
     return (
       <div className="min-h-screen bg-brand-bg flex items-center justify-center">
         <div className="text-center space-y-3">
-          <div className="w-10 h-10 border-4 border-brand-blue border-t-transparent rounded-full animate-spin mx-auto" />
+          <div className="w-10 h-10 border-4 border-brand-accent border-t-transparent rounded-full animate-spin mx-auto" />
           <p className="text-xs text-brand-muted">Verifying administrator credentials...</p>
         </div>
       </div>
@@ -105,11 +105,11 @@ export default function App() {
             element={
               <div className="min-h-screen flex items-center justify-center bg-brand-bg p-4 text-center">
                 <div className="bg-white p-8 rounded-3xl border border-brand-border shadow-card max-w-md space-y-4">
-                  <h2 className="text-4xl font-extrabold text-brand-navy font-heading">404</h2>
+                  <h2 className="text-4xl font-extrabold text-brand-text font-heading">404</h2>
                   <p className="text-sm text-brand-muted">The page you requested does not exist or has been relocated.</p>
                   <a
                     href="/"
-                    className="inline-block px-5 py-2.5 rounded-xl bg-brand-navy text-white text-xs font-semibold hover:bg-brand-blue transition-colors"
+                    className="inline-block px-5 py-2.5 rounded-xl bg-brand-accent text-white text-xs font-semibold hover:bg-brand-accentHover transition-colors"
                   >
                     Return to Homepage
                   </a>

@@ -85,7 +85,7 @@ export default function AdminEnquiriesPage() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h2 className="text-xl font-extrabold text-brand-navy">Customer Quotation &amp; Enquiries</h2>
+          <h2 className="text-xl font-extrabold text-brand-text">Customer Quotation &amp; Enquiries</h2>
           <p className="text-xs text-brand-muted">
             Track inquiries, tender requests, and client response statuses.
           </p>
@@ -93,7 +93,7 @@ export default function AdminEnquiriesPage() {
 
         <div className="flex items-center gap-2">
           <span className="text-xs font-semibold text-brand-muted">
-            Total: <span className="font-bold text-brand-navy">{enquiries.length}</span> ({enquiries.filter(e => e.status === 'New').length} new)
+            Total: <span className="font-bold text-brand-text">{enquiries.length}</span> ({enquiries.filter(e => e.status === 'New').length} new)
           </span>
         </div>
       </div>
@@ -101,7 +101,7 @@ export default function AdminEnquiriesPage() {
       {/* Filter and Search Bar */}
       <div className="bg-white p-4 rounded-2xl border border-brand-border skeuo-card flex flex-col md:flex-row gap-3 items-stretch md:items-center justify-between">
         <div className="relative flex-1">
-          <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-3 pointer-events-none" />
+          <Search className="w-4 h-4 text-brand-neutral absolute left-3.5 top-3 pointer-events-none" />
           <input
             type="text"
             placeholder="Search by client name, email, organization, or subject..."
@@ -115,7 +115,7 @@ export default function AdminEnquiriesPage() {
           <select
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value)}
-            className="px-3 py-2 text-xs rounded-xl skeuo-input font-semibold text-brand-navy"
+            className="px-3 py-2 text-xs rounded-xl skeuo-input font-semibold text-brand-text"
           >
             <option value="all">All Statuses ({enquiries.length})</option>
             <option value="New">New ({enquiries.filter(e => e.status === 'New').length})</option>
@@ -148,29 +148,29 @@ export default function AdminEnquiriesPage() {
                 </tr>
               ) : (
                 filtered.map((enq) => (
-                  <tr key={enq.id} className="hover:bg-slate-50 transition-colors">
+                  <tr key={enq.id} className="hover:bg-[#F8F7F4] transition-colors">
                     <td className="px-5 py-3.5">
                       <div className="min-w-0">
-                        <p className="font-bold text-brand-navy">{enq.name}</p>
+                        <p className="font-bold text-brand-text">{enq.name}</p>
                         <span className="text-[11px] text-brand-muted flex items-center gap-1">
-                          <Building className="w-3 h-3 text-slate-400" />
+                          <Building className="w-3 h-3 text-brand-neutral" />
                           <span>{enq.organization || 'Individual / Non-specified'}</span>
                         </span>
                       </div>
                     </td>
 
                     <td className="px-4 py-3.5 max-w-xs">
-                      <p className="font-semibold text-brand-navy line-clamp-1">{enq.subject}</p>
+                      <p className="font-semibold text-brand-text line-clamp-1">{enq.subject}</p>
                       <p className="text-[11px] text-brand-muted line-clamp-1">{enq.message}</p>
                     </td>
 
-                    <td className="px-4 py-3.5 whitespace-nowrap text-slate-700">
+                    <td className="px-4 py-3.5 whitespace-nowrap text-brand-text">
                       <div>
-                        <a href={`mailto:${enq.email}`} className="text-brand-blue hover:underline block">
+                        <a href={`mailto:${enq.email}`} className="text-brand-accent hover:underline block">
                           {enq.email}
                         </a>
                         {enq.phone && (
-                          <a href={`tel:${enq.phone}`} className="text-[11px] text-slate-500 hover:text-slate-700 block">
+                          <a href={`tel:${enq.phone}`} className="text-[11px] text-brand-muted hover:text-brand-text block">
                             {enq.phone}
                           </a>
                         )}
@@ -185,7 +185,7 @@ export default function AdminEnquiriesPage() {
                           enq.status === 'New'
                             ? 'bg-rose-50 text-rose-700 border-rose-200'
                             : enq.status === 'Contacted'
-                              ? 'bg-blue-50 text-blue-700 border-blue-200'
+                              ? 'bg-[#F5ECE6] text-brand-accent border-[#D4CDC5]'
                               : 'bg-emerald-50 text-emerald-700 border-emerald-200'
                         }`}
                       >
@@ -195,7 +195,7 @@ export default function AdminEnquiriesPage() {
                       </select>
                     </td>
 
-                    <td className="px-4 py-3.5 whitespace-nowrap text-slate-500 text-[11px]">
+                    <td className="px-4 py-3.5 whitespace-nowrap text-brand-muted text-[11px]">
                       {formatDate(enq.created_at)}
                     </td>
 
@@ -236,7 +236,7 @@ export default function AdminEnquiriesPage() {
                   selectedEnquiry.status === 'New' 
                     ? 'bg-rose-50 text-rose-700 border-rose-200' 
                     : selectedEnquiry.status === 'Contacted' 
-                      ? 'bg-blue-50 text-blue-700 border-blue-200' 
+                      ? 'bg-[#F5ECE6] text-brand-accent border-[#D4CDC5]' 
                       : 'bg-emerald-50 text-emerald-700 border-emerald-200'
                 }`}>
                   {selectedEnquiry.status}
@@ -247,7 +247,7 @@ export default function AdminEnquiriesPage() {
               </div>
               <button
                 onClick={() => setSelectedEnquiry(null)}
-                className="p-1.5 rounded-xl text-slate-400 hover:text-slate-600 skeuo-btn-light active:scale-95"
+                className="p-1.5 rounded-xl text-brand-neutral hover:text-brand-text skeuo-btn-light active:scale-95"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -255,10 +255,10 @@ export default function AdminEnquiriesPage() {
 
             <div className="space-y-4 text-xs">
               <div>
-                <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">
+                <span className="text-[10px] font-bold uppercase tracking-wider text-brand-neutral block">
                   Client / Organization
                 </span>
-                <p className="text-base font-bold text-brand-navy mt-0.5">
+                <p className="text-base font-bold text-brand-text mt-0.5">
                   {selectedEnquiry.name}
                 </p>
                 <p className="text-xs text-brand-muted">
@@ -268,37 +268,37 @@ export default function AdminEnquiriesPage() {
 
               <div className="grid grid-cols-2 gap-4 p-3 bg-brand-bg rounded-xl border border-brand-border skeuo-well">
                 <div>
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-brand-neutral block">
                     Email Address
                   </span>
-                  <a href={`mailto:${selectedEnquiry.email}`} className="font-semibold text-brand-blue hover:underline mt-0.5 block">
+                  <a href={`mailto:${selectedEnquiry.email}`} className="font-semibold text-brand-accent hover:underline mt-0.5 block">
                     {selectedEnquiry.email}
                   </a>
                 </div>
                 <div>
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-brand-neutral block">
                     Phone Number
                   </span>
-                  <a href={`tel:${selectedEnquiry.phone}`} className="font-semibold text-brand-navy hover:underline mt-0.5 block">
+                  <a href={`tel:${selectedEnquiry.phone}`} className="font-semibold text-brand-text hover:underline mt-0.5 block">
                     {selectedEnquiry.phone || 'N/A'}
                   </a>
                 </div>
               </div>
 
               <div>
-                <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">
+                <span className="text-[10px] font-bold uppercase tracking-wider text-brand-neutral block">
                   Subject
                 </span>
-                <p className="font-bold text-brand-navy text-sm mt-0.5">
+                <p className="font-bold text-brand-text text-sm mt-0.5">
                   {selectedEnquiry.subject}
                 </p>
               </div>
 
               <div>
-                <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block mb-1">
+                <span className="text-[10px] font-bold uppercase tracking-wider text-brand-neutral block mb-1">
                   Client Requirements / Message
                 </span>
-                <div className="p-4 bg-slate-50 border border-brand-border rounded-xl text-slate-800 leading-relaxed whitespace-pre-wrap font-sans text-xs skeuo-well">
+                <div className="p-4 bg-brand-bgSecondary/40 border border-brand-border rounded-xl text-brand-text leading-relaxed whitespace-pre-wrap font-sans text-xs skeuo-well">
                   {selectedEnquiry.message}
                 </div>
               </div>
@@ -306,7 +306,7 @@ export default function AdminEnquiriesPage() {
               {/* Status Update Controls */}
               <div className="pt-2 border-t border-brand-border flex items-center justify-between">
                 <div className="flex items-center gap-2">
-                  <span className="text-xs font-semibold text-brand-navy">Set Status:</span>
+                  <span className="text-xs font-semibold text-brand-text">Set Status:</span>
                   <button
                     onClick={() => handleUpdateStatus(selectedEnquiry.id, 'New')}
                     className={`px-2.5 py-1 rounded-lg text-xs font-semibold border skeuo-badge active:scale-95 ${
@@ -318,7 +318,7 @@ export default function AdminEnquiriesPage() {
                   <button
                     onClick={() => handleUpdateStatus(selectedEnquiry.id, 'Contacted')}
                     className={`px-2.5 py-1 rounded-lg text-xs font-semibold border skeuo-badge active:scale-95 ${
-                      selectedEnquiry.status === 'Contacted' ? 'bg-blue-50 border-blue-300 text-blue-700 font-bold' : 'border-brand-border'
+                      selectedEnquiry.status === 'Contacted' ? 'bg-[#F5ECE6] border-[#D4CDC5] text-brand-accent font-bold' : 'border-brand-border'
                     }`}
                   >
                     Contacted
@@ -335,7 +335,7 @@ export default function AdminEnquiriesPage() {
 
                 <a
                   href={`mailto:${selectedEnquiry.email}?subject=${encodeURIComponent(`RE: ${selectedEnquiry.subject}`)}`}
-                  className="px-4 py-2 rounded-xl skeuo-btn-navy text-xs font-semibold active:scale-[0.98]"
+                  className="px-4 py-2 rounded-xl skeuo-btn-accent text-white text-xs font-semibold active:scale-[0.98]"
                 >
                   Reply via Email
                 </a>

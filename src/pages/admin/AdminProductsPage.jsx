@@ -116,7 +116,7 @@ export default function AdminProductsPage() {
       {/* Header with Title and Add Button */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h2 className="text-xl font-extrabold text-brand-navy">All Equipment Products</h2>
+          <h2 className="text-xl font-extrabold text-brand-text">All Equipment Products</h2>
           <p className="text-xs text-brand-muted">
             Manage, publish, edit, and organize laboratory apparatus.
           </p>
@@ -124,7 +124,7 @@ export default function AdminProductsPage() {
 
         <Link
           to="/admin/products/add"
-          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl skeuo-btn-navy text-xs font-semibold self-start sm:self-auto active:scale-[0.98]"
+          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl skeuo-btn-accent text-white text-xs font-semibold self-start sm:self-auto active:scale-[0.98]"
         >
           <Plus className="w-4 h-4" />
           <span>Add New Product (2-Min Flow)</span>
@@ -134,7 +134,7 @@ export default function AdminProductsPage() {
       {/* Filter and Search Bar */}
       <div className="bg-white p-4 rounded-2xl border border-brand-border skeuo-card flex flex-col md:flex-row gap-3 items-stretch md:items-center justify-between">
         <div className="relative flex-1">
-          <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-3 pointer-events-none" />
+          <Search className="w-4 h-4 text-brand-neutral absolute left-3.5 top-3 pointer-events-none" />
           <input
             type="text"
             placeholder="Search products by title or description..."
@@ -149,7 +149,7 @@ export default function AdminProductsPage() {
           <select
             value={categoryFilter}
             onChange={(e) => setCategoryFilter(e.target.value)}
-            className="px-3 py-2 text-xs rounded-xl skeuo-input font-semibold text-brand-navy"
+            className="px-3 py-2 text-xs rounded-xl skeuo-input font-semibold text-brand-text"
           >
             <option value="all">All Categories</option>
             {categories.map(c => (
@@ -161,7 +161,7 @@ export default function AdminProductsPage() {
           <select
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value)}
-            className="px-3 py-2 text-xs rounded-xl skeuo-input font-semibold text-brand-navy"
+            className="px-3 py-2 text-xs rounded-xl skeuo-input font-semibold text-brand-text"
           >
             <option value="all">All Statuses</option>
             <option value="published">Published</option>
@@ -193,21 +193,21 @@ export default function AdminProductsPage() {
                 </tr>
               ) : (
                 filtered.map((item) => (
-                  <tr key={item.id} className="hover:bg-slate-50 transition-colors">
+                  <tr key={item.id} className="hover:bg-[#F8F7F4] transition-colors">
                     {/* Product Name & Photo */}
                     <td className="px-5 py-3.5">
                       <div className="flex items-center gap-3">
                         <img
                           src={item.main_image || DEFAULT_PRODUCT_IMAGE}
                           alt={item.name}
-                          className="w-12 h-12 rounded-lg object-cover bg-slate-100 border border-brand-border flex-shrink-0"
+                          className="w-12 h-12 rounded-lg object-cover bg-brand-bgSecondary border border-brand-border flex-shrink-0"
                           onError={(e) => handleImageError(e, DEFAULT_PRODUCT_IMAGE)}
                         />
                         <div className="min-w-0">
-                          <p className="font-bold text-brand-navy truncate max-w-xs sm:max-w-sm">
+                          <p className="font-bold text-brand-text truncate max-w-xs sm:max-w-sm">
                             {item.name}
                           </p>
-                          <span className="text-[11px] text-slate-400 font-mono">
+                          <span className="text-[11px] text-brand-neutral font-mono">
                             /{item.slug}
                           </span>
                         </div>
@@ -215,7 +215,7 @@ export default function AdminProductsPage() {
                     </td>
 
                     {/* Category */}
-                    <td className="px-4 py-3.5 text-slate-700 font-medium whitespace-nowrap">
+                    <td className="px-4 py-3.5 text-brand-text font-medium whitespace-nowrap">
                       {item.category_name || item.category?.name || 'General'}
                     </td>
 
@@ -252,17 +252,17 @@ export default function AdminProductsPage() {
                         onClick={() => handleToggleFeatured(item)}
                         className={`p-1.5 rounded-lg border transition-all active:scale-95 ${
                           item.is_featured
-                            ? 'bg-blue-50 border-blue-200 text-brand-blue skeuo-badge'
-                            : 'border-slate-200 text-slate-300 hover:text-slate-500 skeuo-btn-light'
+                            ? 'bg-[#F5ECE6] border-[#D4CDC5] text-brand-accent skeuo-badge'
+                            : 'border-[#D4CDC5] text-brand-neutral hover:text-brand-text skeuo-btn-light'
                         }`}
                         title="Toggle featured flag"
                       >
-                        <Zap className={`w-3.5 h-3.5 ${item.is_featured ? 'fill-brand-blue' : ''}`} />
+                        <Zap className={`w-3.5 h-3.5 ${item.is_featured ? 'fill-brand-accent' : ''}`} />
                       </button>
                     </td>
 
                     {/* Date */}
-                    <td className="px-4 py-3.5 text-slate-500 whitespace-nowrap text-[11px]">
+                    <td className="px-4 py-3.5 text-brand-muted whitespace-nowrap text-[11px]">
                       {formatDate(item.created_at)}
                     </td>
 
@@ -272,7 +272,7 @@ export default function AdminProductsPage() {
                         <Link
                           to={`/products/${item.slug}`}
                           target="_blank"
-                          className="p-1.5 rounded-lg text-slate-500 hover:text-brand-blue skeuo-btn-light active:scale-95"
+                          className="p-1.5 rounded-lg text-brand-muted hover:text-brand-accent skeuo-btn-light active:scale-95"
                           title="View on Public Website"
                         >
                           <ExternalLink className="w-3.5 h-3.5" />
@@ -280,7 +280,7 @@ export default function AdminProductsPage() {
 
                         <Link
                           to={`/admin/products/edit/${item.id}`}
-                          className="p-1.5 rounded-lg text-slate-600 hover:text-brand-navy skeuo-btn-light active:scale-95"
+                          className="p-1.5 rounded-lg text-brand-text hover:text-brand-accent skeuo-btn-light active:scale-95"
                           title="Edit Product"
                         >
                           <Edit className="w-3.5 h-3.5" />
@@ -312,9 +312,9 @@ export default function AdminProductsPage() {
               <AlertTriangle className="w-6 h-6" />
             </div>
             <div>
-              <h3 className="text-lg font-bold text-brand-navy">Delete Equipment Product?</h3>
+              <h3 className="text-lg font-bold text-brand-text">Delete Equipment Product?</h3>
               <p className="text-xs text-brand-muted mt-1 leading-relaxed">
-                Are you sure you want to delete <span className="font-bold text-brand-navy">"{deleteCandidate.name}"</span>? This will permanently remove the item from the public catalogue and database.
+                Are you sure you want to delete <span className="font-bold text-brand-text">"{deleteCandidate.name}"</span>? This will permanently remove the item from the public catalogue and database.
               </p>
             </div>
             <div className="flex items-center justify-end gap-3 pt-3">

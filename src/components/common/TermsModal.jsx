@@ -11,9 +11,9 @@ export default function TermsModal({ isOpen, onClose }) {
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
-        <div className="p-6 bg-brand-navy text-white flex items-center justify-between border-b border-brand-navyDark flex-shrink-0 shadow-[inset_0_1px_0_rgba(255,255,255,0.12)]">
+        <div className="p-6 bg-[#242220] text-white flex items-center justify-between border-b border-[#383431] flex-shrink-0 shadow-[inset_0_1px_0_rgba(255,255,255,0.12)]">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-blue-500/20 border border-blue-400/30 flex items-center justify-center text-brand-blueLight skeuo-icon-well">
+            <div className="w-10 h-10 rounded-xl bg-[#B96840]/20 border border-[#B96840]/30 flex items-center justify-center text-brand-accent skeuo-icon-well">
               <ShieldCheck className="w-5 h-5" />
             </div>
             <div>
@@ -35,8 +35,8 @@ export default function TermsModal({ isOpen, onClose }) {
         <div className="p-6 overflow-y-auto space-y-6 text-sm text-slate-600 leading-relaxed">
           {/* Section 1 */}
           <div>
-            <h4 className="text-base font-bold text-brand-navy flex items-center gap-2 mb-2">
-              <Award className="w-4 h-4 text-brand-blue" />
+            <h4 className="text-base font-bold text-brand-text flex items-center gap-2 mb-2">
+              <Award className="w-4 h-4 text-brand-accent" />
               <span>1. Institutional Quotations &amp; Tenders</span>
             </h4>
             <p className="text-xs text-slate-600">
@@ -46,8 +46,8 @@ export default function TermsModal({ isOpen, onClose }) {
 
           {/* Section 2 */}
           <div>
-            <h4 className="text-base font-bold text-brand-navy flex items-center gap-2 mb-2">
-              <ShieldCheck className="w-4 h-4 text-brand-blue" />
+            <h4 className="text-base font-bold text-brand-text flex items-center gap-2 mb-2">
+              <ShieldCheck className="w-4 h-4 text-brand-accent" />
               <span>2. Warranty &amp; Calibration Standards</span>
             </h4>
             <p className="text-xs text-slate-600">
@@ -57,8 +57,8 @@ export default function TermsModal({ isOpen, onClose }) {
 
           {/* Section 3 */}
           <div>
-            <h4 className="text-base font-bold text-brand-navy flex items-center gap-2 mb-2">
-              <Truck className="w-4 h-4 text-brand-blue" />
+            <h4 className="text-base font-bold text-brand-text flex items-center gap-2 mb-2">
+              <Truck className="w-4 h-4 text-brand-accent" />
               <span>3. Packaging, Freight &amp; Safe Transit</span>
             </h4>
             <p className="text-xs text-slate-600">
@@ -68,8 +68,8 @@ export default function TermsModal({ isOpen, onClose }) {
 
           {/* Section 4 */}
           <div>
-            <h4 className="text-base font-bold text-brand-navy flex items-center gap-2 mb-2">
-              <Lock className="w-4 h-4 text-brand-blue" />
+            <h4 className="text-base font-bold text-brand-text flex items-center gap-2 mb-2">
+              <Lock className="w-4 h-4 text-brand-accent" />
               <span>4. Data Privacy Policy</span>
             </h4>
             <p className="text-xs text-slate-600">
@@ -80,7 +80,7 @@ export default function TermsModal({ isOpen, onClose }) {
           {/* Section 5 */}
           <div className="pt-2 border-t border-brand-border text-xs text-brand-muted">
             <p>
-              Registered Office: RajaRam Market Shop No -02 Basement PrayagRaj Road Payagipur Sultanpur - 228001, India. For inquiries regarding contracts or policies, email <a href="mailto:sst3052020@gmail.com" className="text-brand-blue font-semibold hover:underline">sst3052020@gmail.com</a>.
+              Registered Office: RajaRam Market Shop No -02 Basement PrayagRaj Road Payagipur Sultanpur - 228001, India. For inquiries regarding contracts or policies, email <a href="mailto:sst3052020@gmail.com" className="text-brand-accent font-semibold hover:underline">sst3052020@gmail.com</a>.
             </p>
           </div>
         </div>
@@ -91,7 +91,7 @@ export default function TermsModal({ isOpen, onClose }) {
           <button
             type="button"
             onClick={onClose}
-            className="px-5 py-2 rounded-xl skeuo-btn-navy text-xs font-semibold active:scale-[0.98]"
+            className="px-5 py-2 rounded-xl skeuo-btn-accent text-xs font-semibold active:scale-[0.98]"
           >
             I Understand
           </button>

@@ -29,10 +29,10 @@ export default function Logo({ className = "", isDark = false, iconOnly = false,
       {!iconOnly && (
         <div className="flex flex-col justify-center">
           <div className="flex items-center gap-1.5 leading-none">
-            <span className={`font-heading font-extrabold tracking-tight text-lg sm:text-xl ${isDark ? 'text-white' : 'text-brand-navy'}`}>
+            <span className={`font-heading font-extrabold tracking-tight text-lg sm:text-xl ${isDark ? 'text-white' : 'text-brand-text'}`}>
               SS
             </span>
-            <span className="font-heading font-extrabold tracking-tight text-lg sm:text-xl text-brand-blue">
+            <span className="font-heading font-extrabold tracking-tight text-lg sm:text-xl text-brand-accent">
               TECHNOLOGY
             </span>
           </div>

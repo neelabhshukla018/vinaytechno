@@ -105,14 +105,14 @@ export default function ContactPage() {
   return (
     <div className="bg-brand-bg min-h-screen pb-24">
       {/* Banner */}
-      <section className="bg-brand-navy text-white py-16 border-b border-brand-border relative overflow-hidden">
+      <section className="bg-[#242220] text-white py-16 border-b border-[#383431] relative overflow-hidden">
         <div className="absolute inset-0 bg-tech-grid opacity-20 pointer-events-none" />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
           <div className="max-w-3xl">
-            <span className="text-xs font-bold uppercase tracking-widest text-brand-blueLight mb-3 block">
+            <span className="text-xs font-bold uppercase tracking-widest text-brand-accent mb-3 block">
               Contact &amp; Procurement
             </span>
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight font-heading">
+            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight font-heading text-white">
               Direct Engineering Consultation &amp; Quotations
             </h1>
             <p className="mt-3 text-slate-300 text-sm sm:text-base leading-relaxed">
@@ -129,15 +129,15 @@ export default function ContactPage() {
           {/* Left Column: Contact Cards & Info */}
           <div className="lg:col-span-5 space-y-6">
             <div className="skeuo-card p-6 sm:p-8 space-y-6">
-              <h3 className="text-xl font-bold text-brand-navy">
+              <h3 className="text-xl font-bold text-brand-text">
                 Corporate Office &amp; Operations
               </h3>
 
               <div className="space-y-4 text-sm text-slate-700">
                 {/* Address */}
                 <div className="flex items-start gap-3.5 group">
-                  <div className="w-10 h-10 rounded-xl skeuo-icon-well flex items-center justify-center flex-shrink-0 mt-0.5 group-hover:bg-brand-navy group-hover:text-white transition-all">
-                    <MapPin className="w-5 h-5" />
+                  <div className="w-10 h-10 rounded-xl skeuo-icon-well flex items-center justify-center flex-shrink-0 mt-0.5 group-hover:bg-[#292725] group-hover:text-white transition-all">
+                    <MapPin className="w-5 h-5 text-brand-accent" />
                   </div>
                   <div>
                     <span className="text-xs font-bold text-brand-muted uppercase tracking-wider block">Office Address</span>
@@ -145,7 +145,7 @@ export default function ContactPage() {
                       href={`https://maps.google.com/?q=${encodeURIComponent(companyProfile?.address || "RajaRam Market Shop No -02 Basement PrayagRaj Road Payagipur Sultanpur - 228001, India")}`}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="font-semibold text-brand-navy hover:text-brand-blue hover:underline transition-colors mt-0.5 leading-snug block cursor-pointer"
+                      className="font-semibold text-brand-text hover:text-brand-accent hover:underline transition-colors mt-0.5 leading-snug block cursor-pointer"
                       title="Click to view location on Google Maps"
                     >
                       {companyProfile?.address || "RajaRam Market Shop No -02 Basement PrayagRaj Road Payagipur Sultanpur - 228001, India"}
@@ -156,34 +156,32 @@ export default function ContactPage() {
                 {/* Phone */}
                 <div className="flex items-start gap-3.5">
                   <div className="w-10 h-10 rounded-xl skeuo-icon-well flex items-center justify-center flex-shrink-0 mt-0.5">
-                    <Phone className="w-5 h-5" />
+                    <Phone className="w-5 h-5 text-brand-accent" />
                   </div>
                   <div>
                     <span className="text-xs font-bold text-brand-muted uppercase tracking-wider block">Direct Phone</span>
                     <a
                       href={`tel:${companyProfile?.phone || '+918707486915'}`}
-                      className="font-semibold text-brand-navy hover:text-brand-blue transition-colors mt-0.5 block"
+                      className="font-semibold text-brand-text hover:text-brand-accent transition-colors mt-0.5 block"
                     >
                       {companyProfile?.phone || "+91-8707486915"}
                     </a>
-                    
                   </div>
                 </div>
 
                 {/* Email */}
                 <div className="flex items-start gap-3.5">
                   <div className="w-10 h-10 rounded-xl skeuo-icon-well flex items-center justify-center flex-shrink-0 mt-0.5">
-                    <Mail className="w-5 h-5" />
+                    <Mail className="w-5 h-5 text-brand-accent" />
                   </div>
                   <div>
                     <span className="text-xs font-bold text-brand-muted uppercase tracking-wider block">Official Email</span>
                     <a
                       href={`mailto:${companyProfile?.email || 'sst3052020@gmail.com'}`}
-                      className="font-semibold text-brand-navy hover:text-brand-blue transition-colors mt-0.5 block"
+                      className="font-semibold text-brand-text hover:text-brand-accent transition-colors mt-0.5 block"
                     >
                       {companyProfile?.email || "sst3052020@gmail.com"}
                     </a>
-                  
                   </div>
                 </div>
               </div>
@@ -211,9 +209,9 @@ export default function ContactPage() {
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                   loading="lazy"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-brand-navy/80 via-transparent to-transparent flex items-end p-4">
+                <div className="absolute inset-0 bg-gradient-to-t from-[#242220]/80 via-transparent to-transparent flex items-end p-4">
                   <div>
-                    <span className="text-[10px] font-bold text-brand-blueLight uppercase tracking-wider block">
+                    <span className="text-[10px] font-bold text-brand-accent uppercase tracking-wider block">
                       Central Facility &amp; Dispatch
                     </span>
                     <span className="text-sm font-bold text-white">
@@ -240,7 +238,7 @@ export default function ContactPage() {
                   href="https://maps.google.com/?q=RajaRam+Market+Payagipur+Prayagraj+Road+Sultanpur+Uttar+Pradesh+228001"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-xs text-brand-muted hover:text-brand-blue hover:underline transition-colors inline-block cursor-pointer"
+                  className="text-xs text-brand-muted hover:text-brand-accent hover:underline transition-colors inline-block cursor-pointer"
                   title="Click to open full Google Maps directions"
                 >
                   RajaRam Market Shop No -02 Basement, PrayagRaj Road, Payagipur, Sultanpur - 228001
@@ -254,10 +252,10 @@ export default function ContactPage() {
             <div className="skeuo-card p-8 sm:p-10">
               
               <div className="mb-6">
-                <span className="text-xs font-bold uppercase tracking-widest text-brand-blue mb-1 block">
+                <span className="text-xs font-bold uppercase tracking-widest text-brand-accent mb-1 block">
                   Official Communication Channel
                 </span>
-                <h2 className="text-2xl sm:text-3xl font-extrabold text-brand-navy tracking-tight">
+                <h2 className="text-2xl sm:text-3xl font-extrabold text-brand-text tracking-tight">
                   Request Quotation / Technical Inquiry
                 </h2>
                 <p className="mt-2 text-sm text-brand-muted">
@@ -267,10 +265,10 @@ export default function ContactPage() {
 
               {submitted ? (
                 <div className="py-12 text-center space-y-4">
-                  <div className="w-16 h-16 bg-emerald-50 text-emerald-600 rounded-full flex items-center justify-center mx-auto shadow-skeuo-well">
+                  <div className="w-16 h-16 bg-[#F5ECE6] text-brand-accent rounded-full flex items-center justify-center mx-auto shadow-skeuo-well">
                     <CheckCircle2 className="w-10 h-10" />
                   </div>
-                  <h3 className="text-2xl font-bold text-brand-navy">Message Received!</h3>
+                  <h3 className="text-2xl font-bold text-brand-text">Message Received!</h3>
                   <p className="text-sm text-brand-muted max-w-md mx-auto leading-relaxed">
                     Thank you for reaching out to SS Technology. An engineering executive will review your enquiry and respond with required details.
                   </p>
@@ -278,7 +276,7 @@ export default function ContactPage() {
                     <button
                       type="button"
                       onClick={() => setSubmitted(false)}
-                      className="px-6 py-2.5 rounded-xl skeuo-btn-navy text-xs font-semibold"
+                      className="px-6 py-2.5 rounded-xl skeuo-btn-accent text-xs font-semibold"
                     >
                       Submit Another Inquiry
                     </button>
@@ -301,7 +299,7 @@ export default function ContactPage() {
                   {/* Name & Email */}
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-xs font-semibold text-brand-navy mb-1">
+                      <label className="block text-xs font-semibold text-brand-text mb-1">
                         Full Name *
                       </label>
                       <div className="relative">
@@ -318,7 +316,7 @@ export default function ContactPage() {
                     </div>
 
                     <div>
-                      <label className="block text-xs font-semibold text-brand-navy mb-1">
+                      <label className="block text-xs font-semibold text-brand-text mb-1">
                         Email Address *
                       </label>
                       <div className="relative">
@@ -338,7 +336,7 @@ export default function ContactPage() {
                   {/* Phone & Organization */}
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-xs font-semibold text-brand-navy mb-1">
+                      <label className="block text-xs font-semibold text-brand-text mb-1">
                         Phone / WhatsApp *
                       </label>
                       <div className="relative">
@@ -355,7 +353,7 @@ export default function ContactPage() {
                     </div>
 
                     <div>
-                      <label className="block text-xs font-semibold text-brand-navy mb-1">
+                      <label className="block text-xs font-semibold text-brand-text mb-1">
                         Institution / Company *
                       </label>
                       <div className="relative">
@@ -374,7 +372,7 @@ export default function ContactPage() {
 
                   {/* Product of Interest Dropdown */}
                   <div>
-                    <label className="block text-xs font-semibold text-brand-navy mb-1">
+                    <label className="block text-xs font-semibold text-brand-text mb-1">
                       Product of Interest (Optional)
                     </label>
                     <select
@@ -401,7 +399,7 @@ export default function ContactPage() {
 
                   {/* Subject */}
                   <div>
-                    <label className="block text-xs font-semibold text-brand-navy mb-1">
+                    <label className="block text-xs font-semibold text-brand-text mb-1">
                       Inquiry Subject *
                     </label>
                     <input
@@ -416,7 +414,7 @@ export default function ContactPage() {
 
                   {/* Message */}
                   <div>
-                    <label className="block text-xs font-semibold text-brand-navy mb-1">
+                    <label className="block text-xs font-semibold text-brand-text mb-1">
                       Detailed Requirements &amp; Message *
                     </label>
                     <textarea
@@ -434,7 +432,7 @@ export default function ContactPage() {
                     <button
                       type="submit"
                       disabled={loading}
-                      className="w-full inline-flex items-center justify-center gap-2 py-3.5 px-6 rounded-xl skeuo-btn-navy text-sm font-semibold disabled:opacity-70"
+                      className="w-full inline-flex items-center justify-center gap-2 py-3.5 px-6 rounded-xl skeuo-btn-accent text-sm font-semibold disabled:opacity-70 active:scale-[0.98]"
                     >
                       {loading ? (
                         <span>Sending your inquiry...</span>

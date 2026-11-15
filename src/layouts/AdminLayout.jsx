@@ -71,7 +71,7 @@ export default function AdminLayout() {
 
       {/* Sidebar */}
       <aside
-        className={`fixed inset-y-0 left-0 z-50 w-64 bg-white border-r border-brand-border flex flex-col justify-between transition-transform duration-300 lg:static lg:translate-x-0 shadow-[1px_0_4px_rgba(20,43,69,0.03)] ${
+        className={`fixed inset-y-0 left-0 z-50 w-64 bg-white border-r border-brand-border flex flex-col justify-between transition-transform duration-300 lg:static lg:translate-x-0 shadow-[1px_0_4px_rgba(41,39,37,0.03)] ${
           sidebarOpen ? 'translate-x-0' : '-translate-x-full'
         }`}
       >
@@ -81,7 +81,7 @@ export default function AdminLayout() {
             <Logo size="sm" />
             <button
               onClick={() => setSidebarOpen(false)}
-              className="lg:hidden p-1.5 rounded-lg text-slate-500 hover:text-brand-navy skeuo-btn-light"
+              className="lg:hidden p-1.5 rounded-lg text-slate-500 hover:text-brand-text skeuo-btn-light"
             >
               <X className="w-5 h-5" />
             </button>
@@ -92,7 +92,7 @@ export default function AdminLayout() {
             <Link
               to="/admin/products/add"
               onClick={() => setSidebarOpen(false)}
-              className="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl skeuo-btn-navy text-xs font-semibold active:scale-[0.98]"
+              className="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl skeuo-btn-accent text-xs font-semibold active:scale-[0.98]"
             >
               <Plus className="w-4 h-4" />
               <span>Add New Product</span>
@@ -112,17 +112,17 @@ export default function AdminLayout() {
                   onClick={() => setSidebarOpen(false)}
                   className={`flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-semibold transition-all duration-200 ${
                     isActive
-                      ? 'bg-blue-50/90 text-brand-blue font-bold border border-brand-blue/25 shadow-[inset_0_1.5px_2px_rgba(37,99,235,0.08),0_1px_0_rgba(255,255,255,0.9)]'
-                      : 'text-slate-600 hover:bg-brand-bg hover:text-brand-navy border border-transparent hover:border-brand-border/70 hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.9)]'
+                      ? 'bg-[#F5ECE6] text-brand-accent font-bold border border-[#B96840]/30 shadow-[inset_0_1.5px_2px_rgba(185,104,64,0.08),0_1px_0_rgba(255,255,255,0.9)]'
+                      : 'text-slate-600 hover:bg-brand-bgSecondary hover:text-brand-text border border-transparent hover:border-brand-border/70 hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.9)]'
                   }`}
                 >
                   <div className="flex items-center gap-3">
-                    <Icon className={`w-4 h-4 ${isActive ? 'text-brand-blue' : 'text-slate-400'}`} />
+                    <Icon className={`w-4 h-4 ${isActive ? 'text-brand-accent' : 'text-slate-400'}`} />
                     <span>{item.name}</span>
                   </div>
 
                   {item.badge && (
-                    <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-500 text-white shadow-xs">
+                    <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#B96840] text-white shadow-xs">
                       {item.badge}
                     </span>
                   )}
@@ -135,11 +135,11 @@ export default function AdminLayout() {
         {/* Sidebar Footer with user info & logout */}
         <div className="p-4 border-t border-brand-border space-y-3 bg-gradient-to-t from-brand-bg/40 to-white">
           <div className="flex items-center gap-3 p-2 rounded-xl bg-white border border-brand-border/70 skeuo-badge">
-            <div className="w-8 h-8 rounded-full bg-brand-navy text-white flex items-center justify-center text-xs font-bold uppercase shadow-[inset_0_1px_0_rgba(255,255,255,0.25),0_1px_2px_rgba(20,43,69,0.15)]">
+            <div className="w-8 h-8 rounded-full bg-[#292725] text-white flex items-center justify-center text-xs font-bold uppercase shadow-[inset_0_1px_0_rgba(255,255,255,0.25),0_1px_2px_rgba(41,39,37,0.15)]">
               {user?.email?.charAt(0) || 'A'}
             </div>
             <div className="flex-1 min-w-0">
-              <p className="text-xs font-bold text-brand-navy truncate">
+              <p className="text-xs font-bold text-brand-text truncate">
                 {user?.email || 'Administrator'}
               </p>
               <p className="text-[10px] text-brand-muted font-medium capitalize">
@@ -152,7 +152,7 @@ export default function AdminLayout() {
             <Link
               to="/"
               target="_blank"
-              className="inline-flex items-center gap-1.5 text-xs text-brand-muted hover:text-brand-blue transition-colors px-2 py-1 rounded-lg hover:bg-white"
+              className="inline-flex items-center gap-1.5 text-xs text-brand-muted hover:text-brand-accent transition-colors px-2 py-1 rounded-lg hover:bg-white"
             >
               <ExternalLink className="w-3.5 h-3.5" />
               <span>Live Site</span>
@@ -174,11 +174,11 @@ export default function AdminLayout() {
       <div className="flex-1 flex flex-col min-w-0">
         
         {/* Top Navbar */}
-        <header className="h-20 bg-white/95 backdrop-blur-md border-b border-brand-border px-4 sm:px-8 flex items-center justify-between sticky top-0 z-30 shadow-[0_1px_2px_rgba(20,43,69,0.02),inset_0_1px_0_rgba(255,255,255,0.95)]">
+        <header className="h-20 bg-white/95 backdrop-blur-md border-b border-brand-border px-4 sm:px-8 flex items-center justify-between sticky top-0 z-30 shadow-[0_1px_2px_rgba(41,39,37,0.02),inset_0_1px_0_rgba(255,255,255,0.95)]">
           <div className="flex items-center gap-4">
             <button
               onClick={() => setSidebarOpen(true)}
-              className="lg:hidden p-2 rounded-xl text-brand-navy skeuo-btn-light"
+              className="lg:hidden p-2 rounded-xl text-brand-text skeuo-btn-light"
             >
               <Menu className="w-6 h-6" />
             </button>
@@ -188,9 +188,9 @@ export default function AdminLayout() {
               <div className="flex items-center gap-1.5 text-xs text-brand-muted">
                 <span>SS Technology CMS</span>
                 <ChevronRight className="w-3.5 h-3.5 text-slate-400" />
-                <span className="text-brand-navy font-semibold">{pageTitle}</span>
+                <span className="text-brand-text font-semibold">{pageTitle}</span>
               </div>
-              <h2 className="text-xl font-extrabold text-brand-navy">
+              <h2 className="text-xl font-extrabold text-brand-text">
                 {pageTitle}
               </h2>
             </div>
@@ -203,7 +203,7 @@ export default function AdminLayout() {
               target="_blank"
               className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl skeuo-btn-light text-xs font-semibold active:scale-[0.98]"
             >
-              <ExternalLink className="w-3.5 h-3.5 text-brand-blue" />
+              <ExternalLink className="w-3.5 h-3.5 text-brand-accent" />
               <span>View Public Website</span>
             </Link>
 

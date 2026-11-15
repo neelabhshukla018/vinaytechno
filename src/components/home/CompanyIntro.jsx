@@ -7,7 +7,7 @@ export default function CompanyIntro() {
   const { companyProfile } = useData();
 
   return (
-    <section className="py-20 bg-brand-bg border-b border-brand-border">
+    <section className="py-20 bg-brand-bgSecondary border-b border-brand-border">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
 
@@ -17,7 +17,7 @@ export default function CompanyIntro() {
               <img
                 src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=800&q=80"
                 alt="SS Technology Laboratory Testing"
-                className="w-full h-80 sm:h-96 object-cover rounded-xl shadow-[inset_0_2px_4px_rgba(0,0,0,0.15)]"
+                className="w-full h-80 sm:h-96 object-cover rounded-xl shadow-[inset_0_2px_4px_rgba(41,39,37,0.15)]"
                 loading="lazy"
                 onError={(e) => {
                   e.currentTarget.onerror = null;
@@ -25,14 +25,14 @@ export default function CompanyIntro() {
                 }}
               />
               <div className="absolute top-7 left-7 bg-white/95 backdrop-blur-sm rounded-xl py-2.5 px-4 skeuo-badge flex items-center gap-2">
-                <Building2 className="w-4 h-4 text-brand-blue" />
-                <span className="text-xs font-bold text-brand-navy">Pan-India Supply</span>
+                <Building2 className="w-4 h-4 text-brand-accent" />
+                <span className="text-xs font-bold text-brand-text">Pan-India Supply</span>
               </div>
             </div>
 
             {/* Floating stats card with soft dark skeuomorphism */}
-            <div className="absolute -bottom-6 -right-4 sm:right-6 bg-brand-navy text-white p-5 rounded-2xl border border-slate-700 max-w-xs shadow-[inset_0_1px_0_rgba(255,255,255,0.12),0_12px_28px_-4px_rgba(11,25,41,0.4)]">
-              <div className="text-3xl font-extrabold text-brand-blueLight font-heading">
+            <div className="absolute -bottom-6 -right-4 sm:right-6 bg-[#292725] text-white p-5 rounded-2xl border border-[#3D3935] max-w-xs shadow-[inset_0_1px_0_rgba(255,255,255,0.12),0_12px_28px_-4px_rgba(41,39,37,0.4)]">
+              <div className="text-3xl font-extrabold text-brand-accent font-heading">
                 100+
               </div>
               <p className="text-xs text-slate-300 mt-1 leading-snug">
@@ -43,11 +43,11 @@ export default function CompanyIntro() {
 
           {/* Right Column: Narrative */}
           <div className="lg:col-span-7 space-y-6">
-            <div className="inline-flex items-center gap-2 text-brand-blue text-xs font-bold uppercase tracking-wider">
+            <div className="inline-flex items-center gap-2 text-brand-accent text-xs font-bold uppercase tracking-wider">
               <span>About SS Technology</span>
             </div>
 
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-brand-navy tracking-tight leading-tight">
+            <h2 className="text-3xl sm:text-4xl font-extrabold text-brand-text tracking-tight leading-tight">
               Pioneering Dependable Technical Education &amp; Industrial Equipment
             </h2>
 
@@ -58,41 +58,41 @@ export default function CompanyIntro() {
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
               <div className="flex items-start gap-3 p-3.5 rounded-xl bg-white border border-brand-border skeuo-card shadow-subtle hover:-translate-y-0.5 transition-transform">
-                <div className="w-8 h-8 rounded-lg bg-blue-50 text-brand-blue flex items-center justify-center flex-shrink-0 mt-0.5 skeuo-icon-well">
+                <div className="w-8 h-8 rounded-lg bg-[#F5ECE6] text-brand-accent flex items-center justify-center flex-shrink-0 mt-0.5 skeuo-icon-well">
                   <CheckCircle2 className="w-4 h-4" />
                 </div>
                 <div>
-                  <h4 className="text-sm font-bold text-brand-navy">DGT / NCVT Syllabus Norms</h4>
+                  <h4 className="text-sm font-bold text-brand-text">DGT / NCVT Syllabus Norms</h4>
                   <p className="text-xs text-brand-muted mt-0.5">Strict alignment with mandatory ITI trade lab standards.</p>
                 </div>
               </div>
 
               <div className="flex items-start gap-3 p-3.5 rounded-xl bg-white border border-brand-border skeuo-card shadow-subtle hover:-translate-y-0.5 transition-transform">
-                <div className="w-8 h-8 rounded-lg bg-blue-50 text-brand-blue flex items-center justify-center flex-shrink-0 mt-0.5 skeuo-icon-well">
+                <div className="w-8 h-8 rounded-lg bg-[#F5ECE6] text-brand-accent flex items-center justify-center flex-shrink-0 mt-0.5 skeuo-icon-well">
                   <CheckCircle2 className="w-4 h-4" />
                 </div>
                 <div>
-                  <h4 className="text-sm font-bold text-brand-navy">Precision Calibration</h4>
+                  <h4 className="text-sm font-bold text-brand-text">Precision Calibration</h4>
                   <p className="text-xs text-brand-muted mt-0.5">Every test bench and instrument is thoroughly inspected.</p>
                 </div>
               </div>
 
               <div className="flex items-start gap-3 p-3.5 rounded-xl bg-white border border-brand-border skeuo-card shadow-subtle hover:-translate-y-0.5 transition-transform">
-                <div className="w-8 h-8 rounded-lg bg-blue-50 text-brand-blue flex items-center justify-center flex-shrink-0 mt-0.5 skeuo-icon-well">
+                <div className="w-8 h-8 rounded-lg bg-[#F5ECE6] text-brand-accent flex items-center justify-center flex-shrink-0 mt-0.5 skeuo-icon-well">
                   <CheckCircle2 className="w-4 h-4" />
                 </div>
                 <div>
-                  <h4 className="text-sm font-bold text-brand-navy">GeM Registered Vendor</h4>
+                  <h4 className="text-sm font-bold text-brand-text">GeM Registered Vendor</h4>
                   <p className="text-xs text-brand-muted mt-0.5">Seamless public procurement via Government e-Marketplace.</p>
                 </div>
               </div>
 
               <div className="flex items-start gap-3 p-3.5 rounded-xl bg-white border border-brand-border skeuo-card shadow-subtle hover:-translate-y-0.5 transition-transform">
-                <div className="w-8 h-8 rounded-lg bg-blue-50 text-brand-blue flex items-center justify-center flex-shrink-0 mt-0.5 skeuo-icon-well">
+                <div className="w-8 h-8 rounded-lg bg-[#F5ECE6] text-brand-accent flex items-center justify-center flex-shrink-0 mt-0.5 skeuo-icon-well">
                   <CheckCircle2 className="w-4 h-4" />
                 </div>
                 <div>
-                  <h4 className="text-sm font-bold text-brand-navy">Turnkey Installation &amp; Training</h4>
+                  <h4 className="text-sm font-bold text-brand-text">Turnkey Installation &amp; Training</h4>
                   <p className="text-xs text-brand-muted mt-0.5">On-site setup, demonstration, and comprehensive manuals.</p>
                 </div>
               </div>
@@ -101,7 +101,7 @@ export default function CompanyIntro() {
             <div className="pt-2">
               <Link
                 to="/about"
-                className="inline-flex items-center gap-2 text-sm font-semibold text-brand-navy hover:text-brand-blue transition-colors group"
+                className="inline-flex items-center gap-2 text-sm font-semibold text-brand-text hover:text-brand-accent transition-colors group"
               >
                 <span>Read more about our corporate profile &amp; quality standards</span>
                 <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />

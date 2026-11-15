@@ -335,12 +335,12 @@ export default function AdminProductFormPage() {
         <div className="flex items-center gap-3">
           <Link
             to="/admin/products"
-            className="p-2 rounded-xl text-slate-500 hover:text-brand-navy skeuo-btn-light active:scale-95"
+            className="p-2 rounded-xl text-brand-neutral hover:text-brand-text skeuo-btn-light active:scale-95"
           >
             <ArrowLeft className="w-4 h-4" />
           </Link>
           <div>
-            <h2 className="text-xl font-extrabold text-brand-navy">
+            <h2 className="text-xl font-extrabold text-brand-text">
               {isEditMode ? 'Edit Product' : 'Quick Add Product (Under 2 Minutes)'}
             </h2>
             <p className="text-xs text-brand-muted">
@@ -363,7 +363,7 @@ export default function AdminProductFormPage() {
             type="button"
             disabled={loading}
             onClick={() => handleSubmit('published')}
-            className="px-5 py-2 rounded-xl text-xs font-semibold skeuo-btn-navy flex items-center gap-1.5 disabled:opacity-50 active:scale-[0.98]"
+            className="px-5 py-2 rounded-xl text-xs font-semibold skeuo-btn-accent text-white flex items-center gap-1.5 disabled:opacity-50 active:scale-[0.98]"
           >
             <Save className="w-3.5 h-3.5" />
             <span>{isEditMode ? 'Save Changes' : 'Publish Product'}</span>
@@ -376,16 +376,16 @@ export default function AdminProductFormPage() {
         {/* STEP 1 & 2: Name, Category, Subcategory */}
         <div className="bg-white p-6 rounded-2xl border border-brand-border skeuo-card space-y-5">
           <div className="flex items-center gap-2 border-b border-brand-border/60 pb-3">
-            <span className="w-6 h-6 rounded-full bg-blue-50 text-brand-blue flex items-center justify-center font-bold text-xs skeuo-icon-well">
+            <span className="w-6 h-6 rounded-full bg-[#F5ECE6] text-brand-accent flex items-center justify-center font-bold text-xs skeuo-icon-well">
               1
             </span>
-            <h3 className="text-sm font-bold text-brand-navy">General Product Information</h3>
+            <h3 className="text-sm font-bold text-brand-text">General Product Information</h3>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             {/* Product Name */}
             <div className="sm:col-span-2">
-              <label className="block text-xs font-semibold text-brand-navy mb-1">
+              <label className="block text-xs font-semibold text-brand-text mb-1">
                 Product Name *
               </label>
               <input
@@ -394,13 +394,13 @@ export default function AdminProductFormPage() {
                 placeholder="e.g. 3-Phase Squirrel Cage Induction Motor Test Bench"
                 value={formData.name}
                 onChange={handleNameChange}
-                className="w-full px-3.5 py-2.5 text-sm rounded-xl skeuo-input font-semibold text-brand-navy"
+                className="w-full px-3.5 py-2.5 text-sm rounded-xl skeuo-input font-semibold text-brand-text"
               />
             </div>
 
             {/* URL Slug */}
             <div>
-              <label className="block text-xs font-semibold text-brand-navy mb-1">
+              <label className="block text-xs font-semibold text-brand-text mb-1">
                 Product URL Slug (Auto-generated)
               </label>
               <input
@@ -408,20 +408,20 @@ export default function AdminProductFormPage() {
                 placeholder="e.g. 3-phase-induction-motor-test-bench"
                 value={formData.slug}
                 onChange={(e) => setFormData({ ...formData, slug: slugify(e.target.value) })}
-                className="w-full px-3 py-2 text-xs font-mono rounded-xl skeuo-input bg-slate-50 text-slate-700"
+                className="w-full px-3 py-2 text-xs font-mono rounded-xl skeuo-input bg-brand-bgSecondary/60 text-brand-text"
               />
             </div>
 
             {/* Category */}
             <div>
-              <label className="block text-xs font-semibold text-brand-navy mb-1">
+              <label className="block text-xs font-semibold text-brand-text mb-1">
                 Equipment Category *
               </label>
               <select
                 required
                 value={formData.category_id}
                 onChange={(e) => setFormData({ ...formData, category_id: e.target.value })}
-                className="w-full px-3 py-2 text-xs font-semibold rounded-xl skeuo-input bg-white text-brand-navy"
+                className="w-full px-3 py-2 text-xs font-semibold rounded-xl skeuo-input bg-white text-brand-text"
               >
                 {categories.map((c) => (
                   <option key={c.id} value={c.id}>{c.name}</option>
@@ -431,7 +431,7 @@ export default function AdminProductFormPage() {
 
             {/* Subcategory */}
             <div>
-              <label className="block text-xs font-semibold text-brand-navy mb-1">
+              <label className="block text-xs font-semibold text-brand-text mb-1">
                 Subcategory / Trade Tag (Optional)
               </label>
               <input
@@ -450,9 +450,9 @@ export default function AdminProductFormPage() {
                 id="is_featured"
                 checked={formData.is_featured}
                 onChange={(e) => setFormData({ ...formData, is_featured: e.target.checked })}
-                className="w-4 h-4 text-brand-blue rounded border-brand-border focus:ring-brand-blue"
+                className="w-4 h-4 text-brand-accent rounded border-brand-border focus:ring-brand-accent"
               />
-              <label htmlFor="is_featured" className="text-xs font-semibold text-brand-navy cursor-pointer">
+              <label htmlFor="is_featured" className="text-xs font-semibold text-brand-text cursor-pointer">
                 Feature on Homepage Showcase
               </label>
             </div>
@@ -462,14 +462,14 @@ export default function AdminProductFormPage() {
         {/* STEP 3: Photographs Upload & Drag-and-Drop */}
         <div className="bg-white p-6 rounded-2xl border border-brand-border skeuo-card space-y-5">
           <div className="flex items-center gap-2 border-b border-brand-border/60 pb-3">
-            <span className="w-6 h-6 rounded-full bg-blue-50 text-brand-blue flex items-center justify-center font-bold text-xs skeuo-icon-well">
+            <span className="w-6 h-6 rounded-full bg-[#F5ECE6] text-brand-accent flex items-center justify-center font-bold text-xs skeuo-icon-well">
               2
             </span>
-            <h3 className="text-sm font-bold text-brand-navy">Product Photography</h3>
+            <h3 className="text-sm font-bold text-brand-text">Product Photography</h3>
           </div>
 
           {/* Drag & drop upload area with soft physical well */}
-          <div className="border-2 border-dashed border-brand-border hover:border-brand-blue rounded-2xl p-6 text-center bg-brand-bg/60 skeuo-well transition-colors">
+          <div className="border-2 border-dashed border-brand-border hover:border-brand-accent rounded-2xl p-6 text-center bg-brand-bg/60 skeuo-well transition-colors">
             <input
               type="file"
               multiple
@@ -479,10 +479,10 @@ export default function AdminProductFormPage() {
               className="hidden"
             />
             <label htmlFor="file-upload" className="cursor-pointer block space-y-2">
-              <div className="w-12 h-12 rounded-xl bg-blue-50 text-brand-blue flex items-center justify-center mx-auto skeuo-icon-well">
+              <div className="w-12 h-12 rounded-xl bg-[#F5ECE6] text-brand-accent flex items-center justify-center mx-auto skeuo-icon-well">
                 <Upload className="w-6 h-6" />
               </div>
-              <p className="text-xs font-bold text-brand-navy">
+              <p className="text-xs font-bold text-brand-text">
                 Click to browse or Drag &amp; Drop product photos
               </p>
               <p className="text-[11px] text-brand-muted">
@@ -490,7 +490,7 @@ export default function AdminProductFormPage() {
               </p>
             </label>
             {uploadingImage && (
-              <p className="text-xs font-semibold text-brand-blue mt-2 animate-pulse">
+              <p className="text-xs font-semibold text-brand-accent mt-2 animate-pulse">
                 Uploading photo to Supabase storage...
               </p>
             )}
@@ -517,7 +517,7 @@ export default function AdminProductFormPage() {
           {/* Gallery Preview Grid */}
           {formData.images.length > 0 && (
             <div>
-              <p className="text-xs font-semibold text-brand-navy mb-2">
+              <p className="text-xs font-semibold text-brand-text mb-2">
                 Uploaded Photographs ({formData.images.length}) — Click star to set primary cover:
               </p>
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
@@ -527,7 +527,7 @@ export default function AdminProductFormPage() {
                     <div
                       key={idx}
                       className={`relative group rounded-xl overflow-hidden border-2 bg-slate-50 h-28 skeuo-card ${
-                        isPrimary ? 'border-brand-blue ring-2 ring-brand-blue/20' : 'border-brand-border'
+                        isPrimary ? 'border-brand-accent ring-2 ring-brand-accent/20' : 'border-brand-border'
                       }`}
                     >
                       <img
@@ -542,7 +542,7 @@ export default function AdminProductFormPage() {
                         <button
                           type="button"
                           onClick={() => handleSetPrimaryImage(imgUrl)}
-                          className={`p-1 rounded-md shadow ${isPrimary ? 'bg-brand-blue text-white' : 'bg-white text-slate-600 hover:text-amber-500'}`}
+                          className={`p-1 rounded-md shadow ${isPrimary ? 'bg-brand-accent text-white' : 'bg-white text-brand-text hover:text-amber-500'}`}
                           title="Set as Cover"
                         >
                           <Star className="w-3.5 h-3.5 fill-current" />
@@ -558,7 +558,7 @@ export default function AdminProductFormPage() {
                       </div>
 
                       {isPrimary && (
-                        <div className="absolute bottom-1 left-1 bg-brand-blue text-white text-[9px] font-bold px-1.5 py-0.5 rounded shadow-xs">
+                        <div className="absolute bottom-1 left-1 bg-brand-accent text-white text-[9px] font-bold px-1.5 py-0.5 rounded shadow-xs">
                           Cover
                         </div>
                       )}
@@ -573,15 +573,15 @@ export default function AdminProductFormPage() {
         {/* STEP 4: Description, Specifications & Features */}
         <div className="bg-white p-6 rounded-2xl border border-brand-border skeuo-card space-y-5">
           <div className="flex items-center gap-2 border-b border-brand-border/60 pb-3">
-            <span className="w-6 h-6 rounded-full bg-blue-50 text-brand-blue flex items-center justify-center font-bold text-xs skeuo-icon-well">
+            <span className="w-6 h-6 rounded-full bg-[#F5ECE6] text-brand-accent flex items-center justify-center font-bold text-xs skeuo-icon-well">
               3
             </span>
-            <h3 className="text-sm font-bold text-brand-navy">Description &amp; Specifications</h3>
+            <h3 className="text-sm font-bold text-brand-text">Description &amp; Specifications</h3>
           </div>
 
           {/* Short Description */}
           <div>
-            <label className="block text-xs font-semibold text-brand-navy mb-1">
+            <label className="block text-xs font-semibold text-brand-text mb-1">
               Short Description (Card Summary)
             </label>
             <input
@@ -595,7 +595,7 @@ export default function AdminProductFormPage() {
 
           {/* Full Description */}
           <div>
-            <label className="block text-xs font-semibold text-brand-navy mb-1">
+            <label className="block text-xs font-semibold text-brand-text mb-1">
               Full Technical Description
             </label>
             <textarea
@@ -610,13 +610,13 @@ export default function AdminProductFormPage() {
           {/* Technical Specifications Key-Value rows */}
           <div className="pt-2">
             <div className="flex items-center justify-between mb-2">
-              <label className="text-xs font-semibold text-brand-navy">
+              <label className="text-xs font-semibold text-brand-text">
                 Technical Specifications (Parameters)
               </label>
               <button
                 type="button"
                 onClick={handleAddSpec}
-                className="text-xs text-brand-blue font-semibold hover:underline inline-flex items-center gap-1"
+                className="text-xs text-brand-accent font-semibold hover:underline inline-flex items-center gap-1"
               >
                 <Plus className="w-3.5 h-3.5" />
                 <span>Add Row</span>
@@ -655,13 +655,13 @@ export default function AdminProductFormPage() {
           {/* Features Bullets */}
           <div className="pt-2">
             <div className="flex items-center justify-between mb-2">
-              <label className="text-xs font-semibold text-brand-navy">
+              <label className="text-xs font-semibold text-brand-text">
                 Key Features &amp; Highlights (Bullet points)
               </label>
               <button
                 type="button"
                 onClick={handleAddFeature}
-                className="text-xs text-brand-blue font-semibold hover:underline inline-flex items-center gap-1"
+                className="text-xs text-brand-accent font-semibold hover:underline inline-flex items-center gap-1"
               >
                 <Plus className="w-3.5 h-3.5" />
                 <span>Add Feature</span>
@@ -693,10 +693,10 @@ export default function AdminProductFormPage() {
         </div>
 
         {/* STEP 5: Final Publish Bar */}
-        <div className="p-6 bg-brand-navy text-white rounded-2xl shadow-[inset_0_1px_0_rgba(255,255,255,0.12),0_8px_20px_-4px_rgba(11,25,41,0.4)] flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div className="p-6 bg-[#242220] text-white rounded-2xl shadow-[inset_0_1px_0_rgba(255,255,255,0.12),0_8px_20px_-4px_rgba(41,39,37,0.4)] flex flex-col sm:flex-row items-center justify-between gap-4">
           <div>
             <h4 className="text-sm font-bold">Ready to Publish?</h4>
-            <p className="text-xs text-slate-300">
+            <p className="text-xs text-[#E9E5DE]">
               Changes reflect immediately on the live public website.
             </p>
           </div>
@@ -706,7 +706,7 @@ export default function AdminProductFormPage() {
               type="button"
               disabled={loading}
               onClick={() => handleSubmit('draft')}
-              className="px-4 py-2 rounded-xl text-xs font-semibold bg-slate-800 text-slate-200 border border-slate-700 shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] hover:bg-slate-700 active:translate-y-[1px] transition-all"
+              className="px-4 py-2 rounded-xl text-xs font-semibold bg-[#1E1D1B] text-[#E9E5DE] border border-[#3D3A37] shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] hover:bg-[#2C2926] active:translate-y-[1px] transition-all"
             >
               Save as Draft
             </button>
@@ -714,7 +714,7 @@ export default function AdminProductFormPage() {
               type="button"
               disabled={loading}
               onClick={() => handleSubmit('published')}
-              className="px-6 py-2.5 rounded-xl text-xs font-bold skeuo-btn-blue active:scale-[0.98]"
+              className="px-6 py-2.5 rounded-xl text-xs font-bold skeuo-btn-accent text-white active:scale-[0.98]"
             >
               {isEditMode ? 'Update Product' : 'Publish Product Now'}
             </button>

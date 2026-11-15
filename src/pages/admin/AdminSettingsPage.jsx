@@ -70,7 +70,7 @@ export default function AdminSettingsPage() {
   return (
     <div className="max-w-4xl mx-auto space-y-6 pb-12">
       <div>
-        <h2 className="text-xl font-extrabold text-brand-navy">Settings &amp; Database Architecture</h2>
+        <h2 className="text-xl font-extrabold text-brand-text">Settings &amp; Database Architecture</h2>
         <p className="text-xs text-brand-muted">
           Inspect Supabase connectivity, database tables, and security authorization rules.
         </p>
@@ -80,13 +80,13 @@ export default function AdminSettingsPage() {
       <div className="bg-white p-6 rounded-2xl border border-brand-border skeuo-card space-y-5">
         <div className="flex items-center justify-between border-b border-brand-border/60 pb-3">
           <div className="flex items-center gap-2">
-            <Database className="w-5 h-5 text-brand-blue" />
-            <h3 className="text-sm font-bold text-brand-navy">Supabase Backend Configuration</h3>
+            <Database className="w-5 h-5 text-brand-accent" />
+            <h3 className="text-sm font-bold text-brand-text">Supabase Backend Configuration</h3>
           </div>
 
           <div className="flex items-center gap-2">
             <span className={`w-2.5 h-2.5 rounded-full ${isSupabaseConfigured ? 'bg-emerald-500' : 'bg-amber-500'}`} />
-            <span className="text-xs font-bold text-brand-navy">
+            <span className="text-xs font-bold text-brand-text">
               {isSupabaseConfigured ? 'Credentials Detected' : 'Preview / Fallback Mode'}
             </span>
           </div>
@@ -95,18 +95,18 @@ export default function AdminSettingsPage() {
         <div className="space-y-3 text-xs">
           <div>
             <label className="text-brand-muted font-semibold block mb-1">
-              Project URL (<code className="font-mono text-slate-700">VITE_SUPABASE_URL</code>)
+              Project URL (<code className="font-mono text-brand-text">VITE_SUPABASE_URL</code>)
             </label>
-            <div className="p-3 bg-brand-bg rounded-xl border border-brand-border font-mono text-slate-700 truncate skeuo-well">
+            <div className="p-3 bg-brand-bg rounded-xl border border-brand-border font-mono text-brand-text truncate skeuo-well">
               {supabaseUrl || 'Not configured in .env (Add VITE_SUPABASE_URL)'}
             </div>
           </div>
 
           <div>
             <label className="text-brand-muted font-semibold block mb-1">
-              Anon / Publishable Key (<code className="font-mono text-slate-700">VITE_SUPABASE_ANON_KEY</code>)
+              Anon / Publishable Key (<code className="font-mono text-brand-text">VITE_SUPABASE_ANON_KEY</code>)
             </label>
-            <div className="p-3 bg-brand-bg rounded-xl border border-brand-border font-mono text-slate-700 truncate skeuo-well">
+            <div className="p-3 bg-brand-bg rounded-xl border border-brand-border font-mono text-brand-text truncate skeuo-well">
               {supabaseKey ? `${supabaseKey.substring(0, 24)}... (Hidden for security)` : 'Not configured in .env (Add VITE_SUPABASE_ANON_KEY)'}
             </div>
           </div>
@@ -117,7 +117,7 @@ export default function AdminSettingsPage() {
             type="button"
             disabled={testingConnection}
             onClick={handleTestConnection}
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl skeuo-btn-navy text-xs font-semibold disabled:opacity-50 active:scale-[0.98]"
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl skeuo-btn-accent text-white text-xs font-semibold disabled:opacity-50 active:scale-[0.98]"
           >
             <RefreshCw className={`w-3.5 h-3.5 ${testingConnection ? 'animate-spin' : ''}`} />
             <span>{testingConnection ? 'Testing Connection...' : 'Test Supabase Connection'}</span>
@@ -158,12 +158,12 @@ export default function AdminSettingsPage() {
       <div className="bg-white p-6 rounded-2xl border border-brand-border skeuo-card space-y-4">
         <div className="flex items-center justify-between border-b border-brand-border/60 pb-3">
           <div className="flex items-center gap-2">
-            <Server className="w-5 h-5 text-brand-navy" />
-            <h3 className="text-sm font-bold text-brand-navy">SQL Schema &amp; Storage Buckets Setup</h3>
+            <Server className="w-5 h-5 text-brand-accent" />
+            <h3 className="text-sm font-bold text-brand-text">SQL Schema &amp; Storage Buckets Setup</h3>
           </div>
           <button
             onClick={copyMigrationCommand}
-            className="text-xs text-brand-blue font-semibold hover:underline flex items-center gap-1"
+            className="text-xs text-brand-accent font-semibold hover:underline flex items-center gap-1"
           >
             <Copy className="w-3.5 h-3.5" />
             <span>Copy File Path</span>
@@ -171,7 +171,7 @@ export default function AdminSettingsPage() {
         </div>
 
         <p className="text-xs text-brand-muted leading-relaxed">
-          The project includes a complete migration script with all 7 database tables, non-recursive RLS security policies, and automatic storage bucket provisioning for <code className="font-mono text-slate-700">products</code>, <code className="font-mono text-slate-700">certifications</code>, and <code className="font-mono text-slate-700">company-assets</code>.
+          The project includes a complete migration script with all 7 database tables, non-recursive RLS security policies, and automatic storage bucket provisioning for <code className="font-mono text-brand-text">products</code>, <code className="font-mono text-brand-text">certifications</code>, and <code className="font-mono text-brand-text">company-assets</code>.
         </p>
 
         <div className="p-4 bg-slate-900 text-slate-200 rounded-xl font-mono text-xs overflow-x-auto space-y-1 shadow-[inset_0_2px_4px_rgba(0,0,0,0.4)] border border-slate-800">
@@ -188,8 +188,8 @@ export default function AdminSettingsPage() {
       <div className="bg-white p-6 rounded-2xl border border-brand-border skeuo-card space-y-4">
         <div className="flex items-center justify-between border-b border-brand-border/60 pb-3">
           <div className="flex items-center gap-2">
-            <ShieldCheck className="w-5 h-5 text-brand-blue" />
-            <h3 className="text-sm font-bold text-brand-navy">Authorized SS Technology Administrator</h3>
+            <ShieldCheck className="w-5 h-5 text-brand-accent" />
+            <h3 className="text-sm font-bold text-brand-text">Authorized SS Technology Administrator</h3>
           </div>
           <span className="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-bold">
             Verified in Supabase Auth
@@ -199,17 +199,17 @@ export default function AdminSettingsPage() {
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
           <div>
             <span className="text-brand-muted block text-[11px]">Administrator Email:</span>
-            <span className="font-bold text-brand-navy mt-0.5 block font-mono">pv108202@gmail.com</span>
+            <span className="font-bold text-brand-text mt-0.5 block font-mono">pv108202@gmail.com</span>
           </div>
           <div>
             <span className="text-brand-muted block text-[11px]">Supabase Auth UUID:</span>
-            <span className="font-mono text-brand-navy mt-0.5 block truncate text-[11px]" title="0179c4a2-0cdb-4c0f-b983-0cba89bf931e">
+            <span className="font-mono text-brand-text mt-0.5 block truncate text-[11px]" title="0179c4a2-0cdb-4c0f-b983-0cba89bf931e">
               0179c4a2-0cdb-4c0f-b983-0cba89bf931e
             </span>
           </div>
           <div>
             <span className="text-brand-muted block text-[11px]">Configured Role:</span>
-            <span className="font-mono font-bold text-brand-blue mt-0.5 block">admin</span>
+            <span className="font-mono font-bold text-brand-accent mt-0.5 block">admin</span>
           </div>
         </div>
 
@@ -227,17 +227,17 @@ export default function AdminSettingsPage() {
       <div className="bg-white p-6 rounded-2xl border border-brand-border shadow-subtle space-y-3">
         <div className="flex items-center gap-2 border-b border-brand-border/60 pb-3">
           <ShieldCheck className="w-5 h-5 text-emerald-600" />
-          <h3 className="text-sm font-bold text-brand-navy">Current Authentication Session</h3>
+          <h3 className="text-sm font-bold text-brand-text">Current Authentication Session</h3>
         </div>
 
         <div className="grid grid-cols-2 gap-4 text-xs">
           <div>
             <span className="text-brand-muted block">Signed-in User Email:</span>
-            <span className="font-bold text-brand-navy mt-0.5 block">{user?.email || 'Admin User (Active CMS Session)'}</span>
+            <span className="font-bold text-brand-text mt-0.5 block">{user?.email || 'Admin User (Active CMS Session)'}</span>
           </div>
           <div>
             <span className="text-brand-muted block">Database Authorization Role:</span>
-            <span className="font-mono font-bold text-brand-blue mt-0.5 block">
+            <span className="font-mono font-bold text-brand-accent mt-0.5 block">
               {isAdmin ? 'admin (Full CMS CRUD)' : 'authenticated'}
             </span>
           </div>

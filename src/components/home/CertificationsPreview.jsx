@@ -19,11 +19,11 @@ export default function CertificationsPreview() {
         {/* Section Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
           <div>
-            <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-brand-blue mb-2">
+            <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-brand-accent mb-2">
               <ShieldCheck className="w-3.5 h-3.5" />
               <span>Verified Institutional Credentials</span>
             </div>
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-brand-navy tracking-tight">
+            <h2 className="text-3xl sm:text-4xl font-extrabold text-brand-text tracking-tight">
               Certifications &amp; Accreditations
             </h2>
             <p className="mt-2 text-sm sm:text-base text-brand-muted max-w-xl">

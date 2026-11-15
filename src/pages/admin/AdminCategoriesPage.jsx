@@ -145,7 +145,7 @@ export default function AdminCategoriesPage() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h2 className="text-xl font-extrabold text-brand-navy">Equipment Categories</h2>
+          <h2 className="text-xl font-extrabold text-brand-text">Equipment Categories</h2>
           <p className="text-xs text-brand-muted">
             Manage catalogue departments, descriptions, and cover photos.
           </p>
@@ -153,7 +153,7 @@ export default function AdminCategoriesPage() {
 
         <button
           onClick={openAddModal}
-          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl skeuo-btn-navy text-xs font-semibold self-start sm:self-auto active:scale-[0.98]"
+          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl skeuo-btn-accent text-white text-xs font-semibold self-start sm:self-auto active:scale-[0.98]"
         >
           <Plus className="w-4 h-4" />
           <span>Add New Category</span>
@@ -173,23 +173,23 @@ export default function AdminCategoriesPage() {
               className="bg-white rounded-2xl border border-brand-border overflow-hidden skeuo-card hover:-translate-y-0.5 transition-transform flex flex-col justify-between"
             >
               <div>
-                <div className="relative h-44 bg-slate-100 overflow-hidden shadow-[inset_0_2px_4px_rgba(20,43,69,0.06)] border-b border-brand-border/60">
+                <div className="relative h-44 bg-slate-100 overflow-hidden shadow-[inset_0_2px_4px_rgba(41,39,37,0.06)] border-b border-brand-border/60">
                   <img
                     src={cat.image_url || getCategoryFallbackImage(cat.slug)}
                     alt={cat.name}
                     className="w-full h-full object-cover"
                     onError={(e) => handleImageError(e, getCategoryFallbackImage(cat.slug))}
                   />
-                  <div className="absolute top-3 right-3 bg-white/95 backdrop-blur-sm px-2.5 py-1 rounded-lg text-[10px] font-bold text-brand-navy skeuo-badge">
+                  <div className="absolute top-3 right-3 bg-white/95 backdrop-blur-sm px-2.5 py-1 rounded-lg text-[10px] font-bold text-brand-text skeuo-badge">
                     {productCount} Products
                   </div>
                 </div>
 
                 <div className="p-5 space-y-2">
-                  <h3 className="text-base font-bold text-brand-navy">
+                  <h3 className="text-base font-bold text-brand-text">
                     {cat.name}
                   </h3>
-                  <p className="text-xs font-mono text-slate-400">
+                  <p className="text-xs font-mono text-brand-neutral">
                     /{cat.slug}
                   </p>
                   <p className="text-xs text-brand-muted line-clamp-2 leading-relaxed">
@@ -203,7 +203,7 @@ export default function AdminCategoriesPage() {
                   href={`/products?category=${cat.slug}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-xs font-semibold text-brand-blue hover:underline inline-flex items-center gap-1"
+                  className="text-xs font-semibold text-brand-accent hover:underline inline-flex items-center gap-1"
                 >
                   <span>Public View</span>
                   <ExternalLink className="w-3 h-3" />
@@ -212,7 +212,7 @@ export default function AdminCategoriesPage() {
                 <div className="flex items-center gap-1">
                   <button
                     onClick={() => openEditModal(cat)}
-                    className="p-1.5 rounded-lg text-slate-600 hover:text-brand-navy skeuo-btn-light active:scale-95"
+                    className="p-1.5 rounded-lg text-brand-text hover:text-brand-accent skeuo-btn-light active:scale-95"
                     title="Edit Category"
                   >
                     <Edit className="w-4 h-4" />
@@ -236,12 +236,12 @@ export default function AdminCategoriesPage() {
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs animate-in fade-in duration-200">
           <div className="bg-white rounded-3xl max-w-lg w-full p-6 skeuo-modal space-y-5">
             <div className="flex items-center justify-between border-b border-brand-border pb-3">
-              <h3 className="text-base font-bold text-brand-navy">
+              <h3 className="text-base font-bold text-brand-text">
                 {editingCategory ? 'Edit Category' : 'Create New Category'}
               </h3>
               <button
                 onClick={() => setIsModalOpen(false)}
-                className="p-1.5 rounded-xl text-slate-400 hover:text-slate-600 skeuo-btn-light active:scale-95"
+                className="p-1.5 rounded-xl text-brand-neutral hover:text-brand-text skeuo-btn-light active:scale-95"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -249,7 +249,7 @@ export default function AdminCategoriesPage() {
 
             <form onSubmit={handleSave} className="space-y-4">
               <div>
-                <label className="block text-xs font-semibold text-brand-navy mb-1">
+                <label className="block text-xs font-semibold text-brand-text mb-1">
                   Category Name *
                 </label>
                 <input
@@ -270,7 +270,7 @@ export default function AdminCategoriesPage() {
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-brand-navy mb-1">
+                <label className="block text-xs font-semibold text-brand-text mb-1">
                   URL Slug
                 </label>
                 <input
@@ -278,12 +278,12 @@ export default function AdminCategoriesPage() {
                   placeholder="electrical-lab-equipment"
                   value={formData.slug}
                   onChange={(e) => setFormData({ ...formData, slug: slugify(e.target.value) })}
-                  className="w-full px-3.5 py-2 text-xs font-mono rounded-xl skeuo-input bg-slate-50 text-slate-700"
+                  className="w-full px-3.5 py-2 text-xs font-mono rounded-xl skeuo-input bg-brand-bgSecondary/60 text-brand-text"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-brand-navy mb-1">
+                <label className="block text-xs font-semibold text-brand-text mb-1">
                   Category Description
                 </label>
                 <textarea
@@ -296,7 +296,7 @@ export default function AdminCategoriesPage() {
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-brand-navy mb-1">
+                <label className="block text-xs font-semibold text-brand-text mb-1">
                   Cover Image URL
                 </label>
                 <input
@@ -319,7 +319,7 @@ export default function AdminCategoriesPage() {
                 <button
                   type="submit"
                   disabled={loading}
-                  className="px-5 py-2 rounded-xl text-xs font-semibold skeuo-btn-navy disabled:opacity-50 active:scale-[0.98]"
+                  className="px-5 py-2 rounded-xl text-xs font-semibold skeuo-btn-accent text-white disabled:opacity-50 active:scale-[0.98]"
                 >
                   {loading ? 'Saving...' : editingCategory ? 'Update Category' : 'Save Category'}
                 </button>
@@ -337,9 +337,9 @@ export default function AdminCategoriesPage() {
               <AlertTriangle className="w-6 h-6" />
             </div>
             <div>
-              <h3 className="text-lg font-bold text-brand-navy">Delete Category?</h3>
+              <h3 className="text-lg font-bold text-brand-text">Delete Category?</h3>
               <p className="text-xs text-brand-muted mt-1 leading-relaxed">
-                Are you sure you want to delete <span className="font-bold text-brand-navy">"{deleteCandidate.name}"</span>? If any products belong to this category, deletion will be blocked to safeguard data integrity.
+                Are you sure you want to delete <span className="font-bold text-brand-text">"{deleteCandidate.name}"</span>? If any products belong to this category, deletion will be blocked to safeguard data integrity.
               </p>
             </div>
             <div className="flex items-center justify-end gap-3 pt-3">

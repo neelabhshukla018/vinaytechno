@@ -42,10 +42,10 @@ export default function WhyChooseUs() {
 
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto mb-16">
-          <span className="text-xs font-bold uppercase tracking-widest text-brand-blue mb-2 block">
+          <span className="text-xs font-bold uppercase tracking-widest text-brand-accent mb-2 block">
             The SS Technology Edge
           </span>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-brand-navy tracking-tight">
+          <h2 className="text-3xl sm:text-4xl font-extrabold text-brand-text tracking-tight">
             Why Technical Institutions Choose SS Technology
           </h2>
           <p className="mt-3 text-base sm:text-lg text-brand-muted">
@@ -60,13 +60,13 @@ export default function WhyChooseUs() {
             return (
               <div
                 key={index}
-                className="p-7 rounded-2xl border border-brand-border bg-white shadow-skeuo-card hover:shadow-skeuo-card-hover hover:-translate-y-1 hover:border-brand-blue/30 transition-all duration-300 flex flex-col justify-between group"
+                className="p-7 rounded-2xl border border-brand-border bg-white shadow-skeuo-card hover:shadow-skeuo-card-hover hover:-translate-y-1 hover:border-brand-accent/40 transition-all duration-300 flex flex-col justify-between group"
               >
                 <div>
-                  <div className="w-12 h-12 rounded-xl bg-blue-50 text-brand-blue flex items-center justify-center mb-5 group-hover:bg-brand-navy group-hover:text-white transition-colors duration-300 skeuo-icon-well">
+                  <div className="w-12 h-12 rounded-xl bg-[#F5ECE6] text-brand-accent flex items-center justify-center mb-5 group-hover:bg-brand-accent group-hover:text-white transition-colors duration-300 skeuo-icon-well">
                     <Icon className="w-6 h-6" />
                   </div>
-                  <h3 className="text-lg font-bold text-brand-navy mb-2 group-hover:text-brand-blue transition-colors">
+                  <h3 className="text-lg font-bold text-brand-text mb-2 group-hover:text-brand-accent transition-colors">
                     {item.title}
                   </h3>
                   <p className="text-sm text-brand-muted leading-relaxed">
@@ -74,9 +74,9 @@ export default function WhyChooseUs() {
                   </p>
                 </div>
 
-                <div className="mt-5 pt-4 border-t border-brand-border/60 flex items-center gap-1.5 text-xs font-semibold text-brand-navy group-hover:text-brand-blue transition-colors">
+                <div className="mt-5 pt-4 border-t border-brand-border/60 flex items-center gap-1.5 text-xs font-semibold text-brand-text group-hover:text-brand-accent transition-colors">
                   <span>Standard Guarantee</span>
-                  <span className="text-brand-blue">&bull;</span>
+                  <span className="text-brand-accent">&bull;</span>
                   <span className="text-slate-500">Documented Specs</span>
                 </div>
               </div>

@@ -49,7 +49,7 @@ export default function LightboxModal({ certificate, onClose }) {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 md:p-6 bg-brand-navyDark/90 backdrop-blur-md animate-in fade-in duration-200"
+      className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 md:p-6 bg-[#292725]/90 backdrop-blur-md animate-in fade-in duration-200"
       onClick={onClose}
     >
       <div
@@ -63,18 +63,18 @@ export default function LightboxModal({ certificate, onClose }) {
         onClick={(e) => e.stopPropagation()}
       >
         {/* Top Interactive Header */}
-        <div className="flex flex-wrap items-center justify-between gap-3 p-3.5 sm:p-4 border-b border-brand-border bg-gradient-to-b from-white to-slate-50 flex-shrink-0">
+        <div className="flex flex-wrap items-center justify-between gap-3 p-3.5 sm:p-4 border-b border-brand-border bg-gradient-to-b from-white to-[#F8F7F4] flex-shrink-0">
           
           {/* Certificate Title & Status */}
           <div className="flex items-center gap-3 min-w-0 flex-1">
             <div className={`w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0 skeuo-icon-well ${
-              isPdf ? 'bg-red-50 text-red-600 border border-red-200' : 'bg-blue-50 text-brand-blue border border-blue-200'
+              isPdf ? 'bg-red-50 text-red-600 border border-red-200' : 'bg-[#F5ECE6] text-brand-accent border border-[#D4CDC5]'
             }`}>
               {isPdf ? <FileText className="w-5 h-5" /> : <ShieldCheck className="w-5 h-5" />}
             </div>
             <div className="min-w-0">
               <div className="flex items-center gap-2">
-                <h3 className="text-sm sm:text-base font-bold text-brand-navy truncate">
+                <h3 className="text-sm sm:text-base font-bold text-brand-text truncate">
                   {certificate.title}
                 </h3>
                 {isPdf && (
@@ -143,7 +143,7 @@ export default function LightboxModal({ certificate, onClose }) {
             {/* Close Button */}
             <button
               onClick={onClose}
-              className="p-1.5 sm:p-2 rounded-xl text-slate-500 hover:text-brand-navy skeuo-btn-light active:scale-95 ml-1"
+              className="p-1.5 sm:p-2 rounded-xl text-slate-500 hover:text-brand-text skeuo-btn-light active:scale-95 ml-1"
               aria-label="Close modal"
             >
               <X className="w-5 h-5" />
@@ -155,11 +155,11 @@ export default function LightboxModal({ certificate, onClose }) {
         <div className="flex-1 bg-slate-900/5 relative overflow-hidden flex flex-col">
           {isPdf ? (
             /* Interactive PDF Container with Complete Options */
-            <div className="w-full h-full flex flex-col p-2 sm:p-3 bg-slate-100">
+            <div className="w-full h-full flex flex-col p-2 sm:p-3 bg-[#E9E5DE]">
               <object
                 data={pdfViewerUrl}
                 type="application/pdf"
-                className="w-full flex-1 rounded-xl shadow-inner border border-slate-300 bg-white"
+                className="w-full flex-1 rounded-xl shadow-inner border border-brand-border bg-white"
               >
                 {/* Fallback iframe if object tag fails */}
                 <iframe
@@ -169,8 +169,8 @@ export default function LightboxModal({ certificate, onClose }) {
                 >
                   {/* Final fallback if iframe is unsupported */}
                   <div className="flex flex-col items-center justify-center h-full p-8 text-center bg-white rounded-xl">
-                    <FileCheck className="w-16 h-16 text-brand-blue mb-4" />
-                    <h4 className="text-base font-bold text-brand-navy">
+                    <FileCheck className="w-16 h-16 text-brand-accent mb-4" />
+                    <h4 className="text-base font-bold text-brand-text">
                       PDF Certificate Viewer
                     </h4>
                     <p className="text-xs text-brand-muted max-w-md mt-1 mb-6">
@@ -180,7 +180,7 @@ export default function LightboxModal({ certificate, onClose }) {
                       href={certificate.image_url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-brand-navy text-white text-xs font-bold hover:bg-brand-blue shadow transition-all"
+                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-brand-accent text-white text-xs font-bold hover:bg-brand-accentHover shadow transition-all"
                     >
                       <ExternalLink className="w-4 h-4" />
                       <span>Open Complete PDF in Browser</span>
@@ -211,7 +211,7 @@ export default function LightboxModal({ certificate, onClose }) {
             <span className="font-semibold text-brand-muted block uppercase tracking-wider text-[10px]">
               Issuing Organization
             </span>
-            <span className="text-xs sm:text-sm font-bold text-brand-navy mt-0.5 block truncate">
+            <span className="text-xs sm:text-sm font-bold text-brand-text mt-0.5 block truncate">
               {certificate.issuing_organization}
             </span>
           </div>
@@ -220,7 +220,7 @@ export default function LightboxModal({ certificate, onClose }) {
             <span className="font-semibold text-brand-muted block uppercase tracking-wider text-[10px]">
               Registration / Cert No.
             </span>
-            <span className="text-xs sm:text-sm font-mono font-bold text-brand-blue mt-0.5 block truncate">
+            <span className="text-xs sm:text-sm font-mono font-bold text-brand-accent mt-0.5 block truncate">
               {certificate.certificate_number || 'Official Record'}
             </span>
           </div>
@@ -229,7 +229,7 @@ export default function LightboxModal({ certificate, onClose }) {
             <span className="font-semibold text-brand-muted block uppercase tracking-wider text-[10px]">
               Issue Date
             </span>
-            <span className="text-xs sm:text-sm font-semibold text-brand-navy mt-0.5 block">
+            <span className="text-xs sm:text-sm font-semibold text-brand-text mt-0.5 block">
               {certificate.issue_date ? formatDate(certificate.issue_date) : 'Verified On File'}
             </span>
           </div>
@@ -238,8 +238,8 @@ export default function LightboxModal({ certificate, onClose }) {
             <span className="font-semibold text-brand-muted block uppercase tracking-wider text-[10px]">
               Validity Status
             </span>
-            <span className="text-xs sm:text-sm font-semibold text-emerald-700 mt-0.5 flex items-center gap-1">
-              <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 flex-shrink-0" />
+            <span className="text-xs sm:text-sm font-semibold text-[#8C4726] mt-0.5 flex items-center gap-1">
+              <CheckCircle2 className="w-3.5 h-3.5 text-brand-accent flex-shrink-0" />
               <span className="truncate">
                 {certificate.expiry_date 
                   ? `Valid till ${formatDate(certificate.expiry_date)}` 

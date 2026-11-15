@@ -197,7 +197,7 @@ export default function AdminCertificationsPage() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h2 className="text-xl font-extrabold text-brand-navy">Accreditation &amp; Certifications</h2>
+          <h2 className="text-xl font-extrabold text-brand-text">Accreditation &amp; Certifications</h2>
           <p className="text-xs text-brand-muted">
             Manage ISO, GeM, MSME, and quality credentials displayed to prospective clients.
           </p>
@@ -205,7 +205,7 @@ export default function AdminCertificationsPage() {
 
         <button
           onClick={openAddModal}
-          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl skeuo-btn-navy text-xs font-semibold self-start sm:self-auto active:scale-[0.98]"
+          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl skeuo-btn-accent text-white text-xs font-semibold self-start sm:self-auto active:scale-[0.98]"
         >
           <Plus className="w-4 h-4" />
           <span>Upload Certificate</span>
@@ -231,13 +231,13 @@ export default function AdminCertificationsPage() {
                   className="block relative h-52 p-3.5 border-b border-brand-border bg-slate-50/70 group"
                   title="Open official PDF in new tab"
                 >
-                  <div className={`w-full h-full rounded-2xl border border-slate-200/90 shadow-[inset_0_1px_0_rgba(255,255,255,0.95),0_2px_4px_rgba(20,43,69,0.06)] p-3.5 flex flex-col justify-between relative overflow-hidden ${theme.folderBg}`}>
+                  <div className={`w-full h-full rounded-2xl border border-slate-200/90 shadow-[inset_0_1px_0_rgba(255,255,255,0.95),0_2px_4px_rgba(41,39,37,0.06)] p-3.5 flex flex-col justify-between relative overflow-hidden ${theme.folderBg}`}>
                     <div className="flex items-center justify-between">
                       <span className={`px-2.5 py-1 rounded-lg text-[10px] font-black uppercase tracking-wider border skeuo-badge ${theme.badgeBg}`}>
                         {theme.tag}
                       </span>
                       <span className="text-[10px] font-mono text-slate-500 bg-white/90 px-2 py-0.5 rounded border border-slate-200 skeuo-badge flex items-center gap-1">
-                        <ExternalLink className="w-2.5 h-2.5 text-brand-blue" />
+                        <ExternalLink className="w-2.5 h-2.5 text-brand-accent" />
                         <span>PDF</span>
                       </span>
                     </div>
@@ -246,7 +246,7 @@ export default function AdminCertificationsPage() {
                       <h3 className={`text-3xl font-black tracking-tight bg-gradient-to-r ${theme.accentColor} bg-clip-text text-transparent`}>
                         {theme.acronym}
                       </h3>
-                      <p className="text-[11px] font-bold text-brand-navy truncate mt-0.5">
+                      <p className="text-[11px] font-bold text-brand-text truncate mt-0.5">
                         {cert.title}
                       </p>
                       <p className="text-[10px] text-brand-muted truncate">
@@ -256,16 +256,16 @@ export default function AdminCertificationsPage() {
 
                     <div className="pt-1.5 border-t border-slate-200/70 flex items-center justify-between text-[10px] font-mono text-slate-500">
                       <span className="truncate max-w-[130px]">{cert.certificate_number || 'Accredited Record'}</span>
-                      <span className="text-brand-blue font-sans font-bold flex items-center gap-0.5">
+                      <span className="text-brand-accent font-sans font-bold flex items-center gap-0.5">
                         <span>Open &rarr;</span>
                       </span>
                     </div>
                   </div>
 
                   {/* Hover Overlay */}
-                  <div className="absolute inset-0 bg-brand-navy/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center p-3 backdrop-blur-[1px]">
-                    <span className="bg-white text-brand-navy text-xs font-bold px-3.5 py-2 rounded-xl flex items-center gap-1.5 skeuo-btn-light">
-                      <ExternalLink className="w-3.5 h-3.5 text-brand-blue" />
+                  <div className="absolute inset-0 bg-[#242220]/70 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center p-3 backdrop-blur-[1px]">
+                    <span className="bg-white text-brand-text text-xs font-bold px-3.5 py-2 rounded-xl flex items-center gap-1.5 skeuo-btn-light">
+                      <ExternalLink className="w-3.5 h-3.5 text-brand-accent" />
                       <span>Open {theme.acronym} in New Tab</span>
                     </span>
                   </div>
@@ -289,14 +289,14 @@ export default function AdminCertificationsPage() {
                 </a>
 
                 <div className="p-5 space-y-2">
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-brand-blue block">
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-brand-accent block">
                     {cert.issuing_organization}
                   </span>
-                  <h3 className="text-sm font-bold text-brand-navy line-clamp-1">
+                  <h3 className="text-sm font-bold text-brand-text line-clamp-1">
                     {cert.title}
                   </h3>
                   {cert.certificate_number && (
-                    <p className="text-xs font-mono text-slate-500">
+                    <p className="text-xs font-mono text-brand-neutral">
                       Reg No: {cert.certificate_number}
                     </p>
                   )}
@@ -313,16 +313,16 @@ export default function AdminCertificationsPage() {
                     href={cert.image_url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 text-xs text-brand-blue font-bold hover:underline"
+                    className="inline-flex items-center gap-1 text-xs text-brand-accent font-bold hover:underline"
                   >
                     <ExternalLink className="w-3.5 h-3.5" />
                     <span>Open Tab</span>
                   </a>
-                  <span className="text-slate-300">|</span>
+                  <span className="text-brand-neutral/40">|</span>
                   <button
                     type="button"
                     onClick={() => setPreviewCert(cert)}
-                    className="text-xs text-slate-600 hover:text-brand-navy"
+                    className="text-xs text-brand-text hover:text-brand-accent"
                   >
                     Preview
                   </button>
@@ -330,7 +330,7 @@ export default function AdminCertificationsPage() {
                 <div className="flex items-center gap-1">
                   <button
                     onClick={() => openEditModal(cert)}
-                    className="p-1.5 rounded-lg text-slate-600 hover:text-brand-navy skeuo-btn-light active:scale-95"
+                    className="p-1.5 rounded-lg text-brand-text hover:text-brand-accent skeuo-btn-light active:scale-95"
                     title="Edit Certificate"
                   >
                     <Edit className="w-4 h-4" />
@@ -354,12 +354,12 @@ export default function AdminCertificationsPage() {
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs animate-in fade-in duration-200">
           <div className="bg-white rounded-3xl max-w-lg w-full p-6 skeuo-modal space-y-4 max-h-[90vh] overflow-y-auto">
             <div className="flex items-center justify-between border-b border-brand-border pb-3">
-              <h3 className="text-base font-bold text-brand-navy">
+              <h3 className="text-base font-bold text-brand-text">
                 {editingCert ? 'Edit Certificate' : 'Upload New Certification'}
               </h3>
               <button
                 onClick={() => setIsModalOpen(false)}
-                className="p-1.5 rounded-xl text-slate-400 hover:text-slate-600 skeuo-btn-light active:scale-95"
+                className="p-1.5 rounded-xl text-brand-neutral hover:text-brand-text skeuo-btn-light active:scale-95"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -367,7 +367,7 @@ export default function AdminCertificationsPage() {
 
             <form onSubmit={handleSave} className="space-y-4">
               <div>
-                <label className="block text-xs font-semibold text-brand-navy mb-1">
+                <label className="block text-xs font-semibold text-brand-text mb-1">
                   Certificate Title *
                 </label>
                 <input
@@ -381,7 +381,7 @@ export default function AdminCertificationsPage() {
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-brand-navy mb-1">
+                <label className="block text-xs font-semibold text-brand-text mb-1">
                   Issuing Organization *
                 </label>
                 <input
@@ -395,7 +395,7 @@ export default function AdminCertificationsPage() {
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-brand-navy mb-1">
+                <label className="block text-xs font-semibold text-brand-text mb-1">
                   Registration / Certificate Number
                 </label>
                 <input
@@ -409,7 +409,7 @@ export default function AdminCertificationsPage() {
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-semibold text-brand-navy mb-1">
+                  <label className="block text-xs font-semibold text-brand-text mb-1">
                     Issue Date
                   </label>
                   <input
@@ -420,7 +420,7 @@ export default function AdminCertificationsPage() {
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-brand-navy mb-1">
+                  <label className="block text-xs font-semibold text-brand-text mb-1">
                     Expiry Date (Optional)
                   </label>
                   <input
@@ -434,7 +434,7 @@ export default function AdminCertificationsPage() {
 
               {/* Upload Certificate File */}
               <div>
-                <label className="block text-xs font-semibold text-brand-navy mb-1">
+                <label className="block text-xs font-semibold text-brand-text mb-1">
                   Upload Document / Scan
                 </label>
                 <div className="flex items-center gap-2">
@@ -459,7 +459,7 @@ export default function AdminCertificationsPage() {
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-brand-navy mb-1">
+                <label className="block text-xs font-semibold text-brand-text mb-1">
                   Image / Document URL
                 </label>
                 <input
@@ -477,9 +477,9 @@ export default function AdminCertificationsPage() {
                   id="cert-publish"
                   checked={formData.is_published}
                   onChange={(e) => setFormData({ ...formData, is_published: e.target.checked })}
-                  className="w-4 h-4 text-brand-blue rounded border-brand-border"
+                  className="w-4 h-4 text-brand-accent rounded border-[#D4CDC5] focus:ring-brand-accent"
                 />
-                <label htmlFor="cert-publish" className="text-xs font-semibold text-brand-navy cursor-pointer">
+                <label htmlFor="cert-publish" className="text-xs font-semibold text-brand-text cursor-pointer">
                   Publish to Public Certifications Wall
                 </label>
               </div>
@@ -495,7 +495,7 @@ export default function AdminCertificationsPage() {
                 <button
                   type="submit"
                   disabled={loading}
-                  className="px-5 py-2 rounded-xl text-xs font-semibold skeuo-btn-navy disabled:opacity-50 active:scale-[0.98]"
+                  className="px-5 py-2 rounded-xl text-xs font-semibold skeuo-btn-accent text-white disabled:opacity-50 active:scale-[0.98]"
                 >
                   {loading ? 'Saving...' : editingCert ? 'Update Certificate' : 'Publish Certificate'}
                 </button>

@@ -19,7 +19,7 @@ export default function FloatingWhatsApp() {
     <div className="fixed bottom-6 right-6 z-50 flex items-center gap-3 pointer-events-none">
       {/* Tooltip badge on hover or subtle callout */}
       <div
-        className={`hidden sm:flex items-center gap-2 bg-white text-brand-navy px-3.5 py-2 rounded-2xl skeuo-card text-xs font-semibold transition-all duration-300 origin-right ${isHovered
+        className={`hidden sm:flex items-center gap-2 bg-white text-brand-text px-3.5 py-2 rounded-2xl skeuo-card text-xs font-semibold transition-all duration-300 origin-right ${isHovered
           ? 'opacity-100 scale-100 translate-x-0 pointer-events-auto'
           : 'opacity-0 scale-95 translate-x-2 pointer-events-none'
           }`}

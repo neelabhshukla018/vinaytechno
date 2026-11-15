@@ -13,17 +13,17 @@ export default function FeaturedProducts({ onEnquire }) {
   const displayProducts = (featured.length > 0 ? featured : publishedProducts).slice(0, 6);
 
   return (
-    <section className="py-20 bg-brand-bg border-b border-brand-border">
+    <section className="py-20 bg-brand-bgSecondary border-b border-brand-border">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
         {/* Section Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
           <div>
-            <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-brand-blue mb-2">
+            <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-brand-accent mb-2">
               <Sparkles className="w-3.5 h-3.5" />
               <span>Engineered For High Accuracy</span>
             </div>
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-brand-navy tracking-tight">
+            <h2 className="text-3xl sm:text-4xl font-extrabold text-brand-text tracking-tight">
               Featured Laboratory Equipment
             </h2>
             <p className="mt-2 text-sm sm:text-base text-brand-muted max-w-xl">

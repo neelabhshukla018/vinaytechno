@@ -36,13 +36,13 @@ export default function TrustIndicators() {
   ];
 
   return (
-    <section className="py-12 bg-brand-bg border-b border-brand-border">
+    <section className="py-16 bg-brand-bg border-b border-brand-border">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-2xl mx-auto mb-10">
-          <h3 className="text-xs font-bold uppercase tracking-widest text-brand-blue mb-1">
+          <h3 className="text-xs font-bold uppercase tracking-widest text-brand-accent mb-1">
             Trust &amp; Compliance Standards
           </h3>
-          <p className="text-2xl font-extrabold text-brand-navy">
+          <p className="text-2xl sm:text-3xl font-extrabold text-brand-text">
             Engineered for Precision, Audited for Compliance
           </p>
         </div>
@@ -53,13 +53,13 @@ export default function TrustIndicators() {
             return (
               <div
                 key={index}
-                className="flex items-start gap-4 p-5 rounded-2xl border border-brand-border bg-white shadow-skeuo-card hover:shadow-skeuo-card-hover hover:-translate-y-1 hover:border-brand-blue/30 transition-all duration-300 group"
+                className="flex items-start gap-4 p-5 rounded-2xl border border-brand-border bg-white shadow-skeuo-card hover:shadow-skeuo-card-hover hover:-translate-y-1 hover:border-brand-accent/40 transition-all duration-300 group"
               >
-                <div className="w-12 h-12 rounded-xl bg-blue-50 text-brand-blue flex items-center justify-center flex-shrink-0 group-hover:bg-brand-navy group-hover:text-white transition-colors duration-300 skeuo-icon-well">
+                <div className="w-12 h-12 rounded-xl bg-[#F5ECE6] text-brand-accent flex items-center justify-center flex-shrink-0 group-hover:bg-brand-accent group-hover:text-white transition-colors duration-300 skeuo-icon-well">
                   <Icon className="w-6 h-6" />
                 </div>
                 <div>
-                  <h4 className="text-base font-bold text-brand-navy group-hover:text-brand-blue transition-colors">
+                  <h4 className="text-base font-bold text-brand-text group-hover:text-brand-accent transition-colors">
                     {item.title}
                   </h4>
                   <p className="text-xs text-brand-muted mt-1 leading-relaxed">

@@ -29,12 +29,7 @@ export default function Footer() {
   const mapsUrl = `https://maps.google.com/?q=${encodeURIComponent(addressText)}`;
 
   return (
-    <footer className="bg-brand-navyDark text-slate-300 border-t border-slate-800">
-      {/* Upper Footer: Credentials & Quick Action Ribbon */}
-     
-       
-
-
+    <footer className="bg-[#1E1D1B] text-slate-300 border-t border-[#383431]">
       {/* Main Footer Content */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10">
@@ -46,10 +41,6 @@ export default function Footer() {
               {companyProfile?.description ||
                 "Precision engineering solutions, electrical laboratory trainers, and workshop equipment built for excellence in technical institutions, polytechnics, ITIs, and industrial facilities across India."}
             </p>
-
-
-
-
           </div>
 
           {/* Column 2: Navigation Links (2 cols) */}
@@ -91,7 +82,7 @@ export default function Footer() {
                     to={`/products?category=${cat.slug}`}
                     className="text-slate-400 hover:text-white transition-colors line-clamp-1 flex items-center gap-1.5"
                   >
-                    <span className="text-brand-blueLight">•</span>
+                    <span className="text-brand-accent">•</span>
                     <span>{cat.name}</span>
                   </Link>
                 </li>
@@ -99,7 +90,7 @@ export default function Footer() {
               <li className="pt-1">
                 <Link
                   to="/products"
-                  className="text-brand-blueLight hover:text-white font-semibold text-xs inline-flex items-center gap-1 transition-colors"
+                  className="text-brand-accent hover:text-white font-semibold text-xs inline-flex items-center gap-1 transition-colors"
                 >
                   <span>Explore All Products</span>
                   <ArrowRight className="w-3 h-3" />
@@ -115,7 +106,7 @@ export default function Footer() {
             </h4>
             <div className="space-y-3 text-xs text-slate-400">
               <div className="flex items-start gap-2.5 group">
-                <MapPin className="w-4 h-4 text-brand-blueLight flex-shrink-0 mt-0.5 group-hover:text-white transition-colors" />
+                <MapPin className="w-4 h-4 text-brand-accent flex-shrink-0 mt-0.5 group-hover:text-white transition-colors" />
                 <a
                   href={mapsUrl}
                   target="_blank"
@@ -128,28 +119,24 @@ export default function Footer() {
               </div>
 
               <div className="flex items-center gap-2.5">
-                <Phone className="w-4 h-4 text-brand-blueLight flex-shrink-0" />
+                <Phone className="w-4 h-4 text-brand-accent flex-shrink-0" />
                 <a href={`tel:${phoneNum}`} className="hover:text-white transition-colors font-semibold text-slate-300">
                   {phoneNum}
                 </a>
               </div>
 
-
-
               <div className="flex items-center gap-2.5">
-                <Mail className="w-4 h-4 text-brand-blueLight flex-shrink-0" />
+                <Mail className="w-4 h-4 text-brand-accent flex-shrink-0" />
                 <a href={`mailto:${emailAddr}`} className="hover:text-white transition-colors font-medium">
                   {emailAddr}
                 </a>
               </div>
-
-
             </div>
           </div>
         </div>
 
         {/* Bottom Bar: Copyright, Developer Credits, Support, Privacy & Admin Portal */}
-        <div className="mt-12 pt-8 border-t border-slate-800/80 flex flex-col md:flex-row items-center justify-between gap-5 text-xs text-slate-400">
+        <div className="mt-12 pt-8 border-t border-[#383431] flex flex-col md:flex-row items-center justify-between gap-5 text-xs text-slate-400">
 
           {/* Left: Copyright & Developer Credit */}
           <div className="text-center md:text-left space-y-1">
@@ -162,48 +149,48 @@ export default function Footer() {
                 href="https://neel-xdev-ipu2.vercel.app/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-semibold text-sky-400 hover:text-sky-300 underline decoration-sky-500/40 hover:decoration-sky-300 transition-colors cursor-pointer"
+                className="font-semibold text-brand-accent hover:text-white underline decoration-[#B96840]/50 hover:decoration-white transition-colors cursor-pointer"
               >
                 Neelabh Shukla
               </a>
             </p>
           </div>
 
-          {/* Right: Properly Aligned Interactive Quick Badges (with clearance for floating widget) */}
+          {/* Right: Interactive Quick Badges */}
           <div className="flex flex-wrap items-center justify-center md:justify-end gap-2.5 sm:gap-3.5 relative z-20 md:pr-16">
 
             {/* Privacy & Terms Modal Trigger */}
             <button
               type="button"
               onClick={() => setIsTermsOpen(true)}
-              className="cursor-pointer inline-flex items-center gap-1.5 text-slate-400 hover:text-white transition-all py-1.5 px-2.5 rounded-lg hover:bg-slate-800/80 focus:outline-none"
+              className="cursor-pointer inline-flex items-center gap-1.5 text-slate-400 hover:text-white transition-all py-1.5 px-2.5 rounded-lg hover:bg-white/10 focus:outline-none"
               title="View Institutional Privacy Policy and Terms of Supply"
             >
               <FileText className="w-3.5 h-3.5 text-slate-400" />
               <span>Privacy &amp; Terms</span>
             </button>
 
-            <span className="text-slate-700 hidden sm:inline">•</span>
+            <span className="text-slate-600 hidden sm:inline">•</span>
 
             {/* Customer Support Link */}
             <Link
               to="/contact?type=support"
-              className="cursor-pointer inline-flex items-center gap-1.5 text-slate-400 hover:text-white transition-all py-1.5 px-2.5 rounded-lg hover:bg-slate-800/80"
+              className="cursor-pointer inline-flex items-center gap-1.5 text-slate-400 hover:text-white transition-all py-1.5 px-2.5 rounded-lg hover:bg-white/10"
               title="Technical Support & Calibration Desk"
             >
-              <Headphones className="w-3.5 h-3.5 text-brand-blueLight" />
+              <Headphones className="w-3.5 h-3.5 text-brand-accent" />
               <span>Customer Support</span>
             </Link>
 
-            <span className="text-slate-700 hidden sm:inline">•</span>
+            <span className="text-slate-600 hidden sm:inline">•</span>
 
-            {/* Admin Portal Button - Prominent, instant hover clickability */}
+            {/* Admin Portal Button */}
             <Link
               to="/admin"
-              className="cursor-pointer inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800/90 hover:bg-brand-blue text-slate-200 hover:text-white border border-slate-700 hover:border-brand-blue shadow-sm hover:shadow-lg hover:shadow-blue-500/25 transition-all duration-200 hover:scale-105 active:scale-95 group font-medium text-xs select-none"
+              className="cursor-pointer inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#292725] hover:bg-brand-accent text-slate-200 hover:text-white border border-[#3D3935] hover:border-brand-accent shadow-sm hover:shadow-lg hover:shadow-[#B96840]/25 transition-all duration-200 hover:scale-105 active:scale-95 group font-medium text-xs select-none"
               title="Access SS Technology Admin CMS"
             >
-              <Lock className="w-3.5 h-3.5 text-brand-blueLight group-hover:text-white transition-colors" />
+              <Lock className="w-3.5 h-3.5 text-brand-accent group-hover:text-white transition-colors" />
               <span className="font-semibold tracking-wide">Admin Portal</span>
             </Link>
 

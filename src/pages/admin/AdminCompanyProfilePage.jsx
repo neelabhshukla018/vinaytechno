@@ -142,7 +142,7 @@ export default function AdminCompanyProfilePage() {
       {/* Header */}
       <div className="flex items-center justify-between">
         <div>
-          <h2 className="text-xl font-extrabold text-brand-navy">Company Profile &amp; Leadership</h2>
+          <h2 className="text-xl font-extrabold text-brand-text">Company Profile &amp; Leadership</h2>
           <p className="text-xs text-brand-muted">
             Update corporate contact info, business description, and owner profile.
           </p>
@@ -152,7 +152,7 @@ export default function AdminCompanyProfilePage() {
           type="button"
           disabled={loading}
           onClick={handleSave}
-          className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl skeuo-btn-navy text-xs font-semibold disabled:opacity-50 active:scale-[0.98]"
+          className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl skeuo-btn-accent text-white text-xs font-semibold disabled:opacity-50 active:scale-[0.98]"
         >
           <Save className="w-4 h-4" />
           <span>{loading ? 'Saving...' : 'Save Profile Changes'}</span>
@@ -164,13 +164,13 @@ export default function AdminCompanyProfilePage() {
         {/* Section 1: Business Overview */}
         <div className="bg-white p-6 rounded-2xl border border-brand-border skeuo-card space-y-4">
           <div className="flex items-center gap-2 border-b border-brand-border/60 pb-3">
-            <Building className="w-4 h-4 text-brand-blue" />
-            <h3 className="text-sm font-bold text-brand-navy">Company Core Details</h3>
+            <Building className="w-4 h-4 text-brand-accent" />
+            <h3 className="text-sm font-bold text-brand-text">Company Core Details</h3>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="block text-xs font-semibold text-brand-navy mb-1">
+              <label className="block text-xs font-semibold text-brand-text mb-1">
                 Company Name
               </label>
               <input
@@ -183,7 +183,7 @@ export default function AdminCompanyProfilePage() {
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-brand-navy mb-1">
+              <label className="block text-xs font-semibold text-brand-text mb-1">
                 Official Email
               </label>
               <input
@@ -196,7 +196,7 @@ export default function AdminCompanyProfilePage() {
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-brand-navy mb-1">
+              <label className="block text-xs font-semibold text-brand-text mb-1">
                 Business Phone / WhatsApp
               </label>
               <input
@@ -209,7 +209,7 @@ export default function AdminCompanyProfilePage() {
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-brand-navy mb-1">
+              <label className="block text-xs font-semibold text-brand-text mb-1">
                 Registered Address
               </label>
               <input
@@ -222,7 +222,7 @@ export default function AdminCompanyProfilePage() {
             </div>
 
             <div className="sm:col-span-2">
-              <label className="block text-xs font-semibold text-brand-navy mb-1">
+              <label className="block text-xs font-semibold text-brand-text mb-1">
                 Company Description / Narrative
               </label>
               <textarea
@@ -238,8 +238,8 @@ export default function AdminCompanyProfilePage() {
         {/* Section 2: Owner / Leadership Profile */}
         <div className="bg-white p-6 rounded-2xl border border-brand-border skeuo-card space-y-4">
           <div className="flex items-center gap-2 border-b border-brand-border/60 pb-3">
-            <User className="w-4 h-4 text-brand-blue" />
-            <h3 className="text-sm font-bold text-brand-navy">
+            <User className="w-4 h-4 text-brand-accent" />
+            <h3 className="text-sm font-bold text-brand-text">
               Company Owner / Executive Leadership
             </h3>
           </div>
@@ -248,7 +248,7 @@ export default function AdminCompanyProfilePage() {
             
             {/* Owner Photo Preview & Upload */}
             <div className="sm:col-span-4 space-y-3 text-center">
-              <div className="relative w-36 h-44 mx-auto rounded-2xl overflow-hidden bg-slate-100 border border-brand-border skeuo-well shadow-[inset_0_2px_4px_rgba(20,43,69,0.06)]">
+              <div className="relative w-36 h-44 mx-auto rounded-2xl overflow-hidden bg-slate-100 border border-brand-border skeuo-well shadow-[inset_0_2px_4px_rgba(41,39,37,0.06)]">
                 <img
                   src={formData.owner_image || DEFAULT_OWNER_IMAGE}
                   alt="Owner"
@@ -279,7 +279,7 @@ export default function AdminCompanyProfilePage() {
             <div className="sm:col-span-8 space-y-3">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-semibold text-brand-navy mb-1">
+                  <label className="block text-xs font-semibold text-brand-text mb-1">
                     Owner Full Name
                   </label>
                   <input
@@ -292,7 +292,7 @@ export default function AdminCompanyProfilePage() {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-brand-navy mb-1">
+                  <label className="block text-xs font-semibold text-brand-text mb-1">
                     Designation / Title
                   </label>
                   <input
@@ -306,7 +306,7 @@ export default function AdminCompanyProfilePage() {
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-brand-navy mb-1">
+                <label className="block text-xs font-semibold text-brand-text mb-1">
                   Professional Biography
                 </label>
                 <textarea
@@ -319,7 +319,7 @@ export default function AdminCompanyProfilePage() {
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-brand-navy mb-1">
+                <label className="block text-xs font-semibold text-brand-text mb-1">
                   Or Owner Image URL
                 </label>
                 <input
@@ -338,13 +338,13 @@ export default function AdminCompanyProfilePage() {
         {/* Section 3: Mission & Vision */}
         <div className="bg-white p-6 rounded-2xl border border-brand-border skeuo-card space-y-4">
           <div className="flex items-center gap-2 border-b border-brand-border/60 pb-3">
-            <Target className="w-4 h-4 text-brand-blue" />
-            <h3 className="text-sm font-bold text-brand-navy">Mission &amp; Vision</h3>
+            <Target className="w-4 h-4 text-brand-accent" />
+            <h3 className="text-sm font-bold text-brand-text">Mission &amp; Vision</h3>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="block text-xs font-semibold text-brand-navy mb-1">
+              <label className="block text-xs font-semibold text-brand-text mb-1">
                 Corporate Mission
               </label>
               <textarea
@@ -356,7 +356,7 @@ export default function AdminCompanyProfilePage() {
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-brand-navy mb-1">
+              <label className="block text-xs font-semibold text-brand-text mb-1">
                 Corporate Vision
               </label>
               <textarea
@@ -374,7 +374,7 @@ export default function AdminCompanyProfilePage() {
           <button
             type="submit"
             disabled={loading}
-            className="px-6 py-3 rounded-xl skeuo-btn-navy text-xs font-bold disabled:opacity-50"
+            className="px-6 py-3 rounded-xl skeuo-btn-accent text-white text-xs font-bold disabled:opacity-50"
           >
             {loading ? 'Saving to Database...' : 'Save All Company Details'}
           </button>

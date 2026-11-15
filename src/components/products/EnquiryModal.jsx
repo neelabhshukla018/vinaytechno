@@ -62,7 +62,7 @@ export default function EnquiryModal({ product, isOpen, onClose }) {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-brand-navyDark/80 backdrop-blur-sm animate-in fade-in duration-200"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#292725]/80 backdrop-blur-sm animate-in fade-in duration-200"
       onClick={onClose}
     >
       <div
@@ -72,11 +72,11 @@ export default function EnquiryModal({ product, isOpen, onClose }) {
         {/* Header */}
         <div className="flex items-center justify-between p-5 border-b border-brand-border bg-gradient-to-b from-white to-brand-bg/50">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-blue-50 text-brand-blue flex items-center justify-center skeuo-icon-well">
+            <div className="w-10 h-10 rounded-xl bg-[#F5ECE6] text-brand-accent flex items-center justify-center skeuo-icon-well">
               <Package className="w-5 h-5" />
             </div>
             <div>
-              <h3 className="text-lg font-bold text-brand-navy">
+              <h3 className="text-lg font-bold text-brand-text">
                 {product ? 'Request Product Quotation' : 'Equipment Inquiry'}
               </h3>
               <p className="text-xs text-brand-muted">
@@ -87,7 +87,7 @@ export default function EnquiryModal({ product, isOpen, onClose }) {
 
           <button
             onClick={onClose}
-            className="p-2 rounded-xl text-slate-500 hover:text-brand-navy skeuo-btn-light active:scale-95 transition-colors"
+            className="p-2 rounded-xl text-slate-500 hover:text-brand-text skeuo-btn-light active:scale-95 transition-colors"
           >
             <X className="w-5 h-5" />
           </button>
@@ -97,17 +97,17 @@ export default function EnquiryModal({ product, isOpen, onClose }) {
         <div className="p-6 overflow-y-auto">
           {success ? (
             <div className="text-center py-8 space-y-4">
-              <div className="w-16 h-16 bg-emerald-50 text-emerald-600 rounded-full flex items-center justify-center mx-auto skeuo-icon-well">
+              <div className="w-16 h-16 bg-[#F5ECE6] text-brand-accent rounded-full flex items-center justify-center mx-auto skeuo-icon-well">
                 <CheckCircle2 className="w-10 h-10" />
               </div>
-              <h4 className="text-xl font-bold text-brand-navy">Quotation Request Received!</h4>
+              <h4 className="text-xl font-bold text-brand-text">Quotation Request Received!</h4>
               <p className="text-sm text-brand-muted max-w-sm mx-auto leading-relaxed">
                 Thank you for your interest. Our technical sales team will review your specifications and contact you shortly with an official quotation.
               </p>
               <div className="pt-4">
                 <button
                   onClick={handleReset}
-                  className="px-6 py-2.5 skeuo-btn-navy rounded-xl text-sm font-semibold active:scale-[0.98]"
+                  className="px-6 py-2.5 skeuo-btn-accent rounded-xl text-sm font-semibold active:scale-[0.98]"
                 >
                   Done
                 </button>
@@ -124,15 +124,15 @@ export default function EnquiryModal({ product, isOpen, onClose }) {
                     onError={(e) => handleImageError(e, DEFAULT_PRODUCT_IMAGE)}
                   />
                   <div>
-                    <span className="text-[10px] uppercase font-bold text-brand-blue tracking-wider block">Selected Item</span>
-                    <span className="text-xs font-bold text-brand-navy line-clamp-1">{product.name}</span>
+                    <span className="text-[10px] uppercase font-bold text-brand-accent tracking-wider block">Selected Item</span>
+                    <span className="text-xs font-bold text-brand-text line-clamp-1">{product.name}</span>
                   </div>
                 </div>
               )}
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-semibold text-brand-navy mb-1">
+                  <label className="block text-xs font-semibold text-brand-text mb-1">
                     Your Name *
                   </label>
                   <div className="relative">
@@ -149,7 +149,7 @@ export default function EnquiryModal({ product, isOpen, onClose }) {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-brand-navy mb-1">
+                  <label className="block text-xs font-semibold text-brand-text mb-1">
                     Email Address *
                   </label>
                   <div className="relative">
@@ -168,7 +168,7 @@ export default function EnquiryModal({ product, isOpen, onClose }) {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-semibold text-brand-navy mb-1">
+                  <label className="block text-xs font-semibold text-brand-text mb-1">
                     Phone / WhatsApp
                   </label>
                   <div className="relative">
@@ -184,7 +184,7 @@ export default function EnquiryModal({ product, isOpen, onClose }) {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-brand-navy mb-1">
+                  <label className="block text-xs font-semibold text-brand-text mb-1">
                     College / Organization
                   </label>
                   <div className="relative">
@@ -201,7 +201,7 @@ export default function EnquiryModal({ product, isOpen, onClose }) {
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-brand-navy mb-1">
+                <label className="block text-xs font-semibold text-brand-text mb-1">
                   Subject
                 </label>
                 <input
@@ -213,7 +213,7 @@ export default function EnquiryModal({ product, isOpen, onClose }) {
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-brand-navy mb-1">
+                <label className="block text-xs font-semibold text-brand-text mb-1">
                   Requirement Details &amp; Message *
                 </label>
                 <textarea
@@ -230,7 +230,7 @@ export default function EnquiryModal({ product, isOpen, onClose }) {
                 <button
                   type="submit"
                   disabled={loading}
-                  className="w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl skeuo-btn-navy text-sm font-semibold disabled:opacity-70 active:scale-[0.98]"
+                  className="w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl skeuo-btn-accent text-sm font-semibold disabled:opacity-70 active:scale-[0.98]"
                 >
                   {loading ? (
                     <span>Submitting quotation request...</span>

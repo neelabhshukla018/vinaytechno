@@ -21,10 +21,10 @@ export const getCertificateTheme = (title = '', org = '') => {
     return {
       acronym: 'MSME',
       subtitle: 'Ministry of MSME • Govt. of India',
-      accentColor: 'from-amber-500 to-orange-600',
-      badgeBg: 'bg-amber-50 text-amber-800 border-amber-300',
-      folderBg: 'bg-gradient-to-br from-amber-50/80 via-white to-amber-50/40',
-      sealColor: 'border-amber-400 text-amber-700 bg-amber-500/10',
+      accentColor: 'from-[#B96840] to-[#8C4726]',
+      badgeBg: 'bg-[#F5ECE6] text-[#8C4726] border-[#D4CDC5]',
+      folderBg: 'bg-gradient-to-br from-[#F8F7F4] via-white to-[#E9E5DE]',
+      sealColor: 'border-[#B96840] text-[#B96840] bg-[#B96840]/10',
       tag: 'MSME Verified',
     };
   }
@@ -33,10 +33,10 @@ export const getCertificateTheme = (title = '', org = '') => {
     return {
       acronym: 'ISO',
       subtitle: 'ISO 9001:2015 Quality System',
-      accentColor: 'from-blue-600 to-indigo-700',
-      badgeBg: 'bg-blue-50 text-blue-800 border-blue-300',
-      folderBg: 'bg-gradient-to-br from-blue-50/80 via-white to-indigo-50/40',
-      sealColor: 'border-blue-400 text-blue-700 bg-blue-500/10',
+      accentColor: 'from-[#292725] to-[#B96840]',
+      badgeBg: 'bg-[#F5ECE6] text-[#B96840] border-[#D4CDC5]',
+      folderBg: 'bg-gradient-to-br from-[#F8F7F4] via-white to-[#E9E5DE]',
+      sealColor: 'border-[#292725] text-[#292725] bg-[#292725]/10',
       tag: 'ISO Accredited',
     };
   }
@@ -45,10 +45,10 @@ export const getCertificateTheme = (title = '', org = '') => {
     return {
       acronym: 'GST',
       subtitle: 'Goods & Services Tax Registration',
-      accentColor: 'from-emerald-600 to-teal-700',
-      badgeBg: 'bg-emerald-50 text-emerald-800 border-emerald-300',
-      folderBg: 'bg-gradient-to-br from-emerald-50/80 via-white to-teal-50/40',
-      sealColor: 'border-emerald-400 text-emerald-700 bg-emerald-500/10',
+      accentColor: 'from-[#3D3935] to-[#292725]',
+      badgeBg: 'bg-[#E9E5DE] text-[#292725] border-[#A69B8D]',
+      folderBg: 'bg-gradient-to-br from-[#F8F7F4] via-white to-[#E9E5DE]',
+      sealColor: 'border-[#A69B8D] text-[#292725] bg-[#A69B8D]/10',
       tag: 'GST Registered',
     };
   }
@@ -57,10 +57,10 @@ export const getCertificateTheme = (title = '', org = '') => {
     return {
       acronym: 'GeM',
       subtitle: 'Government e-Marketplace Primary Seller',
-      accentColor: 'from-green-600 to-emerald-800',
-      badgeBg: 'bg-green-50 text-green-800 border-green-300',
-      folderBg: 'bg-gradient-to-br from-green-50/80 via-white to-emerald-50/40',
-      sealColor: 'border-green-400 text-green-700 bg-green-500/10',
+      accentColor: 'from-[#B96840] to-[#292725]',
+      badgeBg: 'bg-[#F5ECE6] text-[#B96840] border-[#D4CDC5]',
+      folderBg: 'bg-gradient-to-br from-[#F8F7F4] via-white to-[#E9E5DE]',
+      sealColor: 'border-[#B96840] text-[#B96840] bg-[#B96840]/10',
       tag: 'GeM Registered',
     };
   }
@@ -69,10 +69,10 @@ export const getCertificateTheme = (title = '', org = '') => {
     return {
       acronym: 'UDYAM',
       subtitle: 'Udyami Bharat Enterprise Certificate',
-      accentColor: 'from-purple-600 to-indigo-800',
-      badgeBg: 'bg-purple-50 text-purple-800 border-purple-300',
-      folderBg: 'bg-gradient-to-br from-purple-50/80 via-white to-indigo-50/40',
-      sealColor: 'border-purple-400 text-purple-700 bg-purple-500/10',
+      accentColor: 'from-[#8C4726] to-[#B96840]',
+      badgeBg: 'bg-[#F5ECE6] text-[#8C4726] border-[#D4CDC5]',
+      folderBg: 'bg-gradient-to-br from-[#F8F7F4] via-white to-[#E9E5DE]',
+      sealColor: 'border-[#B96840] text-[#8C4726] bg-[#B96840]/10',
       tag: 'Udyam Certified',
     };
   }
@@ -81,10 +81,10 @@ export const getCertificateTheme = (title = '', org = '') => {
     return {
       acronym: 'EXP',
       subtitle: 'Institutional Supply & Experience Certificate',
-      accentColor: 'from-slate-700 to-slate-900',
-      badgeBg: 'bg-slate-100 text-slate-800 border-slate-300',
-      folderBg: 'bg-gradient-to-br from-slate-50 via-white to-slate-100/50',
-      sealColor: 'border-slate-400 text-slate-700 bg-slate-500/10',
+      accentColor: 'from-[#3D3935] to-[#292725]',
+      badgeBg: 'bg-[#E9E5DE] text-[#292725] border-[#A69B8D]',
+      folderBg: 'bg-gradient-to-br from-[#F8F7F4] via-white to-[#E9E5DE]',
+      sealColor: 'border-[#A69B8D] text-[#292725] bg-[#A69B8D]/10',
       tag: 'Experience Record',
     };
   }
@@ -92,10 +92,10 @@ export const getCertificateTheme = (title = '', org = '') => {
   return {
     acronym: 'CERT',
     subtitle: org || 'Accredited Compliance Document',
-    accentColor: 'from-brand-navy to-brand-blue',
-    badgeBg: 'bg-blue-50 text-brand-blue border-brand-border',
-    folderBg: 'bg-gradient-to-br from-slate-50 via-white to-blue-50/30',
-    sealColor: 'border-brand-blue text-brand-blue bg-blue-500/10',
+    accentColor: 'from-[#292725] to-[#B96840]',
+    badgeBg: 'bg-[#F5ECE6] text-[#B96840] border-[#D4CDC5]',
+    folderBg: 'bg-gradient-to-br from-[#F8F7F4] via-white to-[#E9E5DE]',
+    sealColor: 'border-[#B96840] text-[#B96840] bg-[#B96840]/10',
     tag: 'Official Certificate',
   };
 };
@@ -116,7 +116,7 @@ export default function CertificateFolderCard({ certificate, onQuickPreview }) {
         title={`Open ${certificate.title} in new tab`}
       >
         {/* Certificate Folder Cover Art with physical folder depth */}
-        <div className={`w-full h-full rounded-2xl border border-slate-200/90 shadow-[inset_0_1px_0_rgba(255,255,255,0.95),0_2px_6px_rgba(20,43,69,0.06)] p-4 flex flex-col justify-between relative overflow-hidden transition-all duration-500 group-hover:scale-[1.02] group-hover:border-brand-blue/40 ${theme.folderBg}`}>
+        <div className={`w-full h-full rounded-2xl border border-brand-border shadow-[inset_0_1px_0_rgba(255,255,255,0.95),0_2px_6px_rgba(41,39,37,0.06)] p-4 flex flex-col justify-between relative overflow-hidden transition-all duration-500 group-hover:scale-[1.02] group-hover:border-brand-accent/40 ${theme.folderBg}`}>
           
           {/* Top Folder Tab & Badges */}
           <div className="flex items-center justify-between relative z-10">
@@ -125,8 +125,8 @@ export default function CertificateFolderCard({ certificate, onQuickPreview }) {
               <span>{theme.tag}</span>
             </span>
 
-            <span className="text-[10px] font-mono text-slate-500 bg-white/95 backdrop-blur-xs px-2.5 py-0.5 rounded-full border border-slate-200 skeuo-badge flex items-center gap-1">
-              <ExternalLink className="w-2.5 h-2.5 text-brand-blue" />
+            <span className="text-[10px] font-mono text-slate-500 bg-white/95 backdrop-blur-xs px-2.5 py-0.5 rounded-full border border-brand-border skeuo-badge flex items-center gap-1">
+              <ExternalLink className="w-2.5 h-2.5 text-brand-accent" />
               <span>PDF Doc</span>
             </span>
           </div>
@@ -137,7 +137,7 @@ export default function CertificateFolderCard({ certificate, onQuickPreview }) {
             <h2 className={`text-4xl sm:text-5xl font-black tracking-tighter bg-gradient-to-r ${theme.accentColor} bg-clip-text text-transparent drop-shadow-xs font-heading`}>
               {theme.acronym}
             </h2>
-            <p className="text-[11px] font-bold text-brand-navy tracking-tight mt-1 line-clamp-1">
+            <p className="text-[11px] font-bold text-brand-text tracking-tight mt-1 line-clamp-1">
               {certificate.title}
             </p>
             <p className="text-[10px] text-brand-muted truncate max-w-[220px] mx-auto mt-0.5 font-medium">
@@ -146,26 +146,26 @@ export default function CertificateFolderCard({ certificate, onQuickPreview }) {
           </div>
 
           {/* Folder Seal & Stamped Registration Footer */}
-          <div className="pt-2 border-t border-slate-200/70 flex items-center justify-between text-[10px] font-mono relative z-10 text-slate-600">
+          <div className="pt-2 border-t border-brand-border/70 flex items-center justify-between text-[10px] font-mono relative z-10 text-slate-600">
             <span className="truncate max-w-[150px]">
               {certificate.certificate_number ? `No: ${certificate.certificate_number}` : 'Accredited Record'}
             </span>
-            <span className="text-brand-blue font-sans font-bold flex items-center gap-1 group-hover:translate-x-0.5 transition-transform">
+            <span className="text-brand-accent font-sans font-bold flex items-center gap-1 group-hover:translate-x-0.5 transition-transform">
               <span>Open Tab</span>
               <ExternalLink className="w-3 h-3" />
             </span>
           </div>
 
           {/* Subtle Institutional Watermark Seal in background */}
-          <div className="absolute -right-6 -bottom-6 w-32 h-32 rounded-full border-4 border-dashed border-slate-200/60 pointer-events-none flex items-center justify-center opacity-40">
-            <Award className="w-16 h-16 text-slate-300" />
+          <div className="absolute -right-6 -bottom-6 w-32 h-32 rounded-full border-4 border-dashed border-[#A69B8D]/30 pointer-events-none flex items-center justify-center opacity-40">
+            <Award className="w-16 h-16 text-[#A69B8D]" />
           </div>
         </div>
 
         {/* Hover Highlight Banner */}
-        <div className="absolute inset-0 bg-brand-navy/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center p-4 backdrop-blur-[2px]">
-          <span className="px-5 py-2.5 rounded-2xl bg-white text-brand-navy text-xs font-extrabold shadow-xl flex items-center gap-2 border border-brand-blue/30 group-hover:scale-105 transition-transform">
-            <ExternalLink className="w-4 h-4 text-brand-blue" />
+        <div className="absolute inset-0 bg-[#292725]/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center p-4 backdrop-blur-[2px]">
+          <span className="px-5 py-2.5 rounded-2xl bg-white text-brand-text text-xs font-extrabold shadow-xl flex items-center gap-2 border border-brand-accent/30 group-hover:scale-105 transition-transform">
+            <ExternalLink className="w-4 h-4 text-brand-accent" />
             <span>Open {theme.acronym} PDF in New Tab</span>
           </span>
         </div>
@@ -175,16 +175,16 @@ export default function CertificateFolderCard({ certificate, onQuickPreview }) {
       <div className="p-5 sm:p-6 flex-1 flex flex-col justify-between space-y-4">
         <div>
           <div className="flex items-center justify-between gap-2 mb-1.5">
-            <span className="text-[11px] font-bold uppercase tracking-wider text-brand-blue">
+            <span className="text-[11px] font-bold uppercase tracking-wider text-brand-accent">
               {certificate.issuing_organization}
             </span>
-            <span className="text-[10px] font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-full flex items-center gap-1">
-              <CheckCircle2 className="w-3 h-3" />
+            <span className="text-[10px] font-semibold text-[#8C4726] bg-[#F5ECE6] border border-[#D4CDC5] px-2 py-0.5 rounded-full flex items-center gap-1">
+              <CheckCircle2 className="w-3 h-3 text-[#B96840]" />
               <span>Verified</span>
             </span>
           </div>
 
-          <h3 className="text-base sm:text-lg font-bold text-brand-navy group-hover:text-brand-blue transition-colors line-clamp-2">
+          <h3 className="text-base sm:text-lg font-bold text-brand-text group-hover:text-brand-accent transition-colors line-clamp-2">
             {certificate.title}
           </h3>
         </div>
@@ -194,19 +194,19 @@ export default function CertificateFolderCard({ certificate, onQuickPreview }) {
           {certificate.certificate_number && (
             <div className="flex items-center justify-between">
               <span className="text-brand-muted">Registration No:</span>
-              <span className="font-mono font-bold text-brand-navy">{certificate.certificate_number}</span>
+              <span className="font-mono font-bold text-brand-text">{certificate.certificate_number}</span>
             </div>
           )}
           <div className="flex items-center justify-between">
             <span className="text-brand-muted">Issue Date:</span>
-            <span className="font-medium text-brand-navy">
+            <span className="font-medium text-brand-text">
               {certificate.issue_date ? formatDate(certificate.issue_date) : 'Verified On File'}
             </span>
           </div>
           {certificate.expiry_date && (
             <div className="flex items-center justify-between">
               <span className="text-brand-muted">Validity:</span>
-              <span className="font-medium text-brand-navy">Till {formatDate(certificate.expiry_date)}</span>
+              <span className="font-medium text-brand-text">Till {formatDate(certificate.expiry_date)}</span>
             </div>
           )}
         </div>
@@ -218,7 +218,7 @@ export default function CertificateFolderCard({ certificate, onQuickPreview }) {
             href={certificate.image_url}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex-1 inline-flex items-center justify-center gap-2 py-2 px-3 rounded-xl skeuo-btn-navy text-xs font-bold active:scale-[0.98]"
+            className="flex-1 inline-flex items-center justify-center gap-2 py-2 px-3 rounded-xl skeuo-btn-accent text-white text-xs font-bold active:scale-[0.98]"
           >
             <ExternalLink className="w-3.5 h-3.5" />
             <span>Open in New Tab</span>

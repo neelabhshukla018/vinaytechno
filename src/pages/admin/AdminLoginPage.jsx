@@ -58,7 +58,7 @@ export default function AdminLoginPage() {
 
       <div className="sm:mx-auto sm:w-full sm:max-w-md relative z-10 text-center space-y-4">
         <Logo size="lg" className="justify-center" />
-        <h2 className="text-2xl sm:text-3xl font-extrabold text-brand-navy tracking-tight">
+        <h2 className="text-2xl sm:text-3xl font-extrabold text-brand-text tracking-tight">
           Admin Content Management
         </h2>
         <p className="text-xs sm:text-sm text-brand-muted">
@@ -110,11 +110,11 @@ export default function AdminLoginPage() {
 
           <form onSubmit={handleSubmit} className="space-y-5">
             <div>
-              <label className="block text-xs font-semibold text-brand-navy mb-1.5">
+              <label className="block text-xs font-semibold text-brand-text mb-1.5">
                 Admin Email
               </label>
               <div className="relative">
-                <Mail className="w-4 h-4 text-slate-400 absolute left-3.5 top-3.5 pointer-events-none" />
+                <Mail className="w-4 h-4 text-brand-neutral absolute left-3.5 top-3.5 pointer-events-none" />
                 <input
                   type="email"
                   required
@@ -130,11 +130,11 @@ export default function AdminLoginPage() {
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-brand-navy mb-1.5">
+              <label className="block text-xs font-semibold text-brand-text mb-1.5">
                 Password
               </label>
               <div className="relative">
-                <Lock className="w-4 h-4 text-slate-400 absolute left-3.5 top-3.5 pointer-events-none" />
+                <Lock className="w-4 h-4 text-brand-neutral absolute left-3.5 top-3.5 pointer-events-none" />
                 <input
                   type={showPassword ? 'text' : 'password'}
                   required
@@ -149,7 +149,7 @@ export default function AdminLoginPage() {
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="absolute right-3 top-3 text-slate-400 hover:text-slate-600"
+                  className="absolute right-3 top-3 text-brand-neutral hover:text-brand-text"
                   tabIndex={-1}
                 >
                   {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
@@ -160,7 +160,7 @@ export default function AdminLoginPage() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl skeuo-btn-navy text-sm font-semibold disabled:opacity-70 active:scale-[0.98]"
+              className="w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl skeuo-btn-accent text-white text-sm font-semibold disabled:opacity-70 active:scale-[0.98]"
             >
               {loading ? (
                 <div className="flex items-center gap-2">
@@ -178,12 +178,12 @@ export default function AdminLoginPage() {
 
           {/* Quick Guidance Box */}
           <div className="mt-8 pt-6 border-t border-brand-border/80 space-y-2 text-xs text-brand-muted">
-            <div className="flex items-center gap-2 text-slate-700 font-semibold">
-              <ShieldCheck className="w-4 h-4 text-brand-blue" />
+            <div className="flex items-center gap-2 text-brand-text font-semibold">
+              <ShieldCheck className="w-4 h-4 text-brand-accent" />
               <span>Role-Based Access Control</span>
             </div>
             <p className="leading-relaxed text-[11px]">
-              Access is restricted to authorized accounts registered in your Supabase Auth project. Admin privileges are verified via the <code className="font-mono text-slate-700">profiles</code> database table.
+              Access is restricted to authorized accounts registered in your Supabase Auth project. Admin privileges are verified via the <code className="font-mono text-brand-text">profiles</code> database table.
             </p>
           </div>
 
