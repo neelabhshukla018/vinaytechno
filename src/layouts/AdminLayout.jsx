@@ -77,7 +77,7 @@ export default function AdminLayout() {
       >
         <div>
           {/* Sidebar Header */}
-          <div className="h-20 flex items-center justify-between px-6 border-b border-brand-border bg-gradient-to-b from-white to-brand-bg/30">
+          <div className="h-20 flex items-center justify-between px-4 sm:px-5 border-b border-brand-border bg-gradient-to-b from-white to-brand-bg/30">
             <Logo size="sm" />
             <button
               onClick={() => setSidebarOpen(false)}
