@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { Lock, Mail, ArrowRight, ShieldCheck, AlertCircle, Key, CheckCircle2 } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
-import { isSupabaseConfigured } from '../../lib/supabase';
+import { isSupabaseConfigured, isSecretKey } from '../../lib/supabase';
 import Logo from '../../components/common/Logo';
 import { toast } from 'sonner';
 
@@ -69,7 +69,27 @@ export default function AdminLoginPage() {
       <div className="mt-8 sm:mx-auto sm:w-full sm:max-w-md relative z-10">
         <div className="bg-white py-8 px-6 shadow-card rounded-3xl border border-brand-border sm:px-10">
           
-          {!isSupabaseConfigured && (
+          {isSecretKey && (
+            <div className="mb-6 p-4 rounded-2xl bg-rose-50 border border-rose-300 text-rose-900 text-xs space-y-2">
+              <div className="flex items-center gap-2 font-bold text-rose-800">
+                <AlertCircle className="w-4 h-4 text-rose-600 flex-shrink-0" />
+                <span>Replace Secret Key with Public Anon Key</span>
+              </div>
+              <p className="leading-relaxed">
+                You have added a secret service-role key (<code className="font-mono bg-rose-100 px-1 py-0.5 rounded text-rose-900">sb_secret_...</code>). Supabase strictly blocks secret keys in browsers to safeguard database access.
+              </p>
+              <div className="pt-1">
+                <p className="font-bold text-rose-950">How to fix in 30 seconds:</p>
+                <ol className="list-decimal list-inside space-y-1 mt-1 text-[11px] text-rose-800">
+                  <li>Open <a href="https://supabase.com/dashboard/project/aqqcvwemegpvdrnahwgs/settings/api" target="_blank" rel="noopener noreferrer" className="underline font-bold text-rose-950">Supabase Settings &rarr; API</a></li>
+                  <li>Under <strong>Project API keys</strong>, copy the key labeled <strong>anon public</strong> (starts with <code className="font-mono">eyJ...</code> or <code className="font-mono">sbp_...</code>)</li>
+                  <li>Paste it into <code className="font-mono bg-rose-100 px-1 py-0.5 rounded">.env</code> as <code className="font-mono">VITE_SUPABASE_ANON_KEY</code></li>
+                </ol>
+              </div>
+            </div>
+          )}
+
+          {!isSupabaseConfigured && !isSecretKey && (
             <div className="mb-6 p-4 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-xs space-y-2">
               <div className="flex items-center gap-2 font-bold text-amber-800">
                 <AlertCircle className="w-4 h-4 text-amber-600 flex-shrink-0" />
