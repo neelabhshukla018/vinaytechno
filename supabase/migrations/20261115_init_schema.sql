@@ -316,9 +316,9 @@ INSERT INTO public.company_profile (
 ) VALUES (
     'SS Technology',
     'SS Technology is a premier supplier and procurement specialist for precision industrial equipment, electrician training systems, electrical laboratory machines, and fitter workshop tools. Serving ITIs, polytechnics, engineering colleges, and government technical education initiatives across India.',
-    'Plot No. 3, Pandit Market, Sector 22, Noida, Uttar Pradesh 201301, India',
-    'info@sstechlab.com',
-    '+91-9876543210',
+    'RajaRam Market Shop No -02 Basement PrayagRaj Road Payagipur Sultanpur - 228001, India',
+    'sst3052020@gmail.com',
+    '+91-8707486915',
     'Director / Managing Head',
     'Founder & Technical Director',
     'Decades of industrial experience equipping technical institutions, skill training centers, and engineering workshops across India with high-precision testing apparatus and certified training solutions.',

@@ -119,18 +119,18 @@ export default function Footer() {
             <div className="space-y-2.5 text-xs text-slate-400">
               <div className="flex items-start gap-2.5">
                 <MapPin className="w-4 h-4 text-brand-blueLight flex-shrink-0 mt-0.5" />
-                <span>{companyProfile?.address || 'Plot No. 3, Pandit Market, Sector 22, Noida, UP 201301'}</span>
+                <span>{companyProfile?.address || 'RajaRam Market Shop No -02 Basement PrayagRaj Road Payagipur Sultanpur - 228001, India'}</span>
               </div>
               <div className="flex items-center gap-2.5">
                 <Phone className="w-4 h-4 text-brand-blueLight flex-shrink-0" />
-                <a href={`tel:${companyProfile?.phone}`} className="hover:text-white transition-colors">
-                  {companyProfile?.phone || '+91-9876543210'}
+                <a href={`tel:${companyProfile?.phone || '+918707486915'}`} className="hover:text-white transition-colors">
+                  {companyProfile?.phone || '+91-8707486915'}
                 </a>
               </div>
               <div className="flex items-center gap-2.5">
                 <Mail className="w-4 h-4 text-brand-blueLight flex-shrink-0" />
-                <a href={`mailto:${companyProfile?.email}`} className="hover:text-white transition-colors">
-                  {companyProfile?.email || 'info@sstechlab.com'}
+                <a href={`mailto:${companyProfile?.email || 'sst3052020@gmail.com'}`} className="hover:text-white transition-colors">
+                  {companyProfile?.email || 'sst3052020@gmail.com'}
                 </a>
               </div>
             </div>

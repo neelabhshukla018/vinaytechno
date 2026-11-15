@@ -50,13 +50,13 @@ export default function Navbar({ onOpenQuoteModal }) {
             <span className="text-slate-300">ISO 9001:2015 Compliant Laboratory Equipment</span>
           </div>
           <div className="flex items-center gap-6">
-            <a href={`tel:${companyProfile?.phone || '+919876543210'}`} className="flex items-center gap-1.5 hover:text-white transition-colors">
+            <a href={`tel:${companyProfile?.phone || '+918707486915'}`} className="flex items-center gap-1.5 hover:text-white transition-colors">
               <Phone className="w-3 h-3 text-brand-blueLight" />
-              <span>{companyProfile?.phone || '+91-9876543210'}</span>
+              <span>{companyProfile?.phone || '+91-8707486915'}</span>
             </a>
-            <a href={`mailto:${companyProfile?.email || 'info@sstechlab.com'}`} className="flex items-center gap-1.5 hover:text-white transition-colors">
+            <a href={`mailto:${companyProfile?.email || 'sst3052020@gmail.com'}`} className="flex items-center gap-1.5 hover:text-white transition-colors">
               <Mail className="w-3 h-3 text-brand-blueLight" />
-              <span>{companyProfile?.email || 'info@sstechlab.com'}</span>
+              <span>{companyProfile?.email || 'sst3052020@gmail.com'}</span>
             </a>
           </div>
         </div>
@@ -241,7 +241,7 @@ export default function Navbar({ onOpenQuoteModal }) {
 
               <div className="text-center pt-2">
                 <span className="text-xs text-brand-muted">
-                  Support: {companyProfile?.phone || '+91-9876543210'}
+                  Support: {companyProfile?.phone || '+91-8707486915'}
                 </span>
               </div>
             </div>

@@ -47,12 +47,12 @@ export default function FinalCta() {
         <div className="mt-12 pt-8 border-t border-slate-800/80 flex flex-wrap items-center justify-center gap-8 text-xs text-slate-400">
           <div className="flex items-center gap-2">
             <PhoneCall className="w-4 h-4 text-brand-blueLight" />
-            <span>Call us directly: {companyProfile?.phone || '+91-9876543210'}</span>
+            <span>Call us directly: {companyProfile?.phone || '+91-8707486915'}</span>
           </div>
           <span className="hidden sm:inline text-slate-700">•</span>
           <div className="flex items-center gap-2">
             <Mail className="w-4 h-4 text-brand-blueLight" />
-            <span>Tender Inquiries: {companyProfile?.email || 'info@sstechlab.com'}</span>
+            <span>Tender Inquiries: {companyProfile?.email || 'sst3052020@gmail.com'}</span>
           </div>
         </div>
 

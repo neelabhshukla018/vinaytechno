@@ -49,7 +49,7 @@ export default function CompanyIntro() {
 
             <p className="text-brand-muted leading-relaxed text-base sm:text-lg">
               {companyProfile?.description || 
-                "SS Technology is an established procurement and equipment manufacturing specialist based in Noida, Uttar Pradesh. We design, calibrate, and distribute high-grade laboratory testing equipment, electrician training setups, and fitter workshop machinery for government departments, state skill development missions, ITIs, and engineering polytechnics."}
+                "SS Technology is an established procurement and equipment manufacturing specialist based in Sultanpur, Uttar Pradesh. We design, calibrate, and distribute high-grade laboratory testing equipment, electrician training setups, and fitter workshop machinery for government departments, state skill development missions, ITIs, and engineering polytechnics."}
             </p>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">

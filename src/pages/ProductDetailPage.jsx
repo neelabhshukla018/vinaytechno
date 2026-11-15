@@ -240,7 +240,7 @@ export default function ProductDetailPage() {
                     </button>
                     
                     <a
-                      href={`https://wa.me/919876543210?text=${encodeURIComponent(`Hello SS Technology, I am interested in quotation for: ${product.name}`)}`}
+                      href={`https://wa.me/918707486915?text=${encodeURIComponent(`Hello SS Technology, I am interested in quotation for: ${product.name}`)}`}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="inline-flex items-center justify-center gap-2 py-3.5 px-6 rounded-xl bg-emerald-600 text-white text-sm font-semibold hover:bg-emerald-700 transition-colors shadow-subtle"

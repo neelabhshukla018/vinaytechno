@@ -131,7 +131,7 @@ export default function ContactPage() {
                   <div>
                     <span className="text-xs font-bold text-brand-muted uppercase tracking-wider block">Office Address</span>
                     <p className="font-semibold text-brand-navy mt-0.5 leading-snug">
-                      {companyProfile?.address || "Plot No. 3, Pandit Market, Sector 22, Noida, Uttar Pradesh 201301, India"}
+                      {companyProfile?.address || "RajaRam Market Shop No -02 Basement PrayagRaj Road Payagipur Sultanpur - 228001, India"}
                     </p>
                   </div>
                 </div>
@@ -144,12 +144,12 @@ export default function ContactPage() {
                   <div>
                     <span className="text-xs font-bold text-brand-muted uppercase tracking-wider block">Direct Phone</span>
                     <a
-                      href={`tel:${companyProfile?.phone || '+919876543210'}`}
+                      href={`tel:${companyProfile?.phone || '+918707486915'}`}
                       className="font-semibold text-brand-navy hover:text-brand-blue transition-colors mt-0.5 block"
                     >
-                      {companyProfile?.phone || "+91-9876543210"}
+                      {companyProfile?.phone || "+91-8707486915"}
                     </a>
-                    <span className="text-xs text-brand-muted">Monday to Saturday: 9:00 AM – 6:30 PM</span>
+                    
                   </div>
                 </div>
 
@@ -161,10 +161,10 @@ export default function ContactPage() {
                   <div>
                     <span className="text-xs font-bold text-brand-muted uppercase tracking-wider block">Official Email</span>
                     <a
-                      href={`mailto:${companyProfile?.email || 'info@sstechlab.com'}`}
+                      href={`mailto:${companyProfile?.email || 'sst3052020@gmail.com'}`}
                       className="font-semibold text-brand-navy hover:text-brand-blue transition-colors mt-0.5 block"
                     >
-                      {companyProfile?.email || "info@sstechlab.com"}
+                      {companyProfile?.email || "sst3052020@gmail.com"}
                     </a>
                     <span className="text-xs text-brand-muted">Tender &amp; BOQ submissions</span>
                   </div>
@@ -174,13 +174,13 @@ export default function ContactPage() {
               {/* WhatsApp Button */}
               <div className="pt-2">
                 <a
-                  href={`https://wa.me/919876543210?text=${encodeURIComponent("Hello SS Technology, I would like to inquire about laboratory equipment.")}`}
+                  href={`https://wa.me/918707486915?text=${encodeURIComponent("Hello SS Technology, I would like to inquire about laboratory equipment.")}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-emerald-600 text-white font-semibold text-sm hover:bg-emerald-700 shadow-subtle transition-all"
                 >
                   <MessageSquare className="w-4 h-4" />
-                  <span>Chat on WhatsApp (+91-9876543210)</span>
+                  <span>Chat on WhatsApp (+91-8707486915)</span>
                 </a>
               </div>
             </div>
@@ -189,8 +189,8 @@ export default function ContactPage() {
             <div className="bg-white rounded-3xl border border-brand-border overflow-hidden shadow-subtle p-3">
               <div className="w-full h-56 rounded-2xl overflow-hidden bg-slate-100 relative">
                 <iframe
-                  title="SS Technology Noida Location"
-                  src="https://maps.google.com/maps?q=Sector%2022%20Noida%20Uttar%20Pradesh%20201301&t=&z=14&ie=UTF8&iwloc=&output=embed"
+                  title="SS Technology Sultanpur Location"
+                  src="https://maps.google.com/maps?q=RajaRam%20Market%20Payagipur%20Prayagraj%20Road%20Sultanpur%20Uttar%20Pradesh%20228001&t=&z=15&ie=UTF8&iwloc=&output=embed"
                   className="w-full h-full border-0"
                   allowFullScreen=""
                   loading="lazy"
@@ -198,7 +198,7 @@ export default function ContactPage() {
               </div>
               <div className="p-3 text-center">
                 <span className="text-xs text-brand-muted">
-                  Sector 22, Noida, Uttar Pradesh 201301
+                  RajaRam Market Shop No -02 Basement, PrayagRaj Road, Payagipur, Sultanpur - 228001
                 </span>
               </div>
             </div>
@@ -301,7 +301,7 @@ export default function ContactPage() {
                         <input
                           type="tel"
                           required
-                          placeholder="+91-9876543210"
+                          placeholder="+91-8707486915"
                           value={formData.phone}
                           onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                           className="w-full pl-10 pr-3.5 py-2.5 text-sm rounded-xl border border-brand-border focus:outline-none focus:border-brand-blue focus:ring-1 focus:ring-brand-blue"

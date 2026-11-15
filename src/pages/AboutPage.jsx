@@ -54,7 +54,7 @@ export default function AboutPage() {
               </h2>
               <p className="text-brand-muted leading-relaxed text-base">
                 {companyProfile?.description || 
-                  "SS Technology is an established industrial equipment supplier and institutional procurement partner operating out of Noida, Uttar Pradesh. Our core mission is bridging the critical gap between academic curriculum and industrial shop-floor practice by providing high-durability, calibrated training apparatus."}
+                  "SS Technology is an established industrial equipment supplier and institutional procurement partner operating out of Sultanpur, Uttar Pradesh. Our core mission is bridging the critical gap between academic curriculum and industrial shop-floor practice by providing high-durability, calibrated training apparatus."}
               </p>
               <p className="text-brand-muted leading-relaxed text-base">
                 From specialized wiring panels for ITI Electrician trades to complex AC/DC motor-generator sets and mechanical fitter tools, we supply comprehensive laboratory solutions tailored to DGT, NCVT, AICTE, and State Technical Education Directorate guidelines.
