@@ -26,7 +26,6 @@ import AdminCategoriesPage from './pages/admin/AdminCategoriesPage';
 import AdminCertificationsPage from './pages/admin/AdminCertificationsPage';
 import AdminCompanyProfilePage from './pages/admin/AdminCompanyProfilePage';
 import AdminEnquiriesPage from './pages/admin/AdminEnquiriesPage';
-import AdminSettingsPage from './pages/admin/AdminSettingsPage';
 
 // Scroll to top helper
 function ScrollToTop() {
@@ -97,7 +96,6 @@ export default function App() {
             <Route path="certifications" element={<AdminCertificationsPage />} />
             <Route path="enquiries" element={<AdminEnquiriesPage />} />
             <Route path="company-profile" element={<AdminCompanyProfilePage />} />
-            <Route path="settings" element={<AdminSettingsPage />} />
           </Route>
 
           {/* Catch-all 404 */}

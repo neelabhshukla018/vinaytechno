@@ -14,8 +14,7 @@ import {
   ExternalLink,
   ShieldCheck,
   User,
-  Plus,
-  Settings
+  Plus
 } from 'lucide-react';
 import Logo from '../components/common/Logo';
 import { useAuth } from '../context/AuthContext';
@@ -53,7 +52,6 @@ export default function AdminLayout() {
       badge: newEnquiriesCount > 0 ? newEnquiriesCount : null 
     },
     { name: 'Company Profile', path: '/admin/company-profile', icon: Building },
-    { name: 'Settings', path: '/admin/settings', icon: Settings },
   ];
 
   // Derive page title from path
