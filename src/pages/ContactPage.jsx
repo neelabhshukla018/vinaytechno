@@ -183,7 +183,7 @@ export default function ContactPage() {
                     >
                       {companyProfile?.email || "sst3052020@gmail.com"}
                     </a>
-                    <span className="text-xs text-brand-muted">Tender &amp; BOQ submissions</span>
+                  
                   </div>
                 </div>
               </div>

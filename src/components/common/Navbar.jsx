@@ -58,15 +58,8 @@ export default function Navbar({ onOpenQuoteModal }) {
               <Mail className="w-3 h-3 text-brand-blueLight" />
               <span>{companyProfile?.email || 'sst3052020@gmail.com'}</span>
             </a>
-            <span className="text-slate-600">|</span>
-            <Link
-              to="/admin"
-              className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-slate-300 hover:text-white hover:bg-slate-800 transition-colors cursor-pointer"
-              title="Admin CMS"
-            >
-              <Lock className="w-3 h-3 text-brand-blueLight" />
-              <span>Admin Portal</span>
-            </Link>
+            
+         
           </div>
         </div>
       </div>

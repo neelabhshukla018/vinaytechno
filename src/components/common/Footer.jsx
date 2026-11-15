@@ -79,10 +79,7 @@ export default function Footer() {
 
            
 
-            <div className="pt-2 flex items-center gap-2 text-xs text-slate-400">
-              <Clock className="w-3.5 h-3.5 text-brand-blueLight" />
-              <span>Operations Desk: Mon – Sat, 9:00 AM – 6:30 PM</span>
-            </div>
+          
           </div>
 
           {/* Column 2: Navigation Links (2 cols) */}
