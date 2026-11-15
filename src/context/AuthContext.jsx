@@ -133,9 +133,11 @@ export function AuthProvider({ children }) {
     if (!isSupabaseConfigured) {
       throw new Error('Supabase is not configured. Please supply VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY in .env file.');
     }
+    const cleanEmail = (email || '').trim();
+    const cleanPassword = (password || '').trim();
     const { data, error } = await supabase.auth.signInWithPassword({
-      email,
-      password,
+      email: cleanEmail,
+      password: cleanPassword,
     });
     if (error) throw error;
     if (data?.user) {
