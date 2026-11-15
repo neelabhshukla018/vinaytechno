@@ -26,6 +26,7 @@ export default function ContactPage() {
   const initialProduct = searchParams.get('product') || '';
   const initialProductId = searchParams.get('product_id') || '';
   const isQuoteRequest = searchParams.get('type') === 'quote';
+  const isSupportRequest = searchParams.get('type') === 'support';
 
   const [formData, setFormData] = useState({
     name: '',
@@ -36,11 +37,15 @@ export default function ContactPage() {
       ? `Quotation Request: ${initialProduct}` 
       : isQuoteRequest 
         ? 'Institutional Equipment Quotation Request' 
-        : 'General Technical Inquiry',
+        : isSupportRequest
+          ? 'Technical Support & Maintenance Request'
+          : 'General Technical Inquiry',
     product_id: initialProductId || '',
     message: initialProduct
       ? `Dear SS Technology,\n\nPlease provide formal quotation and technical data sheet for "${initialProduct}".\n\nEstimated quantity: 1\nDelivery location:`
-      : '',
+      : isSupportRequest
+        ? `Dear SS Technology Technical Support,\n\nI am contacting you regarding technical assistance / equipment calibration / manuals:\n\nEquipment Name / Model:\nInstallation Site / College:\nNature of Query / Issue:`
+        : '',
     honeypot: '', // anti-bot spam trap
   });
 
@@ -52,8 +57,14 @@ export default function ContactPage() {
         product_id: initialProductId,
         message: `Dear SS Technology,\n\nPlease provide formal quotation and technical data sheet for "${initialProduct}".\n\nEstimated quantity: 1\nDelivery location:`
       }));
+    } else if (isSupportRequest && !formData.message) {
+      setFormData(prev => ({
+        ...prev,
+        subject: 'Technical Support & Maintenance Request',
+        message: `Dear SS Technology Technical Support,\n\nI am contacting you regarding technical assistance / equipment calibration / manuals:\n\nEquipment Name / Model:\nInstallation Site / College:\nNature of Query / Issue:`
+      }));
     }
-  }, [initialProduct, initialProductId]);
+  }, [initialProduct, initialProductId, isSupportRequest]);
 
   const handleSubmit = async (e) => {
     e.preventDefault();

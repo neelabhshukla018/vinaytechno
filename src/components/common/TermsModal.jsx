@@ -1,0 +1,102 @@
+import React from 'react';
+import { X, ShieldCheck, FileText, CheckCircle2, Lock, Truck, Award } from 'lucide-react';
+
+export default function TermsModal({ isOpen, onClose }) {
+  if (!isOpen) return null;
+
+  return (
+    <div className="fixed inset-0 z-50 overflow-y-auto bg-black/60 backdrop-blur-xs flex items-center justify-center p-4 animate-in fade-in duration-200">
+      <div 
+        className="relative bg-white rounded-3xl max-w-2xl w-full max-h-[85vh] flex flex-col shadow-2xl border border-brand-border overflow-hidden"
+        onClick={(e) => e.stopPropagation()}
+      >
+        {/* Header */}
+        <div className="p-6 bg-brand-navy text-white flex items-center justify-between border-b border-brand-navyDark flex-shrink-0">
+          <div className="flex items-center gap-3">
+            <div className="w-10 h-10 rounded-xl bg-blue-500/20 border border-blue-400/30 flex items-center justify-center text-brand-blueLight">
+              <ShieldCheck className="w-5 h-5" />
+            </div>
+            <div>
+              <h3 className="text-lg font-bold">Privacy Policy &amp; Terms of Supply</h3>
+              <p className="text-xs text-slate-300">SS Technology • Institutional Standards &amp; Client Rights</p>
+            </div>
+          </div>
+          <button
+            type="button"
+            onClick={onClose}
+            className="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors focus:outline-none"
+            aria-label="Close dialog"
+          >
+            <X className="w-4 h-4" />
+          </button>
+        </div>
+
+        {/* Content Body */}
+        <div className="p-6 overflow-y-auto space-y-6 text-sm text-slate-600 leading-relaxed">
+          {/* Section 1 */}
+          <div>
+            <h4 className="text-base font-bold text-brand-navy flex items-center gap-2 mb-2">
+              <Award className="w-4 h-4 text-brand-blue" />
+              <span>1. Institutional Quotations &amp; Tenders</span>
+            </h4>
+            <p className="text-xs text-slate-600">
+              Proforma quotations and official equipment estimates issued by SS Technology are valid for 30 calendar days from the date of issue unless specified otherwise. We honor approved Government e-Marketplace (GeM) purchase orders, State Technical Education directorate contracts, and institutional procurement norms.
+            </p>
+          </div>
+
+          {/* Section 2 */}
+          <div>
+            <h4 className="text-base font-bold text-brand-navy flex items-center gap-2 mb-2">
+              <ShieldCheck className="w-4 h-4 text-brand-blue" />
+              <span>2. Warranty &amp; Calibration Standards</span>
+            </h4>
+            <p className="text-xs text-slate-600">
+              Every equipment setup, electrician trainer board, motor-generator bench, and precision measuring tool is covered by a <strong>12-Month Standard Warranty</strong> against manufacturing and assembly defects. Each unit is supplied with verified inspection certificates conforming to relevant DGT / NCVT syllabus requirements.
+            </p>
+          </div>
+
+          {/* Section 3 */}
+          <div>
+            <h4 className="text-base font-bold text-brand-navy flex items-center gap-2 mb-2">
+              <Truck className="w-4 h-4 text-brand-blue" />
+              <span>3. Packaging, Freight &amp; Safe Transit</span>
+            </h4>
+            <p className="text-xs text-slate-600">
+              Consignments are packed in heavy-duty wooden crates with vibration-damped protective liners. Dispatches are routed via insured national logistics carriers directly to polytechnics, ITIs, engineering colleges, and industrial workshops across India.
+            </p>
+          </div>
+
+          {/* Section 4 */}
+          <div>
+            <h4 className="text-base font-bold text-brand-navy flex items-center gap-2 mb-2">
+              <Lock className="w-4 h-4 text-brand-blue" />
+              <span>4. Data Privacy Policy</span>
+            </h4>
+            <p className="text-xs text-slate-600">
+              Personal and institutional contact data collected through this website (name, email address, phone/WhatsApp number, college name, and quotation specifications) is used exclusively for quotation processing, order fulfillment, and client support by SS Technology. We never sell, lease, or distribute customer details to third-party marketing entities.
+            </p>
+          </div>
+
+          {/* Section 5 */}
+          <div className="pt-2 border-t border-brand-border text-xs text-brand-muted">
+            <p>
+              Registered Office: RajaRam Market Shop No -02 Basement PrayagRaj Road Payagipur Sultanpur - 228001, India. For inquiries regarding contracts or policies, email <a href="mailto:sst3052020@gmail.com" className="text-brand-blue font-semibold hover:underline">sst3052020@gmail.com</a>.
+            </p>
+          </div>
+        </div>
+
+        {/* Footer */}
+        <div className="p-4 bg-slate-50 border-t border-brand-border flex items-center justify-between text-xs text-brand-muted flex-shrink-0">
+          <span>Official Corporate Governance</span>
+          <button
+            type="button"
+            onClick={onClose}
+            className="px-5 py-2 rounded-xl bg-brand-navy text-white font-semibold hover:bg-brand-blue transition-colors"
+          >
+            I Understand
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}

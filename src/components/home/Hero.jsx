@@ -24,10 +24,7 @@ export default function Hero() {
             className="lg:col-span-7 space-y-6"
           >
             {/* Pill Tag */}
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-blue-50 border border-blue-200/80 text-brand-blue text-xs font-semibold tracking-wide">
-              <span className="w-2 h-2 rounded-full bg-brand-blue animate-pulse" />
-              <span>Government &amp; Institutional Lab Setup Partner</span>
-            </div>
+         
 
             {/* Main Headline */}
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-brand-navy leading-[1.12]">
