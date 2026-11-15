@@ -1,6 +1,10 @@
 import React, { createContext, useContext, useEffect, useState } from 'react';
 import { supabase, isSupabaseConfigured } from '../lib/supabase';
 
+// Authorized SS Technology Administrators
+export const AUTHORIZED_ADMIN_EMAILS = ['pv108202@gmail.com'];
+export const AUTHORIZED_ADMIN_UUIDS = ['0179c4a2-0cdb-4c0f-b983-0cba89bf931e'];
+
 const AuthContext = createContext({
   user: null,
   session: null,
@@ -19,32 +23,72 @@ export function AuthProvider({ children }) {
   const [isAdmin, setIsAdmin] = useState(false);
   const [loading, setLoading] = useState(true);
 
-  const fetchProfile = async (userId) => {
+  const fetchProfile = async (userId, userEmail) => {
     if (!isSupabaseConfigured || !userId) {
       setProfile(null);
       setIsAdmin(false);
       return;
     }
+
+    const isDesignatedAdmin = 
+      AUTHORIZED_ADMIN_UUIDS.includes(userId) || 
+      (userEmail && AUTHORIZED_ADMIN_EMAILS.includes(userEmail.toLowerCase()));
+
     try {
+      // 1. Query existing profile
       const { data, error } = await supabase
         .from('profiles')
         .select('*')
         .eq('id', userId)
         .maybeSingle();
 
-      if (error) {
-        console.error('Error fetching user profile:', error.message);
-        setProfile(null);
-        setIsAdmin(false);
+      if (data) {
+        setProfile(data);
+        setIsAdmin(data.role === 'admin' || isDesignatedAdmin);
+
+        // If existing record has non-admin role but is designated admin, update to admin
+        if (isDesignatedAdmin && data.role !== 'admin') {
+          await supabase
+            .from('profiles')
+            .update({ role: 'admin' })
+            .eq('id', userId);
+        }
         return;
       }
 
-      setProfile(data);
-      setIsAdmin(data?.role === 'admin');
-    } catch (err) {
-      console.error('Unexpected error fetching profile:', err);
+      // 2. If profile record does not exist yet and user is designated administrator, create it
+      if (isDesignatedAdmin) {
+        const newProfile = {
+          id: userId,
+          email: userEmail || 'pv108202@gmail.com',
+          role: 'admin',
+        };
+
+        const { data: created, error: insertError } = await supabase
+          .from('profiles')
+          .upsert(newProfile, { onConflict: 'id' })
+          .select()
+          .maybeSingle();
+
+        if (created) {
+          setProfile(created);
+        } else {
+          setProfile(newProfile);
+        }
+        setIsAdmin(true);
+        return;
+      }
+
       setProfile(null);
       setIsAdmin(false);
+    } catch (err) {
+      console.warn('Profile fetch note:', err.message);
+      if (isDesignatedAdmin) {
+        setIsAdmin(true);
+        setProfile({ id: userId, email: userEmail, role: 'admin' });
+      } else {
+        setIsAdmin(false);
+      }
     }
   };
 
@@ -59,7 +103,7 @@ export function AuthProvider({ children }) {
       setSession(session);
       setUser(session?.user ?? null);
       if (session?.user) {
-        fetchProfile(session.user.id).finally(() => setLoading(false));
+        fetchProfile(session.user.id, session.user.email).finally(() => setLoading(false));
       } else {
         setLoading(false);
       }
@@ -71,7 +115,7 @@ export function AuthProvider({ children }) {
         setSession(session);
         setUser(session?.user ?? null);
         if (session?.user) {
-          await fetchProfile(session.user.id);
+          await fetchProfile(session.user.id, session.user.email);
         } else {
           setProfile(null);
           setIsAdmin(false);
@@ -94,6 +138,9 @@ export function AuthProvider({ children }) {
       password,
     });
     if (error) throw error;
+    if (data?.user) {
+      await fetchProfile(data.user.id, data.user.email);
+    }
     return data;
   };
 
@@ -109,7 +156,7 @@ export function AuthProvider({ children }) {
 
   const refreshProfile = async () => {
     if (user?.id) {
-      await fetchProfile(user.id);
+      await fetchProfile(user.id, user.email);
     }
   };
 

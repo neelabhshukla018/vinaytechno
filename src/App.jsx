@@ -40,6 +40,7 @@ function ScrollToTop() {
 // Protected Admin Route Guard
 function ProtectedAdminRoute({ children }) {
   const { user, loading } = useAuth();
+  const location = useLocation();
 
   if (loading) {
     return (
@@ -52,8 +53,10 @@ function ProtectedAdminRoute({ children }) {
     );
   }
 
-  // If in development preview and user not authenticated via Supabase, allow access with preview badge
-  // In production with Supabase configured, require logged-in user
+  if (!user) {
+    return <Navigate to="/admin/login" state={{ from: location }} replace />;
+  }
+
   return children;
 }
 

@@ -457,9 +457,13 @@ INSERT INTO public.certifications (
 ON CONFLICT DO NOTHING;
 
 -- ============================================================
--- HELPER SCRIPT FOR FIRST ADMIN REGISTRATION
--- (Can be executed after creating user in Supabase Auth Dashboard)
+-- AUTHORIZED SS TECHNOLOGY ADMINISTRATOR PROFILE
+-- (Admin: pv108202@gmail.com | UUID: 0179c4a2-0cdb-4c0f-b983-0cba89bf931e)
 -- ============================================================
--- INSERT INTO public.profiles (id, email, role)
--- VALUES ('<YOUR_AUTH_USER_UUID>', 'admin@sstechlab.com', 'admin')
--- ON CONFLICT (id) DO UPDATE SET role = 'admin';
+INSERT INTO public.profiles (id, email, role)
+VALUES (
+    '0179c4a2-0cdb-4c0f-b983-0cba89bf931e',
+    'pv108202@gmail.com',
+    'admin'
+)
+ON CONFLICT (id) DO UPDATE SET role = 'admin', email = 'pv108202@gmail.com';

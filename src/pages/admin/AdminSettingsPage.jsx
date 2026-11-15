@@ -184,6 +184,45 @@ export default function AdminSettingsPage() {
         </div>
       </div>
 
+      {/* Authorized Administrator Details */}
+      <div className="bg-white p-6 rounded-2xl border border-brand-border shadow-subtle space-y-4">
+        <div className="flex items-center justify-between border-b border-brand-border/60 pb-3">
+          <div className="flex items-center gap-2">
+            <ShieldCheck className="w-5 h-5 text-brand-blue" />
+            <h3 className="text-sm font-bold text-brand-navy">Authorized SS Technology Administrator</h3>
+          </div>
+          <span className="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-bold">
+            Verified in Supabase Auth
+          </span>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
+          <div>
+            <span className="text-brand-muted block text-[11px]">Administrator Email:</span>
+            <span className="font-bold text-brand-navy mt-0.5 block font-mono">pv108202@gmail.com</span>
+          </div>
+          <div>
+            <span className="text-brand-muted block text-[11px]">Supabase Auth UUID:</span>
+            <span className="font-mono text-brand-navy mt-0.5 block truncate text-[11px]" title="0179c4a2-0cdb-4c0f-b983-0cba89bf931e">
+              0179c4a2-0cdb-4c0f-b983-0cba89bf931e
+            </span>
+          </div>
+          <div>
+            <span className="text-brand-muted block text-[11px]">Configured Role:</span>
+            <span className="font-mono font-bold text-brand-blue mt-0.5 block">admin</span>
+          </div>
+        </div>
+
+        <div className="pt-2 text-xs text-brand-muted">
+          <p className="mb-2">Execute in your Supabase SQL Editor if creating or refreshing the profiles table:</p>
+          <div className="p-3 bg-slate-900 text-slate-200 rounded-xl font-mono text-[11px] overflow-x-auto">
+            INSERT INTO public.profiles (id, email, role)<br />
+            VALUES ('0179c4a2-0cdb-4c0f-b983-0cba89bf931e', 'pv108202@gmail.com', 'admin')<br />
+            ON CONFLICT (id) DO UPDATE SET role = 'admin';
+          </div>
+        </div>
+      </div>
+
       {/* Current Admin Account */}
       <div className="bg-white p-6 rounded-2xl border border-brand-border shadow-subtle space-y-3">
         <div className="flex items-center gap-2 border-b border-brand-border/60 pb-3">
