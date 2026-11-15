@@ -13,8 +13,8 @@ export default function FinalCta() {
       <div className="absolute -bottom-24 -right-24 w-96 h-96 bg-brand-blue/20 rounded-full blur-3xl pointer-events-none" />
 
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-        
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/10 border border-blue-500/30 text-brand-blueLight text-xs font-semibold mb-6">
+
+        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-500/10 border border-blue-500/30 text-brand-blueLight text-xs font-semibold mb-6 shadow-[inset_0_1px_0_rgba(255,255,255,0.1)]">
           <ShieldCheck className="w-3.5 h-3.5" />
           <span>Turnkey Laboratory &amp; Workshop Infrastructure</span>
         </div>
@@ -30,7 +30,7 @@ export default function FinalCta() {
         <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
           <Link
             to="/contact?type=quote"
-            className="inline-flex items-center gap-2 px-8 py-4 rounded-xl bg-brand-blue text-white text-base font-semibold hover:bg-brand-blueDark shadow-lg hover:shadow-glow transition-all active:scale-[0.98]"
+            className="inline-flex items-center gap-2 px-8 py-4 rounded-xl skeuo-btn-blue text-base font-semibold active:scale-[0.98]"
           >
             <span>Request a Quote</span>
             <ArrowRight className="w-5 h-5" />
@@ -38,7 +38,7 @@ export default function FinalCta() {
 
           <Link
             to="/contact"
-            className="inline-flex items-center gap-2 px-8 py-4 rounded-xl bg-slate-800/80 border border-slate-700 text-white text-base font-semibold hover:bg-slate-700 transition-all active:scale-[0.98]"
+            className="inline-flex items-center gap-2 px-8 py-4 rounded-xl bg-slate-800/90 border border-slate-700 text-white text-base font-semibold hover:bg-slate-700 shadow-[inset_0_1px_0_rgba(255,255,255,0.1),0_2px_4px_rgba(0,0,0,0.2)] active:translate-y-[1px] active:shadow-[inset_0_2px_4px_rgba(0,0,0,0.4)] transition-all active:scale-[0.98]"
           >
             <span>Contact Us</span>
           </Link>

@@ -48,9 +48,9 @@ export default function CertificationsPage() {
         
         {/* Compliance Highlights */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
-          <div className="bg-white p-6 rounded-2xl border border-brand-border shadow-subtle flex items-start gap-4">
-            <div className="w-10 h-10 rounded-xl bg-blue-50 text-brand-blue flex items-center justify-center flex-shrink-0">
-              <Award className="w-5 h-5" />
+          <div className="skeuo-card p-6 rounded-2xl flex items-start gap-4">
+            <div className="w-10 h-10 rounded-xl skeuo-icon-well flex items-center justify-center flex-shrink-0">
+              <Award className="w-5 h-5 text-brand-blue" />
             </div>
             <div>
               <h4 className="text-sm font-bold text-brand-navy">ISO 9001:2015 Quality System</h4>
@@ -58,9 +58,9 @@ export default function CertificationsPage() {
             </div>
           </div>
 
-          <div className="bg-white p-6 rounded-2xl border border-brand-border shadow-subtle flex items-start gap-4">
-            <div className="w-10 h-10 rounded-xl bg-blue-50 text-brand-blue flex items-center justify-center flex-shrink-0">
-              <FileCheck className="w-5 h-5" />
+          <div className="skeuo-card p-6 rounded-2xl flex items-start gap-4">
+            <div className="w-10 h-10 rounded-xl skeuo-icon-well flex items-center justify-center flex-shrink-0">
+              <FileCheck className="w-5 h-5 text-brand-blue" />
             </div>
             <div>
               <h4 className="text-sm font-bold text-brand-navy">GeM Registered Primary Seller</h4>
@@ -68,9 +68,9 @@ export default function CertificationsPage() {
             </div>
           </div>
 
-          <div className="bg-white p-6 rounded-2xl border border-brand-border shadow-subtle flex items-start gap-4">
-            <div className="w-10 h-10 rounded-xl bg-blue-50 text-brand-blue flex items-center justify-center flex-shrink-0">
-              <CheckCircle2 className="w-5 h-5" />
+          <div className="skeuo-card p-6 rounded-2xl flex items-start gap-4">
+            <div className="w-10 h-10 rounded-xl skeuo-icon-well flex items-center justify-center flex-shrink-0">
+              <CheckCircle2 className="w-5 h-5 text-brand-blue" />
             </div>
             <div>
               <h4 className="text-sm font-bold text-brand-navy">MSME / Udyam Compliant</h4>

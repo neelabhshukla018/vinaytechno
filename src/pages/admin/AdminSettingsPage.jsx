@@ -77,7 +77,7 @@ export default function AdminSettingsPage() {
       </div>
 
       {/* Supabase Connectivity Card */}
-      <div className="bg-white p-6 rounded-2xl border border-brand-border shadow-subtle space-y-5">
+      <div className="bg-white p-6 rounded-2xl border border-brand-border skeuo-card space-y-5">
         <div className="flex items-center justify-between border-b border-brand-border/60 pb-3">
           <div className="flex items-center gap-2">
             <Database className="w-5 h-5 text-brand-blue" />
@@ -97,7 +97,7 @@ export default function AdminSettingsPage() {
             <label className="text-brand-muted font-semibold block mb-1">
               Project URL (<code className="font-mono text-slate-700">VITE_SUPABASE_URL</code>)
             </label>
-            <div className="p-3 bg-brand-bg rounded-xl border border-brand-border font-mono text-slate-700 truncate">
+            <div className="p-3 bg-brand-bg rounded-xl border border-brand-border font-mono text-slate-700 truncate skeuo-well">
               {supabaseUrl || 'Not configured in .env (Add VITE_SUPABASE_URL)'}
             </div>
           </div>
@@ -106,7 +106,7 @@ export default function AdminSettingsPage() {
             <label className="text-brand-muted font-semibold block mb-1">
               Anon / Publishable Key (<code className="font-mono text-slate-700">VITE_SUPABASE_ANON_KEY</code>)
             </label>
-            <div className="p-3 bg-brand-bg rounded-xl border border-brand-border font-mono text-slate-700 truncate">
+            <div className="p-3 bg-brand-bg rounded-xl border border-brand-border font-mono text-slate-700 truncate skeuo-well">
               {supabaseKey ? `${supabaseKey.substring(0, 24)}... (Hidden for security)` : 'Not configured in .env (Add VITE_SUPABASE_ANON_KEY)'}
             </div>
           </div>
@@ -117,7 +117,7 @@ export default function AdminSettingsPage() {
             type="button"
             disabled={testingConnection}
             onClick={handleTestConnection}
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-brand-navy text-white text-xs font-semibold hover:bg-brand-blue transition-colors disabled:opacity-50"
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl skeuo-btn-navy text-xs font-semibold disabled:opacity-50 active:scale-[0.98]"
           >
             <RefreshCw className={`w-3.5 h-3.5 ${testingConnection ? 'animate-spin' : ''}`} />
             <span>{testingConnection ? 'Testing Connection...' : 'Test Supabase Connection'}</span>
@@ -127,7 +127,7 @@ export default function AdminSettingsPage() {
             href="https://supabase.com/dashboard"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl border border-brand-border text-xs font-semibold text-brand-navy hover:bg-slate-50 transition-colors"
+            className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl skeuo-btn-light text-xs font-semibold active:scale-[0.98]"
           >
             <span>Open Supabase Dashboard</span>
             <ExternalLink className="w-3.5 h-3.5" />
@@ -155,7 +155,7 @@ export default function AdminSettingsPage() {
       </div>
 
       {/* SQL Migration Script Helper */}
-      <div className="bg-white p-6 rounded-2xl border border-brand-border shadow-subtle space-y-4">
+      <div className="bg-white p-6 rounded-2xl border border-brand-border skeuo-card space-y-4">
         <div className="flex items-center justify-between border-b border-brand-border/60 pb-3">
           <div className="flex items-center gap-2">
             <Server className="w-5 h-5 text-brand-navy" />
@@ -174,7 +174,7 @@ export default function AdminSettingsPage() {
           The project includes a complete migration script with all 7 database tables, non-recursive RLS security policies, and automatic storage bucket provisioning for <code className="font-mono text-slate-700">products</code>, <code className="font-mono text-slate-700">certifications</code>, and <code className="font-mono text-slate-700">company-assets</code>.
         </p>
 
-        <div className="p-4 bg-slate-900 text-slate-200 rounded-xl font-mono text-xs overflow-x-auto space-y-1">
+        <div className="p-4 bg-slate-900 text-slate-200 rounded-xl font-mono text-xs overflow-x-auto space-y-1 shadow-[inset_0_2px_4px_rgba(0,0,0,0.4)] border border-slate-800">
           <p className="text-slate-400">-- Migration File Location in Workspace:</p>
           <p className="text-emerald-400 font-bold">supabase/migrations/20261115_init_schema.sql</p>
           <p className="text-slate-400 pt-2">-- Steps to Apply:</p>
@@ -185,7 +185,7 @@ export default function AdminSettingsPage() {
       </div>
 
       {/* Authorized Administrator Details */}
-      <div className="bg-white p-6 rounded-2xl border border-brand-border shadow-subtle space-y-4">
+      <div className="bg-white p-6 rounded-2xl border border-brand-border skeuo-card space-y-4">
         <div className="flex items-center justify-between border-b border-brand-border/60 pb-3">
           <div className="flex items-center gap-2">
             <ShieldCheck className="w-5 h-5 text-brand-blue" />

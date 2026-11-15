@@ -335,7 +335,7 @@ export default function AdminProductFormPage() {
         <div className="flex items-center gap-3">
           <Link
             to="/admin/products"
-            className="p-2 rounded-xl text-slate-500 hover:text-brand-navy hover:bg-white border border-brand-border transition-colors"
+            className="p-2 rounded-xl text-slate-500 hover:text-brand-navy skeuo-btn-light active:scale-95"
           >
             <ArrowLeft className="w-4 h-4" />
           </Link>
@@ -355,7 +355,7 @@ export default function AdminProductFormPage() {
             type="button"
             disabled={loading}
             onClick={() => handleSubmit('draft')}
-            className="px-4 py-2 rounded-xl text-xs font-semibold bg-white border border-brand-border text-brand-navy hover:bg-slate-50 transition-colors shadow-subtle disabled:opacity-50"
+            className="px-4 py-2 rounded-xl text-xs font-semibold skeuo-btn-light disabled:opacity-50 active:scale-[0.98]"
           >
             Save as Draft
           </button>
@@ -363,7 +363,7 @@ export default function AdminProductFormPage() {
             type="button"
             disabled={loading}
             onClick={() => handleSubmit('published')}
-            className="px-5 py-2 rounded-xl text-xs font-semibold bg-brand-navy text-white hover:bg-brand-blue shadow-subtle transition-colors flex items-center gap-1.5 disabled:opacity-50"
+            className="px-5 py-2 rounded-xl text-xs font-semibold skeuo-btn-navy flex items-center gap-1.5 disabled:opacity-50 active:scale-[0.98]"
           >
             <Save className="w-3.5 h-3.5" />
             <span>{isEditMode ? 'Save Changes' : 'Publish Product'}</span>
@@ -374,9 +374,9 @@ export default function AdminProductFormPage() {
       <div className="space-y-6">
         
         {/* STEP 1 & 2: Name, Category, Subcategory */}
-        <div className="bg-white p-6 rounded-2xl border border-brand-border shadow-subtle space-y-5">
+        <div className="bg-white p-6 rounded-2xl border border-brand-border skeuo-card space-y-5">
           <div className="flex items-center gap-2 border-b border-brand-border/60 pb-3">
-            <span className="w-6 h-6 rounded-full bg-blue-50 text-brand-blue flex items-center justify-center font-bold text-xs">
+            <span className="w-6 h-6 rounded-full bg-blue-50 text-brand-blue flex items-center justify-center font-bold text-xs skeuo-icon-well">
               1
             </span>
             <h3 className="text-sm font-bold text-brand-navy">General Product Information</h3>
@@ -394,7 +394,7 @@ export default function AdminProductFormPage() {
                 placeholder="e.g. 3-Phase Squirrel Cage Induction Motor Test Bench"
                 value={formData.name}
                 onChange={handleNameChange}
-                className="w-full px-3.5 py-2.5 text-sm rounded-xl border border-brand-border focus:outline-none focus:border-brand-blue font-semibold text-brand-navy"
+                className="w-full px-3.5 py-2.5 text-sm rounded-xl skeuo-input font-semibold text-brand-navy"
               />
             </div>
 
@@ -408,7 +408,7 @@ export default function AdminProductFormPage() {
                 placeholder="e.g. 3-phase-induction-motor-test-bench"
                 value={formData.slug}
                 onChange={(e) => setFormData({ ...formData, slug: slugify(e.target.value) })}
-                className="w-full px-3 py-2 text-xs font-mono rounded-xl border border-brand-border bg-brand-bg text-slate-700 focus:outline-none focus:border-brand-blue"
+                className="w-full px-3 py-2 text-xs font-mono rounded-xl skeuo-input bg-brand-bg text-slate-700"
               />
             </div>
 
@@ -421,7 +421,7 @@ export default function AdminProductFormPage() {
                 required
                 value={formData.category_id}
                 onChange={(e) => setFormData({ ...formData, category_id: e.target.value })}
-                className="w-full px-3 py-2 text-xs font-semibold rounded-xl border border-brand-border bg-white text-brand-navy focus:outline-none focus:border-brand-blue"
+                className="w-full px-3 py-2 text-xs font-semibold rounded-xl skeuo-input bg-white text-brand-navy"
               >
                 {categories.map((c) => (
                   <option key={c.id} value={c.id}>{c.name}</option>
@@ -439,7 +439,7 @@ export default function AdminProductFormPage() {
                 placeholder="e.g. Wiring Boards, Motors, Bench Vice..."
                 value={formData.subcategory}
                 onChange={(e) => setFormData({ ...formData, subcategory: e.target.value })}
-                className="w-full px-3 py-2 text-xs rounded-xl border border-brand-border focus:outline-none focus:border-brand-blue"
+                className="w-full px-3 py-2 text-xs rounded-xl skeuo-input"
               />
             </div>
 
@@ -460,16 +460,16 @@ export default function AdminProductFormPage() {
         </div>
 
         {/* STEP 3: Photographs Upload & Drag-and-Drop */}
-        <div className="bg-white p-6 rounded-2xl border border-brand-border shadow-subtle space-y-5">
+        <div className="bg-white p-6 rounded-2xl border border-brand-border skeuo-card space-y-5">
           <div className="flex items-center gap-2 border-b border-brand-border/60 pb-3">
-            <span className="w-6 h-6 rounded-full bg-blue-50 text-brand-blue flex items-center justify-center font-bold text-xs">
+            <span className="w-6 h-6 rounded-full bg-blue-50 text-brand-blue flex items-center justify-center font-bold text-xs skeuo-icon-well">
               2
             </span>
             <h3 className="text-sm font-bold text-brand-navy">Product Photography</h3>
           </div>
 
-          {/* Drag & drop upload area */}
-          <div className="border-2 border-dashed border-brand-border hover:border-brand-blue rounded-2xl p-6 text-center bg-brand-bg/50 transition-colors">
+          {/* Drag & drop upload area with soft physical well */}
+          <div className="border-2 border-dashed border-brand-border hover:border-brand-blue rounded-2xl p-6 text-center bg-brand-bg/60 skeuo-well transition-colors">
             <input
               type="file"
               multiple
@@ -479,7 +479,7 @@ export default function AdminProductFormPage() {
               className="hidden"
             />
             <label htmlFor="file-upload" className="cursor-pointer block space-y-2">
-              <div className="w-12 h-12 rounded-xl bg-blue-50 text-brand-blue flex items-center justify-center mx-auto">
+              <div className="w-12 h-12 rounded-xl bg-blue-50 text-brand-blue flex items-center justify-center mx-auto skeuo-icon-well">
                 <Upload className="w-6 h-6" />
               </div>
               <p className="text-xs font-bold text-brand-navy">
@@ -503,12 +503,12 @@ export default function AdminProductFormPage() {
               placeholder="Or paste direct image URL (https://...)"
               value={directUrlInput}
               onChange={(e) => setDirectUrlInput(e.target.value)}
-              className="flex-1 px-3 py-1.5 text-xs rounded-xl border border-brand-border focus:outline-none focus:border-brand-blue"
+              className="flex-1 px-3 py-1.5 text-xs rounded-xl skeuo-input"
             />
             <button
               type="button"
               onClick={handleAddDirectUrl}
-              className="px-3 py-1.5 rounded-xl bg-brand-bg text-brand-navy border border-brand-border text-xs font-semibold hover:bg-slate-200"
+              className="px-3.5 py-1.5 rounded-xl skeuo-btn-light text-xs font-semibold active:scale-[0.98]"
             >
               Add URL
             </button>
@@ -526,7 +526,7 @@ export default function AdminProductFormPage() {
                   return (
                     <div
                       key={idx}
-                      className={`relative group rounded-xl overflow-hidden border-2 bg-slate-50 h-28 ${
+                      className={`relative group rounded-xl overflow-hidden border-2 bg-slate-50 h-28 skeuo-card ${
                         isPrimary ? 'border-brand-blue ring-2 ring-brand-blue/20' : 'border-brand-border'
                       }`}
                     >
@@ -558,7 +558,7 @@ export default function AdminProductFormPage() {
                       </div>
 
                       {isPrimary && (
-                        <div className="absolute bottom-1 left-1 bg-brand-blue text-white text-[9px] font-bold px-1.5 py-0.5 rounded">
+                        <div className="absolute bottom-1 left-1 bg-brand-blue text-white text-[9px] font-bold px-1.5 py-0.5 rounded shadow-xs">
                           Cover
                         </div>
                       )}
@@ -571,9 +571,9 @@ export default function AdminProductFormPage() {
         </div>
 
         {/* STEP 4: Description, Specifications & Features */}
-        <div className="bg-white p-6 rounded-2xl border border-brand-border shadow-subtle space-y-5">
+        <div className="bg-white p-6 rounded-2xl border border-brand-border skeuo-card space-y-5">
           <div className="flex items-center gap-2 border-b border-brand-border/60 pb-3">
-            <span className="w-6 h-6 rounded-full bg-blue-50 text-brand-blue flex items-center justify-center font-bold text-xs">
+            <span className="w-6 h-6 rounded-full bg-blue-50 text-brand-blue flex items-center justify-center font-bold text-xs skeuo-icon-well">
               3
             </span>
             <h3 className="text-sm font-bold text-brand-navy">Description &amp; Specifications</h3>
@@ -589,7 +589,7 @@ export default function AdminProductFormPage() {
               placeholder="A one-line summary for catalogue cards..."
               value={formData.short_description}
               onChange={(e) => setFormData({ ...formData, short_description: e.target.value })}
-              className="w-full px-3 py-2 text-xs rounded-xl border border-brand-border focus:outline-none focus:border-brand-blue"
+              className="w-full px-3 py-2 text-xs rounded-xl skeuo-input"
             />
           </div>
 
@@ -603,7 +603,7 @@ export default function AdminProductFormPage() {
               placeholder="Explain functions, experimental capabilities, syllabus compliance, and build quality..."
               value={formData.description}
               onChange={(e) => setFormData({ ...formData, description: e.target.value })}
-              className="w-full p-3 text-xs rounded-xl border border-brand-border focus:outline-none focus:border-brand-blue"
+              className="w-full p-3 text-xs rounded-xl skeuo-input"
             />
           </div>
 
@@ -631,19 +631,19 @@ export default function AdminProductFormPage() {
                     placeholder="Parameter (e.g. Spindle Speed)"
                     value={spec.label}
                     onChange={(e) => handleSpecChange(index, 'label', e.target.value)}
-                    className="w-1/3 px-3 py-1.5 text-xs rounded-xl border border-brand-border focus:outline-none focus:border-brand-blue"
+                    className="w-1/3 px-3 py-1.5 text-xs rounded-xl skeuo-input"
                   />
                   <input
                     type="text"
                     placeholder="Value (e.g. 300 to 2600 RPM)"
                     value={spec.value}
                     onChange={(e) => handleSpecChange(index, 'value', e.target.value)}
-                    className="flex-1 px-3 py-1.5 text-xs rounded-xl border border-brand-border focus:outline-none focus:border-brand-blue font-mono"
+                    className="flex-1 px-3 py-1.5 text-xs rounded-xl skeuo-input font-mono"
                   />
                   <button
                     type="button"
                     onClick={() => handleRemoveSpec(index)}
-                    className="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50"
+                    className="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 skeuo-btn-light active:scale-95"
                   >
                     <Trash2 className="w-3.5 h-3.5" />
                   </button>
@@ -676,12 +676,12 @@ export default function AdminProductFormPage() {
                     placeholder="e.g. Heavy-duty cast iron body with vibration dampers"
                     value={feat}
                     onChange={(e) => handleFeatureChange(index, e.target.value)}
-                    className="flex-1 px-3 py-1.5 text-xs rounded-xl border border-brand-border focus:outline-none focus:border-brand-blue"
+                    className="flex-1 px-3 py-1.5 text-xs rounded-xl skeuo-input"
                   />
                   <button
                     type="button"
                     onClick={() => handleRemoveFeature(index)}
-                    className="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50"
+                    className="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 skeuo-btn-light active:scale-95"
                   >
                     <Trash2 className="w-3.5 h-3.5" />
                   </button>
@@ -693,7 +693,7 @@ export default function AdminProductFormPage() {
         </div>
 
         {/* STEP 5: Final Publish Bar */}
-        <div className="p-6 bg-brand-navy text-white rounded-2xl shadow-card flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div className="p-6 bg-brand-navy text-white rounded-2xl shadow-[inset_0_1px_0_rgba(255,255,255,0.12),0_8px_20px_-4px_rgba(11,25,41,0.4)] flex flex-col sm:flex-row items-center justify-between gap-4">
           <div>
             <h4 className="text-sm font-bold">Ready to Publish?</h4>
             <p className="text-xs text-slate-300">
@@ -706,7 +706,7 @@ export default function AdminProductFormPage() {
               type="button"
               disabled={loading}
               onClick={() => handleSubmit('draft')}
-              className="px-4 py-2 rounded-xl text-xs font-semibold bg-slate-800 text-slate-200 hover:bg-slate-700 transition-colors"
+              className="px-4 py-2 rounded-xl text-xs font-semibold bg-slate-800 text-slate-200 border border-slate-700 shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] hover:bg-slate-700 active:translate-y-[1px] transition-all"
             >
               Save as Draft
             </button>
@@ -714,7 +714,7 @@ export default function AdminProductFormPage() {
               type="button"
               disabled={loading}
               onClick={() => handleSubmit('published')}
-              className="px-6 py-2.5 rounded-xl text-xs font-bold bg-brand-blue text-white hover:bg-brand-blueDark shadow transition-all active:scale-[0.98]"
+              className="px-6 py-2.5 rounded-xl text-xs font-bold skeuo-btn-blue active:scale-[0.98]"
             >
               {isEditMode ? 'Update Product' : 'Publish Product Now'}
             </button>

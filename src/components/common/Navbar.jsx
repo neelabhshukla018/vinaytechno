@@ -68,7 +68,7 @@ export default function Navbar({ onOpenQuoteModal }) {
       <header
         className={`sticky top-0 z-40 transition-all duration-300 ${
           isScrolled
-            ? 'bg-white/95 backdrop-blur-md shadow-card border-b border-brand-border'
+            ? 'bg-white/95 backdrop-blur-md shadow-skeuo-card border-b border-brand-border'
             : 'bg-white border-b border-brand-border/60'
         }`}
       >
@@ -106,7 +106,7 @@ export default function Navbar({ onOpenQuoteModal }) {
                 {/* Dropdown Menu */}
                 {productsDropdownOpen && (
                   <div className="absolute top-full left-0 w-80 pt-2 z-50">
-                    <div className="bg-white rounded-xl shadow-card-hover border border-brand-border p-2">
+                    <div className="bg-white rounded-2xl skeuo-modal p-2.5">
                       <div className="px-3 py-2 text-xs font-semibold uppercase tracking-wider text-brand-muted border-b border-brand-border/60 mb-1">
                         Equipment Categories
                       </div>
@@ -116,9 +116,9 @@ export default function Navbar({ onOpenQuoteModal }) {
                           <Link
                             key={cat.id}
                             to={`/products?category=${cat.slug}`}
-                            className="flex items-start gap-3 p-2.5 rounded-lg hover:bg-brand-bg transition-colors group"
+                            className="flex items-start gap-3 p-2.5 rounded-xl hover:bg-brand-bg transition-colors group"
                           >
-                            <div className="w-8 h-8 rounded-lg bg-blue-50 text-brand-blue flex items-center justify-center flex-shrink-0 group-hover:bg-brand-blue group-hover:text-white transition-colors">
+                            <div className="w-8 h-8 rounded-lg bg-blue-50 text-brand-blue flex items-center justify-center flex-shrink-0 group-hover:bg-brand-blue group-hover:text-white transition-colors skeuo-icon-well">
                               <Icon className="w-4 h-4" />
                             </div>
                             <div>
@@ -159,7 +159,7 @@ export default function Navbar({ onOpenQuoteModal }) {
             <div className="hidden lg:flex items-center gap-4">
               <Link
                 to="/contact?type=quote"
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-brand-navy text-white text-sm font-medium hover:bg-brand-navyLight shadow-subtle hover:shadow-card transition-all active:scale-[0.98]"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl skeuo-btn-navy text-sm font-semibold active:scale-[0.98]"
               >
                 <span>Get a Quote</span>
                 <ArrowRight className="w-4 h-4" />

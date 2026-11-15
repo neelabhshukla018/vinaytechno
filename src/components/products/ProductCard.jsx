@@ -7,10 +7,10 @@ export default function ProductCard({ product, onEnquire }) {
   if (!product) return null;
 
   return (
-    <div className="bg-white rounded-2xl border border-brand-border overflow-hidden shadow-subtle hover:shadow-card-hover hover:border-brand-blue/30 transition-all duration-300 flex flex-col group">
-      
-      {/* Product Image Frame */}
-      <div className="relative h-60 bg-slate-100 overflow-hidden">
+    <div className="bg-white rounded-2xl border border-brand-border overflow-hidden skeuo-card-interactive flex flex-col group">
+
+      {/* Product Image Frame with soft physical well */}
+      <div className="relative h-60 bg-slate-100 overflow-hidden shadow-[inset_0_2px_4px_rgba(20,43,69,0.06)] border-b border-brand-border/60">
         <img
           src={product.main_image || DEFAULT_PRODUCT_IMAGE}
           alt={product.name}
@@ -18,17 +18,17 @@ export default function ProductCard({ product, onEnquire }) {
           loading="lazy"
           onError={(e) => handleImageError(e, DEFAULT_PRODUCT_IMAGE)}
         />
-        
-        {/* Category Pill */}
+
+        {/* Category Pill with embossed styling */}
         <div className="absolute top-3 left-3">
-          <span className="inline-block px-3 py-1 rounded-full bg-white/90 backdrop-blur-md text-brand-navy text-[11px] font-bold shadow-sm border border-brand-border/60">
+          <span className="inline-block px-3 py-1 rounded-full bg-white/95 backdrop-blur-md text-brand-navy text-[11px] font-bold skeuo-badge">
             {product.category_name || product.category?.name || "Equipment"}
           </span>
         </div>
 
         {product.is_featured && (
           <div className="absolute top-3 right-3">
-            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-brand-blue text-white text-[11px] font-bold shadow-sm">
+            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-brand-blue text-white text-[11px] font-bold shadow-[inset_0_1px_0_rgba(255,255,255,0.3),0_1px_3px_rgba(37,99,235,0.3)]">
               <Zap className="w-3 h-3 fill-white" />
               Featured
             </span>
@@ -41,7 +41,7 @@ export default function ProductCard({ product, onEnquire }) {
           className="absolute inset-0 bg-brand-navy/30 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-2 text-white font-medium text-xs bg-opacity-40"
           aria-label={`View ${product.name}`}
         >
-          <span className="bg-brand-navy px-3 py-1.5 rounded-lg flex items-center gap-1.5 shadow-md">
+          <span className="skeuo-btn-navy px-3.5 py-2 rounded-xl flex items-center gap-1.5">
             <Eye className="w-4 h-4" /> View Details
           </span>
         </Link>
@@ -65,11 +65,11 @@ export default function ProductCard({ product, onEnquire }) {
           </p>
         </div>
 
-        {/* Action Buttons */}
-        <div className="pt-4 border-t border-brand-border/70 flex items-center gap-2">
+        {/* Tactile Action Buttons */}
+        <div className="pt-4 border-t border-brand-border/70 flex items-center gap-2.5">
           <Link
             to={`/products/${product.slug}`}
-            className="flex-1 inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-brand-bg text-brand-navy hover:bg-slate-200 text-xs font-semibold transition-colors border border-brand-border"
+            className="flex-1 inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl skeuo-btn-light text-xs font-semibold active:scale-[0.98]"
           >
             <span>Details</span>
             <ArrowRight className="w-3.5 h-3.5" />
@@ -84,7 +84,7 @@ export default function ProductCard({ product, onEnquire }) {
                 window.location.href = `/contact?product=${encodeURIComponent(product.name)}&product_id=${product.id}`;
               }
             }}
-            className="flex-1 inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-brand-navy text-white hover:bg-brand-blue text-xs font-semibold transition-colors shadow-subtle"
+            className="flex-1 inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl skeuo-btn-navy text-xs font-semibold active:scale-[0.98]"
           >
             <MessageSquare className="w-3.5 h-3.5" />
             <span>Enquire</span>

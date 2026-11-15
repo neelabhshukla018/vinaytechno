@@ -67,10 +67,10 @@ export default function AdminLoginPage() {
       </div>
 
       <div className="mt-8 sm:mx-auto sm:w-full sm:max-w-md relative z-10">
-        <div className="bg-white py-8 px-6 shadow-card rounded-3xl border border-brand-border sm:px-10">
+        <div className="bg-white py-8 px-6 skeuo-card rounded-3xl sm:px-10">
           
           {isSecretKey && (
-            <div className="mb-6 p-4 rounded-2xl bg-rose-50 border border-rose-300 text-rose-900 text-xs space-y-2">
+            <div className="mb-6 p-4 rounded-2xl bg-rose-50 border border-rose-300 text-rose-900 text-xs space-y-2 skeuo-badge">
               <div className="flex items-center gap-2 font-bold text-rose-800">
                 <AlertCircle className="w-4 h-4 text-rose-600 flex-shrink-0" />
                 <span>Replace Secret Key with Public Anon Key</span>
@@ -90,7 +90,7 @@ export default function AdminLoginPage() {
           )}
 
           {!isSupabaseConfigured && !isSecretKey && (
-            <div className="mb-6 p-4 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-xs space-y-2">
+            <div className="mb-6 p-4 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-xs space-y-2 skeuo-badge">
               <div className="flex items-center gap-2 font-bold text-amber-800">
                 <AlertCircle className="w-4 h-4 text-amber-600 flex-shrink-0" />
                 <span>Supabase Credentials Required</span>
@@ -102,7 +102,7 @@ export default function AdminLoginPage() {
           )}
 
           {errorMsg && (
-            <div className="mb-6 p-4 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-xs flex items-start gap-2.5">
+            <div className="mb-6 p-4 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-xs flex items-start gap-2.5 skeuo-badge">
               <AlertCircle className="w-4 h-4 text-rose-600 flex-shrink-0 mt-0.5" />
               <span className="font-semibold">{errorMsg}</span>
             </div>
@@ -114,7 +114,7 @@ export default function AdminLoginPage() {
                 Admin Email
               </label>
               <div className="relative">
-                <Mail className="w-4 h-4 text-slate-400 absolute left-3.5 top-3.5" />
+                <Mail className="w-4 h-4 text-slate-400 absolute left-3.5 top-3.5 pointer-events-none" />
                 <input
                   type="email"
                   required
@@ -124,7 +124,7 @@ export default function AdminLoginPage() {
                     setEmail(e.target.value);
                     if (errorMsg) setErrorMsg('');
                   }}
-                  className="w-full pl-10 pr-3.5 py-2.5 text-sm rounded-xl border border-brand-border focus:outline-none focus:border-brand-blue focus:ring-1 focus:ring-brand-blue"
+                  className="w-full pl-10 pr-3.5 py-2.5 text-sm rounded-xl skeuo-input"
                 />
               </div>
             </div>
@@ -134,7 +134,7 @@ export default function AdminLoginPage() {
                 Password
               </label>
               <div className="relative">
-                <Lock className="w-4 h-4 text-slate-400 absolute left-3.5 top-3.5" />
+                <Lock className="w-4 h-4 text-slate-400 absolute left-3.5 top-3.5 pointer-events-none" />
                 <input
                   type={showPassword ? 'text' : 'password'}
                   required
@@ -144,7 +144,7 @@ export default function AdminLoginPage() {
                     setPassword(e.target.value);
                     if (errorMsg) setErrorMsg('');
                   }}
-                  className="w-full pl-10 pr-10 py-2.5 text-sm rounded-xl border border-brand-border focus:outline-none focus:border-brand-blue focus:ring-1 focus:ring-brand-blue"
+                  className="w-full pl-10 pr-10 py-2.5 text-sm rounded-xl skeuo-input"
                 />
                 <button
                   type="button"
@@ -160,7 +160,7 @@ export default function AdminLoginPage() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-brand-navy text-white text-sm font-semibold hover:bg-brand-blue shadow-subtle transition-all disabled:opacity-70 active:scale-[0.98]"
+              className="w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl skeuo-btn-navy text-sm font-semibold disabled:opacity-70 active:scale-[0.98]"
             >
               {loading ? (
                 <div className="flex items-center gap-2">

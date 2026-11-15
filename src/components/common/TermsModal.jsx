@@ -6,14 +6,14 @@ export default function TermsModal({ isOpen, onClose }) {
 
   return (
     <div className="fixed inset-0 z-50 overflow-y-auto bg-black/60 backdrop-blur-xs flex items-center justify-center p-4 animate-in fade-in duration-200">
-      <div 
-        className="relative bg-white rounded-3xl max-w-2xl w-full max-h-[85vh] flex flex-col shadow-2xl border border-brand-border overflow-hidden"
+      <div
+        className="relative bg-white rounded-3xl max-w-2xl w-full max-h-[85vh] flex flex-col skeuo-modal overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
-        <div className="p-6 bg-brand-navy text-white flex items-center justify-between border-b border-brand-navyDark flex-shrink-0">
+        <div className="p-6 bg-brand-navy text-white flex items-center justify-between border-b border-brand-navyDark flex-shrink-0 shadow-[inset_0_1px_0_rgba(255,255,255,0.12)]">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-blue-500/20 border border-blue-400/30 flex items-center justify-center text-brand-blueLight">
+            <div className="w-10 h-10 rounded-xl bg-blue-500/20 border border-blue-400/30 flex items-center justify-center text-brand-blueLight skeuo-icon-well">
               <ShieldCheck className="w-5 h-5" />
             </div>
             <div>
@@ -24,7 +24,7 @@ export default function TermsModal({ isOpen, onClose }) {
           <button
             type="button"
             onClick={onClose}
-            className="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors focus:outline-none"
+            className="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors shadow-[inset_0_1px_0_rgba(255,255,255,0.2)] active:scale-95 focus:outline-none"
             aria-label="Close dialog"
           >
             <X className="w-4 h-4" />
@@ -91,7 +91,7 @@ export default function TermsModal({ isOpen, onClose }) {
           <button
             type="button"
             onClick={onClose}
-            className="px-5 py-2 rounded-xl bg-brand-navy text-white font-semibold hover:bg-brand-blue transition-colors"
+            className="px-5 py-2 rounded-xl skeuo-btn-navy text-xs font-semibold active:scale-[0.98]"
           >
             I Understand
           </button>

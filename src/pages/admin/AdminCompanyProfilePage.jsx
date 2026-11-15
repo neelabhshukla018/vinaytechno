@@ -152,7 +152,7 @@ export default function AdminCompanyProfilePage() {
           type="button"
           disabled={loading}
           onClick={handleSave}
-          className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-brand-navy text-white text-xs font-semibold hover:bg-brand-blue shadow-subtle transition-colors disabled:opacity-50"
+          className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl skeuo-btn-navy text-xs font-semibold disabled:opacity-50 active:scale-[0.98]"
         >
           <Save className="w-4 h-4" />
           <span>{loading ? 'Saving...' : 'Save Profile Changes'}</span>
@@ -162,7 +162,7 @@ export default function AdminCompanyProfilePage() {
       <form onSubmit={handleSave} className="space-y-6">
         
         {/* Section 1: Business Overview */}
-        <div className="bg-white p-6 rounded-2xl border border-brand-border shadow-subtle space-y-4">
+        <div className="bg-white p-6 rounded-2xl border border-brand-border skeuo-card space-y-4">
           <div className="flex items-center gap-2 border-b border-brand-border/60 pb-3">
             <Building className="w-4 h-4 text-brand-blue" />
             <h3 className="text-sm font-bold text-brand-navy">Company Core Details</h3>
@@ -178,7 +178,7 @@ export default function AdminCompanyProfilePage() {
                 required
                 value={formData.company_name}
                 onChange={(e) => setFormData({ ...formData, company_name: e.target.value })}
-                className="w-full px-3.5 py-2 text-xs font-semibold rounded-xl border border-brand-border focus:outline-none focus:border-brand-blue"
+                className="w-full px-3.5 py-2 text-xs font-semibold rounded-xl skeuo-input"
               />
             </div>
 
@@ -191,7 +191,7 @@ export default function AdminCompanyProfilePage() {
                 required
                 value={formData.email}
                 onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                className="w-full px-3.5 py-2 text-xs rounded-xl border border-brand-border focus:outline-none focus:border-brand-blue"
+                className="w-full px-3.5 py-2 text-xs rounded-xl skeuo-input"
               />
             </div>
 
@@ -204,7 +204,7 @@ export default function AdminCompanyProfilePage() {
                 required
                 value={formData.phone}
                 onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                className="w-full px-3.5 py-2 text-xs rounded-xl border border-brand-border focus:outline-none focus:border-brand-blue"
+                className="w-full px-3.5 py-2 text-xs rounded-xl skeuo-input"
               />
             </div>
 
@@ -217,7 +217,7 @@ export default function AdminCompanyProfilePage() {
                 required
                 value={formData.address}
                 onChange={(e) => setFormData({ ...formData, address: e.target.value })}
-                className="w-full px-3.5 py-2 text-xs rounded-xl border border-brand-border focus:outline-none focus:border-brand-blue"
+                className="w-full px-3.5 py-2 text-xs rounded-xl skeuo-input"
               />
             </div>
 
@@ -229,14 +229,14 @@ export default function AdminCompanyProfilePage() {
                 rows={3}
                 value={formData.description}
                 onChange={(e) => setFormData({ ...formData, description: e.target.value })}
-                className="w-full p-3 text-xs rounded-xl border border-brand-border focus:outline-none focus:border-brand-blue leading-relaxed"
+                className="w-full p-3 text-xs rounded-xl skeuo-input leading-relaxed"
               />
             </div>
           </div>
         </div>
 
         {/* Section 2: Owner / Leadership Profile */}
-        <div className="bg-white p-6 rounded-2xl border border-brand-border shadow-subtle space-y-4">
+        <div className="bg-white p-6 rounded-2xl border border-brand-border skeuo-card space-y-4">
           <div className="flex items-center gap-2 border-b border-brand-border/60 pb-3">
             <User className="w-4 h-4 text-brand-blue" />
             <h3 className="text-sm font-bold text-brand-navy">
@@ -248,7 +248,7 @@ export default function AdminCompanyProfilePage() {
             
             {/* Owner Photo Preview & Upload */}
             <div className="sm:col-span-4 space-y-3 text-center">
-              <div className="relative w-36 h-44 mx-auto rounded-2xl overflow-hidden bg-slate-100 border-2 border-brand-border shadow-subtle">
+              <div className="relative w-36 h-44 mx-auto rounded-2xl overflow-hidden bg-slate-100 border border-brand-border skeuo-well shadow-[inset_0_2px_4px_rgba(20,43,69,0.06)]">
                 <img
                   src={formData.owner_image || DEFAULT_OWNER_IMAGE}
                   alt="Owner"
@@ -267,7 +267,7 @@ export default function AdminCompanyProfilePage() {
                 />
                 <label
                   htmlFor="owner-file"
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-brand-border bg-brand-bg text-brand-navy hover:bg-slate-200 text-xs font-semibold cursor-pointer shadow-xs"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl skeuo-btn-light text-xs font-semibold cursor-pointer active:scale-95"
                 >
                   <Upload className="w-3.5 h-3.5" />
                   <span>{uploadingImage ? 'Uploading...' : 'Change Photo'}</span>
@@ -287,7 +287,7 @@ export default function AdminCompanyProfilePage() {
                     placeholder="e.g. Managing Director"
                     value={formData.owner_name}
                     onChange={(e) => setFormData({ ...formData, owner_name: e.target.value })}
-                    className="w-full px-3.5 py-2 text-xs font-semibold rounded-xl border border-brand-border focus:outline-none focus:border-brand-blue"
+                    className="w-full px-3.5 py-2 text-xs font-semibold rounded-xl skeuo-input"
                   />
                 </div>
 
@@ -300,7 +300,7 @@ export default function AdminCompanyProfilePage() {
                     placeholder="e.g. Founder & Technical Director"
                     value={formData.owner_designation}
                     onChange={(e) => setFormData({ ...formData, owner_designation: e.target.value })}
-                    className="w-full px-3.5 py-2 text-xs rounded-xl border border-brand-border focus:outline-none focus:border-brand-blue"
+                    className="w-full px-3.5 py-2 text-xs rounded-xl skeuo-input"
                   />
                 </div>
               </div>
@@ -314,7 +314,7 @@ export default function AdminCompanyProfilePage() {
                   placeholder="Professional background, industrial experience, educational leadership..."
                   value={formData.owner_bio}
                   onChange={(e) => setFormData({ ...formData, owner_bio: e.target.value })}
-                  className="w-full p-3 text-xs rounded-xl border border-brand-border focus:outline-none focus:border-brand-blue leading-relaxed"
+                  className="w-full p-3 text-xs rounded-xl skeuo-input leading-relaxed"
                 />
               </div>
 
@@ -327,7 +327,7 @@ export default function AdminCompanyProfilePage() {
                   placeholder="https://..."
                   value={formData.owner_image}
                   onChange={(e) => setFormData({ ...formData, owner_image: e.target.value })}
-                  className="w-full px-3 py-1.5 text-xs rounded-xl border border-brand-border focus:outline-none focus:border-brand-blue font-mono"
+                  className="w-full px-3 py-1.5 text-xs rounded-xl skeuo-input font-mono"
                 />
               </div>
             </div>
@@ -336,7 +336,7 @@ export default function AdminCompanyProfilePage() {
         </div>
 
         {/* Section 3: Mission & Vision */}
-        <div className="bg-white p-6 rounded-2xl border border-brand-border shadow-subtle space-y-4">
+        <div className="bg-white p-6 rounded-2xl border border-brand-border skeuo-card space-y-4">
           <div className="flex items-center gap-2 border-b border-brand-border/60 pb-3">
             <Target className="w-4 h-4 text-brand-blue" />
             <h3 className="text-sm font-bold text-brand-navy">Mission &amp; Vision</h3>
@@ -351,7 +351,7 @@ export default function AdminCompanyProfilePage() {
                 rows={3}
                 value={formData.mission}
                 onChange={(e) => setFormData({ ...formData, mission: e.target.value })}
-                className="w-full p-3 text-xs rounded-xl border border-brand-border focus:outline-none focus:border-brand-blue leading-relaxed"
+                className="w-full p-3 text-xs rounded-xl skeuo-input leading-relaxed"
               />
             </div>
 
@@ -363,7 +363,7 @@ export default function AdminCompanyProfilePage() {
                 rows={3}
                 value={formData.vision}
                 onChange={(e) => setFormData({ ...formData, vision: e.target.value })}
-                className="w-full p-3 text-xs rounded-xl border border-brand-border focus:outline-none focus:border-brand-blue leading-relaxed"
+                className="w-full p-3 text-xs rounded-xl skeuo-input leading-relaxed"
               />
             </div>
           </div>
@@ -374,7 +374,7 @@ export default function AdminCompanyProfilePage() {
           <button
             type="submit"
             disabled={loading}
-            className="px-6 py-3 rounded-xl bg-brand-navy text-white text-xs font-bold hover:bg-brand-blue shadow-card transition-all disabled:opacity-50"
+            className="px-6 py-3 rounded-xl skeuo-btn-navy text-xs font-bold disabled:opacity-50"
           >
             {loading ? 'Saving to Database...' : 'Save All Company Details'}
           </button>

@@ -39,7 +39,7 @@ export default function WhyChooseUs() {
   return (
     <section className="py-20 bg-white border-b border-brand-border">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
+
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto mb-16">
           <span className="text-xs font-bold uppercase tracking-widest text-brand-blue mb-2 block">
@@ -60,10 +60,10 @@ export default function WhyChooseUs() {
             return (
               <div
                 key={index}
-                className="p-7 rounded-2xl border border-brand-border bg-brand-bg/40 hover:bg-white hover:border-brand-blue/30 hover:shadow-card transition-all duration-300 flex flex-col justify-between group"
+                className="p-7 rounded-2xl border border-brand-border bg-white shadow-skeuo-card hover:shadow-skeuo-card-hover hover:-translate-y-1 hover:border-brand-blue/30 transition-all duration-300 flex flex-col justify-between group"
               >
                 <div>
-                  <div className="w-12 h-12 rounded-xl bg-blue-50 text-brand-blue flex items-center justify-center mb-5 group-hover:bg-brand-navy group-hover:text-white transition-colors duration-300">
+                  <div className="w-12 h-12 rounded-xl bg-blue-50 text-brand-blue flex items-center justify-center mb-5 group-hover:bg-brand-navy group-hover:text-white transition-colors duration-300 skeuo-icon-well">
                     <Icon className="w-6 h-6" />
                   </div>
                   <h3 className="text-lg font-bold text-brand-navy mb-2 group-hover:text-brand-blue transition-colors">

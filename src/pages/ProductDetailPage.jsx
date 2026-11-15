@@ -119,14 +119,14 @@ export default function ProductDetailPage() {
 
       {/* Main Product Container */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8">
-        <div className="bg-white rounded-3xl border border-brand-border shadow-card p-6 sm:p-10">
+        <div className="skeuo-card rounded-3xl p-6 sm:p-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
             
             {/* Left Column: Image Gallery */}
             <div className="lg:col-span-6 space-y-4">
               
               {/* Primary Active Image */}
-              <div className="relative h-[360px] sm:h-[440px] rounded-2xl bg-slate-50 border border-brand-border overflow-hidden flex items-center justify-center p-4">
+              <div className="relative h-[360px] sm:h-[440px] rounded-2xl bg-slate-50 border border-brand-border overflow-hidden flex items-center justify-center p-4 shadow-[inset_0_2px_4px_rgba(20,43,69,0.06)]">
                 <img
                   src={activeImage || product.main_image || DEFAULT_PRODUCT_IMAGE}
                   alt={product.name}
@@ -136,7 +136,7 @@ export default function ProductDetailPage() {
                 
                 {product.is_featured && (
                   <div className="absolute top-4 left-4">
-                    <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-brand-blue text-white text-xs font-bold shadow-sm">
+                    <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full skeuo-btn-blue text-xs font-bold pointer-events-none">
                       <Zap className="w-3 h-3 fill-white" />
                       Featured Equipment
                     </span>
@@ -152,7 +152,7 @@ export default function ProductDetailPage() {
                       key={index}
                       type="button"
                       onClick={() => setActiveImage(imgUrl)}
-                      className={`relative w-20 h-20 rounded-xl overflow-hidden border-2 flex-shrink-0 transition-all ${
+                      className={`relative w-20 h-20 rounded-xl overflow-hidden border-2 flex-shrink-0 transition-all active:scale-95 shadow-subtle ${
                         activeImage === imgUrl ? 'border-brand-blue ring-2 ring-brand-blue/20' : 'border-brand-border hover:border-slate-400'
                       }`}
                     >
@@ -169,11 +169,11 @@ export default function ProductDetailPage() {
 
               {/* Assurance strip */}
               <div className="grid grid-cols-2 gap-3 pt-4">
-                <div className="p-3 rounded-xl bg-brand-bg border border-brand-border flex items-center gap-2 text-xs text-brand-navy">
+                <div className="p-3 rounded-xl skeuo-well flex items-center gap-2 text-xs text-brand-navy">
                   <ShieldCheck className="w-4 h-4 text-brand-blue flex-shrink-0" />
                   <span className="font-semibold">ISO 9001:2015 Tested</span>
                 </div>
-                <div className="p-3 rounded-xl bg-brand-bg border border-brand-border flex items-center gap-2 text-xs text-brand-navy">
+                <div className="p-3 rounded-xl skeuo-well flex items-center gap-2 text-xs text-brand-navy">
                   <Truck className="w-4 h-4 text-brand-blue flex-shrink-0" />
                   <span className="font-semibold">Transit Safe Packaging</span>
                 </div>
@@ -188,11 +188,11 @@ export default function ProductDetailPage() {
                 {/* Category & Subcategory tags */}
                 <div className="flex items-center justify-between gap-4">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="px-3 py-1 rounded-full bg-blue-50 text-brand-blue text-xs font-bold uppercase tracking-wider">
+                    <span className="skeuo-badge px-3 py-1 rounded-full text-brand-blue text-xs font-bold uppercase tracking-wider">
                       {product.category_name || product.category?.name || "Equipment"}
                     </span>
                     {product.subcategory && (
-                      <span className="px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-semibold">
+                      <span className="skeuo-badge px-3 py-1 rounded-full text-slate-700 text-xs font-semibold">
                         {product.subcategory}
                       </span>
                     )}
@@ -200,7 +200,7 @@ export default function ProductDetailPage() {
 
                   <button
                     onClick={handleCopyLink}
-                    className="p-2 rounded-xl text-slate-400 hover:text-brand-navy hover:bg-slate-100 transition-colors"
+                    className="p-2 rounded-xl skeuo-btn-light active:scale-95 text-slate-500"
                     title="Share product link"
                   >
                     {copied ? <Check className="w-4 h-4 text-emerald-600" /> : <Share2 className="w-4 h-4" />}
@@ -218,7 +218,7 @@ export default function ProductDetailPage() {
                 </p>
 
                 {/* Primary Enquiry Action Card */}
-                <div className="p-6 rounded-2xl bg-brand-bg border border-brand-border space-y-4 mt-6">
+                <div className="p-6 rounded-2xl skeuo-well space-y-4 mt-6">
                   <div className="flex items-center justify-between">
                     <div>
                       <span className="text-xs font-bold uppercase tracking-wider text-slate-500 block">
@@ -228,7 +228,7 @@ export default function ProductDetailPage() {
                         Commercial &amp; Tender Quotation
                       </span>
                     </div>
-                    <span className="px-2.5 py-1 rounded bg-emerald-100 text-emerald-800 font-bold text-xs">
+                    <span className="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800 font-bold text-xs shadow-xs border border-emerald-200">
                       Available on GeM
                     </span>
                   </div>
@@ -241,7 +241,7 @@ export default function ProductDetailPage() {
                     <button
                       type="button"
                       onClick={() => setIsEnquiryOpen(true)}
-                      className="flex-1 inline-flex items-center justify-center gap-2 py-3.5 px-6 rounded-xl bg-brand-navy text-white text-sm font-semibold hover:bg-brand-blue shadow-card transition-all active:scale-[0.98]"
+                      className="flex-1 inline-flex items-center justify-center gap-2 py-3.5 px-6 rounded-xl skeuo-btn-navy text-sm font-semibold active:scale-[0.98]"
                     >
                       <MessageSquare className="w-4 h-4" />
                       <span>Request Proforma Quotation</span>
@@ -251,7 +251,7 @@ export default function ProductDetailPage() {
                       href={`https://wa.me/918707486915?text=${encodeURIComponent(`Hello SS Technology, I am interested in quotation for: ${product.name}`)}`}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center justify-center gap-2 py-3.5 px-6 rounded-xl bg-emerald-600 text-white text-sm font-semibold hover:bg-emerald-700 transition-colors shadow-subtle"
+                      className="inline-flex items-center justify-center gap-2 py-3.5 px-6 rounded-xl bg-emerald-600 text-white text-sm font-semibold hover:bg-emerald-700 shadow-md shadow-emerald-700/20 border-t border-white/20 active:translate-y-[1px] active:scale-[0.98] transition-all"
                     >
                       <span>WhatsApp Inquiry</span>
                     </a>
@@ -266,7 +266,7 @@ export default function ProductDetailPage() {
                     </h3>
                     <ul className="grid grid-cols-1 gap-2.5">
                       {features.map((feat, index) => (
-                        <li key={index} className="flex items-start gap-2.5 text-xs sm:text-sm text-slate-700">
+                        <li key={index} className="flex items-start gap-2.5 text-xs sm:text-sm text-slate-700 p-2.5 rounded-xl skeuo-badge">
                           <CheckCircle2 className="w-4 h-4 text-brand-blue flex-shrink-0 mt-0.5" />
                           <span>{feat}</span>
                         </li>
@@ -299,9 +299,9 @@ export default function ProductDetailPage() {
                 <h3 className="text-xl font-bold text-brand-navy mb-4">
                   Technical Specifications
                 </h3>
-                <div className="border border-brand-border rounded-2xl overflow-hidden shadow-subtle">
+                <div className="skeuo-card overflow-hidden">
                   <table className="w-full text-left text-xs sm:text-sm">
-                    <thead className="bg-brand-bg text-brand-navy font-bold uppercase tracking-wider text-[11px] border-b border-brand-border">
+                    <thead className="skeuo-table-header uppercase tracking-wider text-[11px]">
                       <tr>
                         <th className="px-6 py-3.5 w-1/3">Parameter</th>
                         <th className="px-6 py-3.5">Standard Specification</th>

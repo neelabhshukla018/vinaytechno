@@ -105,7 +105,7 @@ export default function CertificateFolderCard({ certificate, onQuickPreview }) {
   const isPdf = isPdfUrl(certificate.image_url);
 
   return (
-    <div className="group relative bg-white rounded-3xl border border-brand-border shadow-subtle hover:shadow-card-hover hover:border-brand-blue/50 transition-all duration-300 flex flex-col overflow-hidden">
+    <div className="group relative bg-white rounded-3xl border border-brand-border skeuo-card-interactive flex flex-col overflow-hidden">
       
       {/* Clickable Header / Folder Visual linking directly to new tab */}
       <a
@@ -115,17 +115,17 @@ export default function CertificateFolderCard({ certificate, onQuickPreview }) {
         className="block relative h-64 p-5 overflow-hidden border-b border-brand-border/80 cursor-pointer focus:outline-none"
         title={`Open ${certificate.title} in new tab`}
       >
-        {/* Certificate Folder Cover Art */}
-        <div className={`w-full h-full rounded-2xl border-2 border-slate-200/90 shadow-xs p-4 flex flex-col justify-between relative overflow-hidden transition-all duration-500 group-hover:scale-[1.02] group-hover:border-brand-blue/40 ${theme.folderBg}`}>
+        {/* Certificate Folder Cover Art with physical folder depth */}
+        <div className={`w-full h-full rounded-2xl border border-slate-200/90 shadow-[inset_0_1px_0_rgba(255,255,255,0.95),0_2px_6px_rgba(20,43,69,0.06)] p-4 flex flex-col justify-between relative overflow-hidden transition-all duration-500 group-hover:scale-[1.02] group-hover:border-brand-blue/40 ${theme.folderBg}`}>
           
           {/* Top Folder Tab & Badges */}
           <div className="flex items-center justify-between relative z-10">
-            <span className={`px-2.5 py-1 rounded-lg text-[11px] font-black tracking-wider uppercase border shadow-2xs flex items-center gap-1.5 ${theme.badgeBg}`}>
+            <span className={`px-2.5 py-1 rounded-lg text-[11px] font-black tracking-wider uppercase border skeuo-badge flex items-center gap-1.5 ${theme.badgeBg}`}>
               <FileText className="w-3.5 h-3.5 text-current flex-shrink-0" />
               <span>{theme.tag}</span>
             </span>
 
-            <span className="text-[10px] font-mono text-slate-500 bg-white/90 backdrop-blur-xs px-2 py-0.5 rounded-full border border-slate-200 flex items-center gap-1">
+            <span className="text-[10px] font-mono text-slate-500 bg-white/95 backdrop-blur-xs px-2.5 py-0.5 rounded-full border border-slate-200 skeuo-badge flex items-center gap-1">
               <ExternalLink className="w-2.5 h-2.5 text-brand-blue" />
               <span>PDF Doc</span>
             </span>
@@ -218,7 +218,7 @@ export default function CertificateFolderCard({ certificate, onQuickPreview }) {
             href={certificate.image_url}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex-1 inline-flex items-center justify-center gap-2 py-2 px-3 rounded-xl bg-brand-navy text-white text-xs font-bold hover:bg-brand-blue shadow-subtle transition-all"
+            className="flex-1 inline-flex items-center justify-center gap-2 py-2 px-3 rounded-xl skeuo-btn-navy text-xs font-bold active:scale-[0.98]"
           >
             <ExternalLink className="w-3.5 h-3.5" />
             <span>Open in New Tab</span>
@@ -229,7 +229,7 @@ export default function CertificateFolderCard({ certificate, onQuickPreview }) {
             <button
               type="button"
               onClick={() => onQuickPreview(certificate)}
-              className="px-3 py-2 rounded-xl border border-brand-border text-slate-700 hover:text-brand-blue hover:bg-slate-50 text-xs font-semibold transition-colors"
+              className="px-3.5 py-2 rounded-xl skeuo-btn-light text-xs font-semibold active:scale-[0.98]"
               title="Quick inspect container"
             >
               Preview

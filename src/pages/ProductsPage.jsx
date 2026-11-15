@@ -146,7 +146,7 @@ export default function ProductsPage() {
 
       {/* Main Filter & Search Control Bar */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8">
-        <div className="bg-white p-4 sm:p-5 rounded-2xl border border-brand-border shadow-subtle mb-8 space-y-4">
+        <div className="skeuo-card p-4 sm:p-5 rounded-2xl mb-8 space-y-4">
           
           {/* Top row: Search input & View toggles */}
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
@@ -159,7 +159,7 @@ export default function ProductsPage() {
                 placeholder="Search equipment by name, trade, or specs (e.g. motor, multimeter, vice)..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-10 pr-10 py-2.5 text-sm rounded-xl border border-brand-border focus:outline-none focus:border-brand-blue focus:ring-1 focus:ring-brand-blue"
+                className="w-full pl-10 pr-10 py-2.5 text-sm rounded-xl skeuo-input"
               />
               {searchQuery && (
                 <button
@@ -177,7 +177,7 @@ export default function ProductsPage() {
                 <select
                   value={sortBy}
                   onChange={(e) => setSortBy(e.target.value)}
-                  className="appearance-none pl-3 pr-8 py-2.5 text-xs font-semibold text-brand-navy bg-brand-bg rounded-xl border border-brand-border focus:outline-none focus:border-brand-blue"
+                  className="appearance-none pl-3 pr-8 py-2.5 text-xs font-semibold text-brand-navy rounded-xl skeuo-input bg-brand-bg cursor-pointer"
                 >
                   <option value="newest">Sort: Newest First</option>
                   <option value="name-asc">Sort: A to Z</option>
@@ -187,11 +187,11 @@ export default function ProductsPage() {
               </div>
 
               {/* View Toggle */}
-              <div className="flex items-center border border-brand-border rounded-xl p-1 bg-brand-bg">
+              <div className="flex items-center border border-brand-border rounded-xl p-1 bg-brand-bg shadow-[inset_0_1px_2px_rgba(20,43,69,0.06)]">
                 <button
                   type="button"
                   onClick={() => setViewMode('grid')}
-                  className={`p-1.5 rounded-lg transition-colors ${viewMode === 'grid' ? 'bg-white shadow-xs text-brand-blue' : 'text-slate-500 hover:text-brand-navy'}`}
+                  className={`p-1.5 rounded-lg transition-all active:scale-95 ${viewMode === 'grid' ? 'skeuo-card shadow-xs text-brand-blue font-bold' : 'text-slate-500 hover:text-brand-navy'}`}
                   title="Grid View"
                 >
                   <LayoutGrid className="w-4 h-4" />
@@ -199,7 +199,7 @@ export default function ProductsPage() {
                 <button
                   type="button"
                   onClick={() => setViewMode('list')}
-                  className={`p-1.5 rounded-lg transition-colors ${viewMode === 'list' ? 'bg-white shadow-xs text-brand-blue' : 'text-slate-500 hover:text-brand-navy'}`}
+                  className={`p-1.5 rounded-lg transition-all active:scale-95 ${viewMode === 'list' ? 'skeuo-card shadow-xs text-brand-blue font-bold' : 'text-slate-500 hover:text-brand-navy'}`}
                   title="List View"
                 >
                   <List className="w-4 h-4" />
@@ -220,10 +220,10 @@ export default function ProductsPage() {
                 setSelectedSubcategory('all');
                 setSearchParams({});
               }}
-              className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors ${
+              className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all active:scale-95 ${
                 selectedCategory === 'all'
-                  ? 'bg-brand-navy text-white'
-                  : 'bg-brand-bg text-brand-navy hover:bg-slate-200'
+                  ? 'skeuo-btn-navy'
+                  : 'skeuo-btn-light'
               }`}
             >
               All Categories ({products.filter(p => p.status === 'published' || !p.status).length})
@@ -242,10 +242,10 @@ export default function ProductsPage() {
                     setSelectedSubcategory('all');
                     setSearchParams({ category: cat.slug });
                   }}
-                  className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors ${
+                  className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all active:scale-95 ${
                     selectedCategory === cat.slug
-                      ? 'bg-brand-navy text-white'
-                      : 'bg-brand-bg text-brand-navy hover:bg-slate-200'
+                      ? 'skeuo-btn-navy'
+                      : 'skeuo-btn-light'
                   }`}
                 >
                   {cat.name} ({count})
@@ -271,10 +271,10 @@ export default function ProductsPage() {
               </span>
               <button
                 onClick={() => setSelectedSubcategory('all')}
-                className={`px-2.5 py-1 rounded-md text-[11px] font-medium transition-colors ${
+                className={`px-2.5 py-1 rounded-md text-[11px] font-medium transition-all active:scale-95 ${
                   selectedSubcategory === 'all'
-                    ? 'bg-brand-blue text-white'
-                    : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+                    ? 'skeuo-btn-blue'
+                    : 'skeuo-btn-light'
                 }`}
               >
                 All
@@ -283,10 +283,10 @@ export default function ProductsPage() {
                 <button
                   key={idx}
                   onClick={() => setSelectedSubcategory(sub)}
-                  className={`px-2.5 py-1 rounded-md text-[11px] font-medium transition-colors ${
+                  className={`px-2.5 py-1 rounded-md text-[11px] font-medium transition-all active:scale-95 ${
                     selectedSubcategory === sub
-                      ? 'bg-brand-blue text-white'
-                      : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+                      ? 'skeuo-btn-blue'
+                      : 'skeuo-btn-light'
                   }`}
                 >
                   {sub}
@@ -300,13 +300,13 @@ export default function ProductsPage() {
         {loading ? (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {[1, 2, 3, 4, 5, 6].map((i) => (
-              <div key={i} className="bg-white rounded-2xl h-96 border border-brand-border animate-pulse" />
+              <div key={i} className="skeuo-card h-96 animate-pulse" />
             ))}
           </div>
         ) : filteredProducts.length === 0 ? (
-          <div className="bg-white rounded-3xl border border-brand-border p-12 text-center max-w-lg mx-auto space-y-4">
-            <div className="w-16 h-16 rounded-full bg-slate-100 text-slate-400 flex items-center justify-center mx-auto">
-              <PackageX className="w-8 h-8" />
+          <div className="skeuo-card rounded-3xl p-12 text-center max-w-lg mx-auto space-y-4">
+            <div className="w-16 h-16 rounded-full skeuo-icon-well flex items-center justify-center mx-auto">
+              <PackageX className="w-8 h-8 text-slate-400" />
             </div>
             <h3 className="text-xl font-bold text-brand-navy">No Matching Equipment Found</h3>
             <p className="text-sm text-brand-muted">
@@ -315,7 +315,7 @@ export default function ProductsPage() {
             <div className="pt-2">
               <button
                 onClick={handleClearFilters}
-                className="px-5 py-2.5 rounded-xl bg-brand-navy text-white text-xs font-semibold hover:bg-brand-blue transition-colors"
+                className="px-5 py-2.5 rounded-xl skeuo-btn-navy text-xs font-semibold"
               >
                 Reset All Filters
               </button>
@@ -337,9 +337,9 @@ export default function ProductsPage() {
             {displayedProducts.map((product) => (
               <div
                 key={product.id}
-                className="bg-white rounded-2xl border border-brand-border p-5 shadow-subtle hover:shadow-card flex flex-col md:flex-row items-center gap-6 transition-all"
+                className="skeuo-card-interactive p-5 rounded-2xl flex flex-col md:flex-row items-center gap-6"
               >
-                <div className="w-full md:w-56 h-48 bg-slate-100 rounded-xl overflow-hidden flex-shrink-0">
+                <div className="w-full md:w-56 h-48 bg-slate-100 rounded-xl overflow-hidden flex-shrink-0 shadow-[inset_0_2px_4px_rgba(20,43,69,0.06)]">
                   <img
                     src={product.main_image || DEFAULT_PRODUCT_IMAGE}
                     alt={product.name}
@@ -349,7 +349,7 @@ export default function ProductsPage() {
                 </div>
                 <div className="flex-1 space-y-2">
                   <div className="flex items-center gap-2">
-                    <span className="text-xs font-bold text-brand-blue uppercase tracking-wider">
+                    <span className="skeuo-badge text-xs font-bold text-brand-blue uppercase tracking-wider px-2.5 py-0.5 rounded-full inline-block">
                       {product.category_name || product.category?.name}
                     </span>
                     {product.subcategory && (
@@ -366,13 +366,13 @@ export default function ProductsPage() {
                 <div className="flex flex-row md:flex-col gap-3 w-full md:w-44 flex-shrink-0">
                   <Link
                     to={`/products/${product.slug}`}
-                    className="flex-1 py-2.5 px-4 rounded-xl bg-brand-bg text-brand-navy hover:bg-slate-200 text-xs font-semibold text-center border border-brand-border"
+                    className="flex-1 py-2.5 px-4 rounded-xl skeuo-btn-light text-xs font-semibold text-center"
                   >
                     View Details
                   </Link>
                   <button
                     onClick={() => handleEnquire(product)}
-                    className="flex-1 py-2.5 px-4 rounded-xl bg-brand-navy text-white hover:bg-brand-blue text-xs font-semibold text-center shadow-subtle flex items-center justify-center gap-1.5"
+                    className="flex-1 py-2.5 px-4 rounded-xl skeuo-btn-navy text-xs font-semibold text-center flex items-center justify-center gap-1.5"
                   >
                     <MessageSquare className="w-3.5 h-3.5" />
                     <span>Enquire</span>
@@ -388,7 +388,7 @@ export default function ProductsPage() {
           <div className="text-center mt-12">
             <button
               onClick={() => setItemsToShow(prev => prev + 6)}
-              className="px-8 py-3.5 rounded-xl bg-white border border-brand-border text-brand-navy font-semibold text-sm hover:border-brand-blue hover:text-brand-blue shadow-subtle transition-all"
+              className="px-8 py-3.5 rounded-xl skeuo-btn-light font-semibold text-sm transition-all"
             >
               Load More Equipment ({filteredProducts.length - itemsToShow} remaining)
             </button>

@@ -15,7 +15,7 @@ export default function CertificationsPreview() {
   return (
     <section className="py-20 bg-white border-b border-brand-border">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
+
         {/* Section Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
           <div>
@@ -33,7 +33,7 @@ export default function CertificationsPreview() {
 
           <Link
             to="/certifications"
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-brand-bg border border-brand-border text-brand-navy text-sm font-semibold hover:border-brand-blue hover:text-brand-blue transition-all"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl skeuo-btn-light text-sm font-semibold active:scale-[0.98]"
           >
             <span>View All Certifications</span>
             <ArrowRight className="w-4 h-4" />

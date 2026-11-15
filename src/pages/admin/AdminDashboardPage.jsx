@@ -57,7 +57,7 @@ export default function AdminDashboardPage() {
       )}
 
       {/* Quick Action Ribbon */}
-      <div className="flex flex-wrap items-center justify-between gap-4 bg-white p-5 rounded-2xl border border-brand-border shadow-subtle">
+      <div className="flex flex-wrap items-center justify-between gap-4 bg-white p-5 rounded-2xl border border-brand-border skeuo-card">
         <div>
           <h3 className="text-base font-bold text-brand-navy">Management Quick Actions</h3>
           <p className="text-xs text-brand-muted">Rapidly update catalogue or company credentials in seconds.</p>
@@ -65,14 +65,14 @@ export default function AdminDashboardPage() {
         <div className="flex items-center gap-3">
           <Link
             to="/admin/products/add"
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-brand-navy text-white text-xs font-semibold hover:bg-brand-blue shadow-subtle transition-colors"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl skeuo-btn-navy text-xs font-semibold active:scale-[0.98]"
           >
             <Plus className="w-3.5 h-3.5" />
             <span>Add New Product</span>
           </Link>
           <Link
             to="/admin/certifications"
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-brand-bg text-brand-navy border border-brand-border text-xs font-semibold hover:bg-slate-200 transition-colors"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl skeuo-btn-light text-xs font-semibold active:scale-[0.98]"
           >
             <Award className="w-3.5 h-3.5" />
             <span>Upload Certificate</span>
@@ -84,10 +84,10 @@ export default function AdminDashboardPage() {
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-5">
         
         {/* Total Products */}
-        <div className="bg-white p-5 rounded-2xl border border-brand-border shadow-subtle">
+        <div className="bg-white p-5 rounded-2xl border border-brand-border skeuo-card hover:-translate-y-0.5 transition-transform">
           <div className="flex items-center justify-between">
             <span className="text-xs font-bold text-brand-muted uppercase tracking-wider">Total Products</span>
-            <div className="w-9 h-9 rounded-xl bg-blue-50 text-brand-blue flex items-center justify-center">
+            <div className="w-9 h-9 rounded-xl bg-blue-50 text-brand-blue flex items-center justify-center skeuo-icon-well">
               <Package className="w-4 h-4" />
             </div>
           </div>
@@ -102,10 +102,10 @@ export default function AdminDashboardPage() {
         </div>
 
         {/* Categories */}
-        <div className="bg-white p-5 rounded-2xl border border-brand-border shadow-subtle">
+        <div className="bg-white p-5 rounded-2xl border border-brand-border skeuo-card hover:-translate-y-0.5 transition-transform">
           <div className="flex items-center justify-between">
             <span className="text-xs font-bold text-brand-muted uppercase tracking-wider">Categories</span>
-            <div className="w-9 h-9 rounded-xl bg-blue-50 text-brand-blue flex items-center justify-center">
+            <div className="w-9 h-9 rounded-xl bg-blue-50 text-brand-blue flex items-center justify-center skeuo-icon-well">
               <FolderTree className="w-4 h-4" />
             </div>
           </div>
@@ -118,10 +118,10 @@ export default function AdminDashboardPage() {
         </div>
 
         {/* Certifications */}
-        <div className="bg-white p-5 rounded-2xl border border-brand-border shadow-subtle">
+        <div className="bg-white p-5 rounded-2xl border border-brand-border skeuo-card hover:-translate-y-0.5 transition-transform">
           <div className="flex items-center justify-between">
             <span className="text-xs font-bold text-brand-muted uppercase tracking-wider">Certificates</span>
-            <div className="w-9 h-9 rounded-xl bg-blue-50 text-brand-blue flex items-center justify-center">
+            <div className="w-9 h-9 rounded-xl bg-blue-50 text-brand-blue flex items-center justify-center skeuo-icon-well">
               <Award className="w-4 h-4" />
             </div>
           </div>
@@ -134,10 +134,10 @@ export default function AdminDashboardPage() {
         </div>
 
         {/* Enquiries */}
-        <div className="bg-white p-5 rounded-2xl border border-brand-border shadow-subtle">
+        <div className="bg-white p-5 rounded-2xl border border-brand-border skeuo-card hover:-translate-y-0.5 transition-transform">
           <div className="flex items-center justify-between">
             <span className="text-xs font-bold text-brand-muted uppercase tracking-wider">Enquiries</span>
-            <div className="w-9 h-9 rounded-xl bg-blue-50 text-brand-blue flex items-center justify-center">
+            <div className="w-9 h-9 rounded-xl bg-blue-50 text-brand-blue flex items-center justify-center skeuo-icon-well">
               <Mail className="w-4 h-4" />
             </div>
           </div>
@@ -146,7 +146,7 @@ export default function AdminDashboardPage() {
           </div>
           <div className="flex items-center gap-2 mt-2 text-xs">
             {newEnquiries > 0 ? (
-              <span className="font-bold text-rose-600 bg-rose-50 px-2 py-0.5 rounded-full">
+              <span className="font-bold text-rose-600 bg-rose-50 border border-rose-200 px-2 py-0.5 rounded-full skeuo-badge">
                 {newEnquiries} New Quotations
               </span>
             ) : (
@@ -161,8 +161,8 @@ export default function AdminDashboardPage() {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
         
         {/* Recent Products (8 cols) */}
-        <div className="lg:col-span-7 bg-white rounded-2xl border border-brand-border shadow-subtle overflow-hidden">
-          <div className="p-5 border-b border-brand-border flex items-center justify-between">
+        <div className="lg:col-span-7 bg-white rounded-2xl border border-brand-border skeuo-card overflow-hidden">
+          <div className="p-5 border-b border-brand-border bg-gradient-to-b from-white to-brand-bg/40 flex items-center justify-between">
             <div>
               <h4 className="text-base font-bold text-brand-navy">Recent Products</h4>
               <p className="text-xs text-brand-muted">Latest equipment items added to the catalogue</p>
@@ -183,7 +183,7 @@ export default function AdminDashboardPage() {
                   <img
                     src={p.main_image || DEFAULT_PRODUCT_IMAGE}
                     alt={p.name}
-                    className="w-10 h-10 rounded-lg object-cover bg-slate-100 flex-shrink-0 border border-brand-border"
+                    className="w-10 h-10 rounded-lg object-cover bg-slate-100 flex-shrink-0 border border-brand-border shadow-xs"
                     onError={(e) => handleImageError(e, DEFAULT_PRODUCT_IMAGE)}
                   />
                   <div className="min-w-0">
@@ -197,14 +197,14 @@ export default function AdminDashboardPage() {
                 </div>
 
                 <div className="flex items-center gap-2 flex-shrink-0">
-                  <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${
-                    p.status === 'draft' ? 'bg-amber-100 text-amber-800' : 'bg-emerald-100 text-emerald-800'
+                  <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold border skeuo-badge ${
+                    p.status === 'draft' ? 'bg-amber-50 text-amber-800 border-amber-200' : 'bg-emerald-50 text-emerald-800 border-emerald-200'
                   }`}>
                     {p.status || 'published'}
                   </span>
                   <Link
                     to={`/admin/products/edit/${p.id}`}
-                    className="px-2.5 py-1 rounded-lg text-xs font-semibold bg-brand-bg text-brand-navy hover:bg-slate-200"
+                    className="px-3 py-1 rounded-lg text-xs font-semibold skeuo-btn-light active:scale-95"
                   >
                     Edit
                   </Link>
@@ -215,8 +215,8 @@ export default function AdminDashboardPage() {
         </div>
 
         {/* Recent Enquiries (5 cols) */}
-        <div className="lg:col-span-5 bg-white rounded-2xl border border-brand-border shadow-subtle overflow-hidden">
-          <div className="p-5 border-b border-brand-border flex items-center justify-between">
+        <div className="lg:col-span-5 bg-white rounded-2xl border border-brand-border skeuo-card overflow-hidden">
+          <div className="p-5 border-b border-brand-border bg-gradient-to-b from-white to-brand-bg/40 flex items-center justify-between">
             <div>
               <h4 className="text-base font-bold text-brand-navy">Recent Enquiries</h4>
               <p className="text-xs text-brand-muted">Latest quotation &amp; tender requests</p>
@@ -242,12 +242,12 @@ export default function AdminDashboardPage() {
                     <span className="text-xs font-bold text-brand-navy truncate">
                       {enq.name}
                     </span>
-                    <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${
+                    <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold border skeuo-badge ${
                       enq.status === 'New' 
-                        ? 'bg-rose-100 text-rose-700' 
+                        ? 'bg-rose-50 text-rose-700 border-rose-200' 
                         : enq.status === 'Contacted' 
-                          ? 'bg-blue-100 text-blue-700' 
-                          : 'bg-emerald-100 text-emerald-700'
+                          ? 'bg-blue-50 text-blue-700 border-blue-200' 
+                          : 'bg-emerald-50 text-emerald-700 border-emerald-200'
                     }`}>
                       {enq.status}
                     </span>

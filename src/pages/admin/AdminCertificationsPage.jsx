@@ -205,7 +205,7 @@ export default function AdminCertificationsPage() {
 
         <button
           onClick={openAddModal}
-          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-brand-navy text-white text-xs font-semibold hover:bg-brand-blue shadow-subtle transition-colors self-start sm:self-auto"
+          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl skeuo-btn-navy text-xs font-semibold self-start sm:self-auto active:scale-[0.98]"
         >
           <Plus className="w-4 h-4" />
           <span>Upload Certificate</span>
@@ -220,7 +220,7 @@ export default function AdminCertificationsPage() {
           return (
             <div
               key={cert.id}
-              className="bg-white rounded-3xl border border-brand-border overflow-hidden shadow-subtle hover:shadow-card transition-all flex flex-col justify-between"
+              className="bg-white rounded-3xl border border-brand-border overflow-hidden skeuo-card hover:-translate-y-0.5 transition-transform flex flex-col justify-between"
             >
               <div>
                 {/* Clickable Folder Cover opening directly in new tab */}
@@ -231,12 +231,12 @@ export default function AdminCertificationsPage() {
                   className="block relative h-52 p-3.5 border-b border-brand-border bg-slate-50/70 group"
                   title="Open official PDF in new tab"
                 >
-                  <div className={`w-full h-full rounded-2xl border-2 border-slate-200/90 shadow-2xs p-3.5 flex flex-col justify-between relative overflow-hidden ${theme.folderBg}`}>
+                  <div className={`w-full h-full rounded-2xl border border-slate-200/90 shadow-[inset_0_1px_0_rgba(255,255,255,0.95),0_2px_4px_rgba(20,43,69,0.06)] p-3.5 flex flex-col justify-between relative overflow-hidden ${theme.folderBg}`}>
                     <div className="flex items-center justify-between">
-                      <span className={`px-2 py-0.5 rounded text-[10px] font-black uppercase tracking-wider border ${theme.badgeBg}`}>
+                      <span className={`px-2.5 py-1 rounded-lg text-[10px] font-black uppercase tracking-wider border skeuo-badge ${theme.badgeBg}`}>
                         {theme.tag}
                       </span>
-                      <span className="text-[10px] font-mono text-slate-500 bg-white/80 px-2 py-0.5 rounded border border-slate-200 flex items-center gap-1">
+                      <span className="text-[10px] font-mono text-slate-500 bg-white/90 px-2 py-0.5 rounded border border-slate-200 skeuo-badge flex items-center gap-1">
                         <ExternalLink className="w-2.5 h-2.5 text-brand-blue" />
                         <span>PDF</span>
                       </span>
@@ -264,7 +264,7 @@ export default function AdminCertificationsPage() {
 
                   {/* Hover Overlay */}
                   <div className="absolute inset-0 bg-brand-navy/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center p-3 backdrop-blur-[1px]">
-                    <span className="bg-white text-brand-navy text-xs font-bold px-3.5 py-2 rounded-xl flex items-center gap-1.5 shadow-md">
+                    <span className="bg-white text-brand-navy text-xs font-bold px-3.5 py-2 rounded-xl flex items-center gap-1.5 skeuo-btn-light">
                       <ExternalLink className="w-3.5 h-3.5 text-brand-blue" />
                       <span>Open {theme.acronym} in New Tab</span>
                     </span>
@@ -277,10 +277,10 @@ export default function AdminCertificationsPage() {
                       e.stopPropagation();
                       handleTogglePublish(cert);
                     }}
-                    className={`absolute top-5 right-5 px-2.5 py-0.5 rounded-full text-[10px] font-bold shadow-xs flex items-center gap-1 z-10 ${
+                    className={`absolute top-5 right-5 px-2.5 py-0.5 rounded-full text-[10px] font-bold border skeuo-badge active:scale-95 flex items-center gap-1 z-10 ${
                       cert.is_published !== false
-                        ? 'bg-emerald-100 text-emerald-800'
-                        : 'bg-slate-200 text-slate-700'
+                        ? 'bg-emerald-50 text-emerald-800 border-emerald-200'
+                        : 'bg-slate-100 text-slate-700 border-slate-200'
                     }`}
                   >
                     {cert.is_published !== false ? <Eye className="w-3 h-3" /> : <EyeOff className="w-3 h-3" />}
@@ -330,14 +330,14 @@ export default function AdminCertificationsPage() {
                 <div className="flex items-center gap-1">
                   <button
                     onClick={() => openEditModal(cert)}
-                    className="p-1.5 rounded-lg text-slate-500 hover:text-brand-navy hover:bg-slate-200"
+                    className="p-1.5 rounded-lg text-slate-600 hover:text-brand-navy skeuo-btn-light active:scale-95"
                     title="Edit Certificate"
                   >
                     <Edit className="w-4 h-4" />
                   </button>
                   <button
                     onClick={() => handleDelete(cert.id)}
-                    className="p-1.5 rounded-lg text-slate-500 hover:text-rose-600 hover:bg-rose-50"
+                    className="p-1.5 rounded-lg text-rose-500 hover:text-rose-700 skeuo-btn-light active:scale-95"
                     title="Delete Certificate"
                   >
                     <Trash2 className="w-4 h-4" />
@@ -352,14 +352,14 @@ export default function AdminCertificationsPage() {
       {/* Add / Edit Modal */}
       {isModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs animate-in fade-in duration-200">
-          <div className="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl border border-brand-border space-y-4 max-h-[90vh] overflow-y-auto">
+          <div className="bg-white rounded-3xl max-w-lg w-full p-6 skeuo-modal space-y-4 max-h-[90vh] overflow-y-auto">
             <div className="flex items-center justify-between border-b border-brand-border pb-3">
               <h3 className="text-base font-bold text-brand-navy">
                 {editingCert ? 'Edit Certificate' : 'Upload New Certification'}
               </h3>
               <button
                 onClick={() => setIsModalOpen(false)}
-                className="p-1 rounded-lg text-slate-400 hover:text-slate-600"
+                className="p-1.5 rounded-xl text-slate-400 hover:text-slate-600 skeuo-btn-light active:scale-95"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -376,7 +376,7 @@ export default function AdminCertificationsPage() {
                   placeholder="e.g. ISO 9001:2015 Quality Management System"
                   value={formData.title}
                   onChange={(e) => setFormData({ ...formData, title: e.target.value })}
-                  className="w-full px-3.5 py-2 text-xs rounded-xl border border-brand-border focus:outline-none focus:border-brand-blue"
+                  className="w-full px-3.5 py-2 text-xs rounded-xl skeuo-input"
                 />
               </div>
 
@@ -390,7 +390,7 @@ export default function AdminCertificationsPage() {
                   placeholder="e.g. Ministry of MSME / GeM SPV"
                   value={formData.issuing_organization}
                   onChange={(e) => setFormData({ ...formData, issuing_organization: e.target.value })}
-                  className="w-full px-3.5 py-2 text-xs rounded-xl border border-brand-border focus:outline-none focus:border-brand-blue"
+                  className="w-full px-3.5 py-2 text-xs rounded-xl skeuo-input"
                 />
               </div>
 
@@ -403,7 +403,7 @@ export default function AdminCertificationsPage() {
                   placeholder="e.g. UDYAM-UP-00-0019284"
                   value={formData.certificate_number}
                   onChange={(e) => setFormData({ ...formData, certificate_number: e.target.value })}
-                  className="w-full px-3.5 py-2 text-xs font-mono rounded-xl border border-brand-border focus:outline-none focus:border-brand-blue"
+                  className="w-full px-3.5 py-2 text-xs font-mono rounded-xl skeuo-input"
                 />
               </div>
 
@@ -416,7 +416,7 @@ export default function AdminCertificationsPage() {
                     type="date"
                     value={formData.issue_date}
                     onChange={(e) => setFormData({ ...formData, issue_date: e.target.value })}
-                    className="w-full px-3 py-2 text-xs rounded-xl border border-brand-border focus:outline-none focus:border-brand-blue"
+                    className="w-full px-3 py-2 text-xs rounded-xl skeuo-input"
                   />
                 </div>
                 <div>
@@ -427,7 +427,7 @@ export default function AdminCertificationsPage() {
                     type="date"
                     value={formData.expiry_date}
                     onChange={(e) => setFormData({ ...formData, expiry_date: e.target.value })}
-                    className="w-full px-3 py-2 text-xs rounded-xl border border-brand-border focus:outline-none focus:border-brand-blue"
+                    className="w-full px-3 py-2 text-xs rounded-xl skeuo-input"
                   />
                 </div>
               </div>
@@ -447,7 +447,7 @@ export default function AdminCertificationsPage() {
                   />
                   <label
                     htmlFor="cert-file"
-                    className="px-3 py-2 rounded-xl border border-brand-border bg-brand-bg text-brand-navy hover:bg-slate-200 text-xs font-semibold cursor-pointer flex items-center gap-1.5"
+                    className="px-3.5 py-2 rounded-xl skeuo-btn-light text-xs font-semibold cursor-pointer flex items-center gap-1.5 active:scale-95"
                   >
                     <Upload className="w-3.5 h-3.5" />
                     <span>Choose File</span>
@@ -467,7 +467,7 @@ export default function AdminCertificationsPage() {
                   placeholder="https://..."
                   value={formData.image_url}
                   onChange={(e) => setFormData({ ...formData, image_url: e.target.value })}
-                  className="w-full px-3.5 py-2 text-xs rounded-xl border border-brand-border focus:outline-none focus:border-brand-blue"
+                  className="w-full px-3.5 py-2 text-xs rounded-xl skeuo-input"
                 />
               </div>
 
@@ -488,14 +488,14 @@ export default function AdminCertificationsPage() {
                 <button
                   type="button"
                   onClick={() => setIsModalOpen(false)}
-                  className="px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-100"
+                  className="px-4 py-2 rounded-xl text-xs font-semibold skeuo-btn-light active:scale-95"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={loading}
-                  className="px-5 py-2 rounded-xl text-xs font-semibold bg-brand-navy text-white hover:bg-brand-blue shadow-subtle disabled:opacity-50"
+                  className="px-5 py-2 rounded-xl text-xs font-semibold skeuo-btn-navy disabled:opacity-50 active:scale-[0.98]"
                 >
                   {loading ? 'Saving...' : editingCert ? 'Update Certificate' : 'Publish Certificate'}
                 </button>

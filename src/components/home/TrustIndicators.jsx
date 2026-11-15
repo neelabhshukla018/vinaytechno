@@ -53,9 +53,9 @@ export default function TrustIndicators() {
             return (
               <div
                 key={index}
-                className="flex items-start gap-4 p-5 rounded-xl border border-brand-border bg-brand-bg/50 hover:bg-white hover:shadow-card hover:border-brand-blue/30 transition-all duration-300 group"
+                className="flex items-start gap-4 p-5 rounded-2xl border border-brand-border bg-white shadow-skeuo-card hover:shadow-skeuo-card-hover hover:-translate-y-1 hover:border-brand-blue/30 transition-all duration-300 group"
               >
-                <div className="w-12 h-12 rounded-xl bg-blue-50 text-brand-blue flex items-center justify-center flex-shrink-0 group-hover:bg-brand-navy group-hover:text-white transition-colors duration-300">
+                <div className="w-12 h-12 rounded-xl bg-blue-50 text-brand-blue flex items-center justify-center flex-shrink-0 group-hover:bg-brand-navy group-hover:text-white transition-colors duration-300 skeuo-icon-well">
                   <Icon className="w-6 h-6" />
                 </div>
                 <div>

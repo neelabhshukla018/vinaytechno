@@ -66,13 +66,13 @@ export default function EnquiryModal({ product, isOpen, onClose }) {
       onClick={onClose}
     >
       <div
-        className="relative max-w-xl w-full bg-white rounded-2xl shadow-2xl overflow-hidden border border-brand-border max-h-[95vh] flex flex-col"
+        className="relative max-w-xl w-full bg-white rounded-3xl skeuo-modal overflow-hidden max-h-[95vh] flex flex-col"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
-        <div className="flex items-center justify-between p-5 border-b border-brand-border bg-brand-bg">
+        <div className="flex items-center justify-between p-5 border-b border-brand-border bg-gradient-to-b from-white to-brand-bg/50">
           <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-xl bg-blue-50 text-brand-blue flex items-center justify-center">
+            <div className="w-10 h-10 rounded-xl bg-blue-50 text-brand-blue flex items-center justify-center skeuo-icon-well">
               <Package className="w-5 h-5" />
             </div>
             <div>
@@ -87,7 +87,7 @@ export default function EnquiryModal({ product, isOpen, onClose }) {
 
           <button
             onClick={onClose}
-            className="p-2 rounded-xl text-slate-500 hover:text-brand-navy hover:bg-slate-200 transition-colors"
+            className="p-2 rounded-xl text-slate-500 hover:text-brand-navy skeuo-btn-light active:scale-95 transition-colors"
           >
             <X className="w-5 h-5" />
           </button>
@@ -97,7 +97,7 @@ export default function EnquiryModal({ product, isOpen, onClose }) {
         <div className="p-6 overflow-y-auto">
           {success ? (
             <div className="text-center py-8 space-y-4">
-              <div className="w-16 h-16 bg-emerald-50 text-emerald-600 rounded-full flex items-center justify-center mx-auto">
+              <div className="w-16 h-16 bg-emerald-50 text-emerald-600 rounded-full flex items-center justify-center mx-auto skeuo-icon-well">
                 <CheckCircle2 className="w-10 h-10" />
               </div>
               <h4 className="text-xl font-bold text-brand-navy">Quotation Request Received!</h4>
@@ -107,7 +107,7 @@ export default function EnquiryModal({ product, isOpen, onClose }) {
               <div className="pt-4">
                 <button
                   onClick={handleReset}
-                  className="px-6 py-2.5 bg-brand-navy text-white rounded-xl text-sm font-semibold hover:bg-brand-navyLight transition-colors"
+                  className="px-6 py-2.5 skeuo-btn-navy rounded-xl text-sm font-semibold active:scale-[0.98]"
                 >
                   Done
                 </button>
@@ -116,11 +116,11 @@ export default function EnquiryModal({ product, isOpen, onClose }) {
           ) : (
             <form onSubmit={handleSubmit} className="space-y-4">
               {product && (
-                <div className="p-3 bg-brand-bg rounded-xl border border-brand-border flex items-center gap-3">
+                <div className="p-3 bg-brand-bg rounded-xl border border-brand-border skeuo-well flex items-center gap-3">
                   <img
                     src={product.main_image || DEFAULT_PRODUCT_IMAGE}
                     alt={product.name}
-                    className="w-12 h-12 object-cover rounded-lg border border-brand-border"
+                    className="w-12 h-12 object-cover rounded-lg border border-brand-border shadow-xs"
                     onError={(e) => handleImageError(e, DEFAULT_PRODUCT_IMAGE)}
                   />
                   <div>
@@ -136,14 +136,14 @@ export default function EnquiryModal({ product, isOpen, onClose }) {
                     Your Name *
                   </label>
                   <div className="relative">
-                    <User className="w-4 h-4 text-slate-400 absolute left-3 top-3" />
+                    <User className="w-4 h-4 text-slate-400 absolute left-3 top-3 pointer-events-none" />
                     <input
                       type="text"
                       required
                       placeholder="e.g. Prof. Rajesh Sharma"
                       value={formData.name}
                       onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                      className="w-full pl-9 pr-3 py-2 text-sm rounded-xl border border-brand-border focus:outline-none focus:border-brand-blue focus:ring-1 focus:ring-brand-blue"
+                      className="w-full pl-9 pr-3 py-2 text-sm rounded-xl skeuo-input"
                     />
                   </div>
                 </div>
@@ -153,14 +153,14 @@ export default function EnquiryModal({ product, isOpen, onClose }) {
                     Email Address *
                   </label>
                   <div className="relative">
-                    <Mail className="w-4 h-4 text-slate-400 absolute left-3 top-3" />
+                    <Mail className="w-4 h-4 text-slate-400 absolute left-3 top-3 pointer-events-none" />
                     <input
                       type="email"
                       required
                       placeholder="e.g. purchase@institution.edu"
                       value={formData.email}
                       onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                      className="w-full pl-9 pr-3 py-2 text-sm rounded-xl border border-brand-border focus:outline-none focus:border-brand-blue focus:ring-1 focus:ring-brand-blue"
+                      className="w-full pl-9 pr-3 py-2 text-sm rounded-xl skeuo-input"
                     />
                   </div>
                 </div>
@@ -172,13 +172,13 @@ export default function EnquiryModal({ product, isOpen, onClose }) {
                     Phone / WhatsApp
                   </label>
                   <div className="relative">
-                    <Phone className="w-4 h-4 text-slate-400 absolute left-3 top-3" />
+                    <Phone className="w-4 h-4 text-slate-400 absolute left-3 top-3 pointer-events-none" />
                     <input
                       type="tel"
                       placeholder="e.g. +91 87074 86915"
                       value={formData.phone}
                       onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                      className="w-full pl-9 pr-3 py-2 text-sm rounded-xl border border-brand-border focus:outline-none focus:border-brand-blue focus:ring-1 focus:ring-brand-blue"
+                      className="w-full pl-9 pr-3 py-2 text-sm rounded-xl skeuo-input"
                     />
                   </div>
                 </div>
@@ -188,13 +188,13 @@ export default function EnquiryModal({ product, isOpen, onClose }) {
                     College / Organization
                   </label>
                   <div className="relative">
-                    <Building className="w-4 h-4 text-slate-400 absolute left-3 top-3" />
+                    <Building className="w-4 h-4 text-slate-400 absolute left-3 top-3 pointer-events-none" />
                     <input
                       type="text"
                       placeholder="e.g. Govt. ITI / Polytechnic"
                       value={formData.organization}
                       onChange={(e) => setFormData({ ...formData, organization: e.target.value })}
-                      className="w-full pl-9 pr-3 py-2 text-sm rounded-xl border border-brand-border focus:outline-none focus:border-brand-blue focus:ring-1 focus:ring-brand-blue"
+                      className="w-full pl-9 pr-3 py-2 text-sm rounded-xl skeuo-input"
                     />
                   </div>
                 </div>
@@ -208,7 +208,7 @@ export default function EnquiryModal({ product, isOpen, onClose }) {
                   type="text"
                   value={formData.subject}
                   onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
-                  className="w-full px-3 py-2 text-sm rounded-xl border border-brand-border focus:outline-none focus:border-brand-blue focus:ring-1 focus:ring-brand-blue"
+                  className="w-full px-3 py-2 text-sm rounded-xl skeuo-input"
                 />
               </div>
 
@@ -222,7 +222,7 @@ export default function EnquiryModal({ product, isOpen, onClose }) {
                   placeholder="Specify required quantity, delivery location, or specific test bench ratings..."
                   value={formData.message}
                   onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                  className="w-full p-3 text-sm rounded-xl border border-brand-border focus:outline-none focus:border-brand-blue focus:ring-1 focus:ring-brand-blue"
+                  className="w-full p-3 text-sm rounded-xl skeuo-input"
                 />
               </div>
 
@@ -230,7 +230,7 @@ export default function EnquiryModal({ product, isOpen, onClose }) {
                 <button
                   type="submit"
                   disabled={loading}
-                  className="w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-brand-navy text-white text-sm font-semibold hover:bg-brand-blue transition-all disabled:opacity-70 shadow-card"
+                  className="w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl skeuo-btn-navy text-sm font-semibold disabled:opacity-70 active:scale-[0.98]"
                 >
                   {loading ? (
                     <span>Submitting quotation request...</span>

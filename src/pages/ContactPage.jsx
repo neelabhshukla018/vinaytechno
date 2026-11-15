@@ -128,7 +128,7 @@ export default function ContactPage() {
           
           {/* Left Column: Contact Cards & Info */}
           <div className="lg:col-span-5 space-y-6">
-            <div className="bg-white rounded-3xl border border-brand-border p-6 sm:p-8 shadow-card space-y-6">
+            <div className="skeuo-card p-6 sm:p-8 space-y-6">
               <h3 className="text-xl font-bold text-brand-navy">
                 Corporate Office &amp; Operations
               </h3>
@@ -136,7 +136,7 @@ export default function ContactPage() {
               <div className="space-y-4 text-sm text-slate-700">
                 {/* Address */}
                 <div className="flex items-start gap-3.5 group">
-                  <div className="w-10 h-10 rounded-xl bg-blue-50 text-brand-blue flex items-center justify-center flex-shrink-0 mt-0.5 group-hover:bg-brand-navy group-hover:text-white transition-colors">
+                  <div className="w-10 h-10 rounded-xl skeuo-icon-well flex items-center justify-center flex-shrink-0 mt-0.5 group-hover:bg-brand-navy group-hover:text-white transition-all">
                     <MapPin className="w-5 h-5" />
                   </div>
                   <div>
@@ -155,7 +155,7 @@ export default function ContactPage() {
 
                 {/* Phone */}
                 <div className="flex items-start gap-3.5">
-                  <div className="w-10 h-10 rounded-xl bg-blue-50 text-brand-blue flex items-center justify-center flex-shrink-0 mt-0.5">
+                  <div className="w-10 h-10 rounded-xl skeuo-icon-well flex items-center justify-center flex-shrink-0 mt-0.5">
                     <Phone className="w-5 h-5" />
                   </div>
                   <div>
@@ -172,7 +172,7 @@ export default function ContactPage() {
 
                 {/* Email */}
                 <div className="flex items-start gap-3.5">
-                  <div className="w-10 h-10 rounded-xl bg-blue-50 text-brand-blue flex items-center justify-center flex-shrink-0 mt-0.5">
+                  <div className="w-10 h-10 rounded-xl skeuo-icon-well flex items-center justify-center flex-shrink-0 mt-0.5">
                     <Mail className="w-5 h-5" />
                   </div>
                   <div>
@@ -194,7 +194,7 @@ export default function ContactPage() {
                   href={`https://wa.me/918707486915?text=${encodeURIComponent("Hello SS Technology, I would like to inquire about laboratory equipment.")}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-emerald-600 text-white font-semibold text-sm hover:bg-emerald-700 shadow-subtle transition-all"
+                  className="w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-emerald-600 text-white font-semibold text-sm hover:bg-emerald-700 shadow-md shadow-emerald-700/20 border-t border-white/20 active:translate-y-[1px] active:scale-[0.98] transition-all"
                 >
                   <MessageSquare className="w-4 h-4" />
                   <span>Chat on WhatsApp (+91-8707486915)</span>
@@ -203,8 +203,8 @@ export default function ContactPage() {
             </div>
 
             {/* Facility & Operations Center Visual */}
-            <div className="bg-white rounded-3xl border border-brand-border overflow-hidden shadow-subtle p-3">
-              <div className="w-full h-44 rounded-2xl overflow-hidden bg-slate-900 relative group">
+            <div className="skeuo-card overflow-hidden p-3">
+              <div className="w-full h-44 rounded-2xl overflow-hidden bg-slate-900 relative group shadow-skeuo-well">
                 <img
                   src="https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=800&q=80"
                   alt="SS Technology Equipment & Supply Facility"
@@ -225,8 +225,8 @@ export default function ContactPage() {
             </div>
 
             {/* Google Map Box */}
-            <div className="bg-white rounded-3xl border border-brand-border overflow-hidden shadow-subtle p-3">
-              <div className="w-full h-56 rounded-2xl overflow-hidden bg-slate-100 relative">
+            <div className="skeuo-card overflow-hidden p-3">
+              <div className="w-full h-56 rounded-2xl overflow-hidden bg-slate-100 relative shadow-skeuo-well">
                 <iframe
                   title="SS Technology Sultanpur Location"
                   src="https://maps.google.com/maps?q=RajaRam%20Market%20Payagipur%20Prayagraj%20Road%20Sultanpur%20Uttar%20Pradesh%20228001&t=&z=15&ie=UTF8&iwloc=&output=embed"
@@ -251,7 +251,7 @@ export default function ContactPage() {
 
           {/* Right Column: Contact & Quotation Form */}
           <div className="lg:col-span-7">
-            <div className="bg-white rounded-3xl border border-brand-border p-8 sm:p-10 shadow-card">
+            <div className="skeuo-card p-8 sm:p-10">
               
               <div className="mb-6">
                 <span className="text-xs font-bold uppercase tracking-widest text-brand-blue mb-1 block">
@@ -267,7 +267,7 @@ export default function ContactPage() {
 
               {submitted ? (
                 <div className="py-12 text-center space-y-4">
-                  <div className="w-16 h-16 bg-emerald-50 text-emerald-600 rounded-full flex items-center justify-center mx-auto">
+                  <div className="w-16 h-16 bg-emerald-50 text-emerald-600 rounded-full flex items-center justify-center mx-auto shadow-skeuo-well">
                     <CheckCircle2 className="w-10 h-10" />
                   </div>
                   <h3 className="text-2xl font-bold text-brand-navy">Message Received!</h3>
@@ -278,7 +278,7 @@ export default function ContactPage() {
                     <button
                       type="button"
                       onClick={() => setSubmitted(false)}
-                      className="px-6 py-2.5 rounded-xl bg-brand-navy text-white text-xs font-semibold hover:bg-brand-blue transition-colors"
+                      className="px-6 py-2.5 rounded-xl skeuo-btn-navy text-xs font-semibold"
                     >
                       Submit Another Inquiry
                     </button>
@@ -312,7 +312,7 @@ export default function ContactPage() {
                           placeholder="Your full name"
                           value={formData.name}
                           onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                          className="w-full pl-10 pr-3.5 py-2.5 text-sm rounded-xl border border-brand-border focus:outline-none focus:border-brand-blue focus:ring-1 focus:ring-brand-blue"
+                          className="w-full pl-10 pr-3.5 py-2.5 text-sm rounded-xl skeuo-input"
                         />
                       </div>
                     </div>
@@ -329,7 +329,7 @@ export default function ContactPage() {
                           placeholder="official@institution.edu"
                           value={formData.email}
                           onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                          className="w-full pl-10 pr-3.5 py-2.5 text-sm rounded-xl border border-brand-border focus:outline-none focus:border-brand-blue focus:ring-1 focus:ring-brand-blue"
+                          className="w-full pl-10 pr-3.5 py-2.5 text-sm rounded-xl skeuo-input"
                         />
                       </div>
                     </div>
@@ -349,7 +349,7 @@ export default function ContactPage() {
                           placeholder="+91-8707486915"
                           value={formData.phone}
                           onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                          className="w-full pl-10 pr-3.5 py-2.5 text-sm rounded-xl border border-brand-border focus:outline-none focus:border-brand-blue focus:ring-1 focus:ring-brand-blue"
+                          className="w-full pl-10 pr-3.5 py-2.5 text-sm rounded-xl skeuo-input"
                         />
                       </div>
                     </div>
@@ -366,7 +366,7 @@ export default function ContactPage() {
                           placeholder="e.g. Govt Polytechnic / Private ITI"
                           value={formData.organization}
                           onChange={(e) => setFormData({ ...formData, organization: e.target.value })}
-                          className="w-full pl-10 pr-3.5 py-2.5 text-sm rounded-xl border border-brand-border focus:outline-none focus:border-brand-blue focus:ring-1 focus:ring-brand-blue"
+                          className="w-full pl-10 pr-3.5 py-2.5 text-sm rounded-xl skeuo-input"
                         />
                       </div>
                     </div>
@@ -388,7 +388,7 @@ export default function ContactPage() {
                           subject: selProd ? `Quotation Request: ${selProd.name}` : formData.subject
                         });
                       }}
-                      className="w-full px-3.5 py-2.5 text-sm rounded-xl border border-brand-border focus:outline-none focus:border-brand-blue focus:ring-1 focus:ring-brand-blue bg-white"
+                      className="w-full px-3.5 py-2.5 text-sm rounded-xl skeuo-input bg-white"
                     >
                       <option value="">-- General Equipment Inquiry / Full Lab Setup --</option>
                       {products.map((p) => (
@@ -410,7 +410,7 @@ export default function ContactPage() {
                       placeholder="e.g. Quotation for Electrician Trade Practical Equipment"
                       value={formData.subject}
                       onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
-                      className="w-full px-3.5 py-2.5 text-sm rounded-xl border border-brand-border focus:outline-none focus:border-brand-blue focus:ring-1 focus:ring-brand-blue"
+                      className="w-full px-3.5 py-2.5 text-sm rounded-xl skeuo-input"
                     />
                   </div>
 
@@ -425,7 +425,7 @@ export default function ContactPage() {
                       placeholder="Please specify trade trade syllabus requirements, estimated quantities, pin code for freight calculation, or tender submission deadlines..."
                       value={formData.message}
                       onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                      className="w-full p-3.5 text-sm rounded-xl border border-brand-border focus:outline-none focus:border-brand-blue focus:ring-1 focus:ring-brand-blue"
+                      className="w-full p-3.5 text-sm rounded-xl skeuo-input"
                     />
                   </div>
 
@@ -434,7 +434,7 @@ export default function ContactPage() {
                     <button
                       type="submit"
                       disabled={loading}
-                      className="w-full inline-flex items-center justify-center gap-2 py-3.5 px-6 rounded-xl bg-brand-navy text-white text-sm font-semibold hover:bg-brand-blue transition-all disabled:opacity-70 shadow-card"
+                      className="w-full inline-flex items-center justify-center gap-2 py-3.5 px-6 rounded-xl skeuo-btn-navy text-sm font-semibold disabled:opacity-70"
                     >
                       {loading ? (
                         <span>Sending your inquiry...</span>

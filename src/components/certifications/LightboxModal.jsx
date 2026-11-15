@@ -53,7 +53,7 @@ export default function LightboxModal({ certificate, onClose }) {
       onClick={onClose}
     >
       <div
-        className={`relative w-full bg-white rounded-2xl sm:rounded-3xl shadow-2xl overflow-hidden border border-slate-700 flex flex-col transition-all duration-300 ${
+        className={`relative w-full bg-white rounded-2xl sm:rounded-3xl skeuo-modal overflow-hidden flex flex-col transition-all duration-300 ${
           isFullscreen 
             ? 'h-[98vh] max-w-[98vw]' 
             : isPdf 
@@ -63,11 +63,11 @@ export default function LightboxModal({ certificate, onClose }) {
         onClick={(e) => e.stopPropagation()}
       >
         {/* Top Interactive Header */}
-        <div className="flex flex-wrap items-center justify-between gap-3 p-3.5 sm:p-4 border-b border-brand-border bg-slate-50 flex-shrink-0">
+        <div className="flex flex-wrap items-center justify-between gap-3 p-3.5 sm:p-4 border-b border-brand-border bg-gradient-to-b from-white to-slate-50 flex-shrink-0">
           
           {/* Certificate Title & Status */}
           <div className="flex items-center gap-3 min-w-0 flex-1">
-            <div className={`w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0 ${
+            <div className={`w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0 skeuo-icon-well ${
               isPdf ? 'bg-red-50 text-red-600 border border-red-200' : 'bg-blue-50 text-brand-blue border border-blue-200'
             }`}>
               {isPdf ? <FileText className="w-5 h-5" /> : <ShieldCheck className="w-5 h-5" />}
@@ -78,7 +78,7 @@ export default function LightboxModal({ certificate, onClose }) {
                   {certificate.title}
                 </h3>
                 {isPdf && (
-                  <span className="px-2 py-0.5 rounded text-[10px] font-extrabold uppercase tracking-wide bg-red-100 text-red-700 border border-red-200 flex-shrink-0">
+                  <span className="px-2 py-0.5 rounded text-[10px] font-extrabold uppercase tracking-wide bg-red-100 text-red-700 border border-red-200 flex-shrink-0 skeuo-badge">
                     PDF Document
                   </span>
                 )}
@@ -96,7 +96,7 @@ export default function LightboxModal({ certificate, onClose }) {
               href={certificate.image_url}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg bg-white border border-brand-border text-slate-700 hover:text-brand-blue hover:border-brand-blue/40 shadow-2xs transition-colors"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg skeuo-btn-light active:scale-[0.98]"
               title="Open full document in new tab"
             >
               <ExternalLink className="w-3.5 h-3.5" />
@@ -109,7 +109,7 @@ export default function LightboxModal({ certificate, onClose }) {
               download={`${certificate.title || 'certificate'}.pdf`}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg bg-white border border-brand-border text-slate-700 hover:text-brand-blue hover:border-brand-blue/40 shadow-2xs transition-colors"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg skeuo-btn-light active:scale-[0.98]"
               title="Download official file"
             >
               <Download className="w-3.5 h-3.5" />
@@ -120,7 +120,7 @@ export default function LightboxModal({ certificate, onClose }) {
             <button
               type="button"
               onClick={handlePrint}
-              className="hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg bg-white border border-brand-border text-slate-700 hover:text-brand-blue hover:border-brand-blue/40 shadow-2xs transition-colors"
+              className="hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg skeuo-btn-light active:scale-[0.98]"
               title="Print document"
             >
               <Printer className="w-3.5 h-3.5" />
@@ -132,7 +132,7 @@ export default function LightboxModal({ certificate, onClose }) {
               <button
                 type="button"
                 onClick={() => setIsFullscreen(!isFullscreen)}
-                className="hidden lg:inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg bg-white border border-brand-border text-slate-700 hover:text-brand-blue hover:border-brand-blue/40 shadow-2xs transition-colors"
+                className="hidden lg:inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg skeuo-btn-light active:scale-[0.98]"
                 title={isFullscreen ? 'Exit fullscreen' : 'Expand full window'}
               >
                 <Maximize2 className="w-3.5 h-3.5" />
@@ -143,7 +143,7 @@ export default function LightboxModal({ certificate, onClose }) {
             {/* Close Button */}
             <button
               onClick={onClose}
-              className="p-1.5 sm:p-2 rounded-xl text-slate-400 hover:text-brand-navy hover:bg-slate-200 transition-colors ml-1"
+              className="p-1.5 sm:p-2 rounded-xl text-slate-500 hover:text-brand-navy skeuo-btn-light active:scale-95 ml-1"
               aria-label="Close modal"
             >
               <X className="w-5 h-5" />

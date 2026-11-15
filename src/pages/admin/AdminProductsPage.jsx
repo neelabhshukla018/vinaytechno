@@ -124,7 +124,7 @@ export default function AdminProductsPage() {
 
         <Link
           to="/admin/products/add"
-          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-brand-navy text-white text-xs font-semibold hover:bg-brand-blue shadow-subtle transition-colors self-start sm:self-auto"
+          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl skeuo-btn-navy text-xs font-semibold self-start sm:self-auto active:scale-[0.98]"
         >
           <Plus className="w-4 h-4" />
           <span>Add New Product (2-Min Flow)</span>
@@ -132,15 +132,15 @@ export default function AdminProductsPage() {
       </div>
 
       {/* Filter and Search Bar */}
-      <div className="bg-white p-4 rounded-2xl border border-brand-border shadow-subtle flex flex-col md:flex-row gap-3 items-stretch md:items-center justify-between">
+      <div className="bg-white p-4 rounded-2xl border border-brand-border skeuo-card flex flex-col md:flex-row gap-3 items-stretch md:items-center justify-between">
         <div className="relative flex-1">
-          <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-3" />
+          <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-3 pointer-events-none" />
           <input
             type="text"
             placeholder="Search products by title or description..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full pl-9 pr-4 py-2 text-xs rounded-xl border border-brand-border focus:outline-none focus:border-brand-blue"
+            className="w-full pl-9 pr-4 py-2 text-xs rounded-xl skeuo-input"
           />
         </div>
 
@@ -149,7 +149,7 @@ export default function AdminProductsPage() {
           <select
             value={categoryFilter}
             onChange={(e) => setCategoryFilter(e.target.value)}
-            className="px-3 py-2 text-xs rounded-xl border border-brand-border bg-brand-bg font-semibold text-brand-navy focus:outline-none"
+            className="px-3 py-2 text-xs rounded-xl skeuo-input font-semibold text-brand-navy"
           >
             <option value="all">All Categories</option>
             {categories.map(c => (
@@ -161,7 +161,7 @@ export default function AdminProductsPage() {
           <select
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value)}
-            className="px-3 py-2 text-xs rounded-xl border border-brand-border bg-brand-bg font-semibold text-brand-navy focus:outline-none"
+            className="px-3 py-2 text-xs rounded-xl skeuo-input font-semibold text-brand-navy"
           >
             <option value="all">All Statuses</option>
             <option value="published">Published</option>
@@ -171,10 +171,10 @@ export default function AdminProductsPage() {
       </div>
 
       {/* Products Table */}
-      <div className="bg-white rounded-2xl border border-brand-border shadow-subtle overflow-hidden">
+      <div className="bg-white rounded-2xl border border-brand-border skeuo-card overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
-            <thead className="bg-brand-bg text-brand-muted uppercase tracking-wider font-semibold border-b border-brand-border">
+            <thead className="skeuo-table-header text-brand-muted uppercase tracking-wider font-semibold border-b border-brand-border">
               <tr>
                 <th className="px-5 py-3.5">Product</th>
                 <th className="px-4 py-3.5">Category</th>
@@ -224,10 +224,10 @@ export default function AdminProductsPage() {
                       <button
                         type="button"
                         onClick={() => handleToggleStatus(item)}
-                        className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-bold transition-colors ${
+                        className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-bold border skeuo-badge active:scale-95 transition-all ${
                           item.status === 'draft'
-                            ? 'bg-amber-100 text-amber-800 hover:bg-amber-200'
-                            : 'bg-emerald-100 text-emerald-800 hover:bg-emerald-200'
+                            ? 'bg-amber-50 text-amber-800 border-amber-200 hover:bg-amber-100'
+                            : 'bg-emerald-50 text-emerald-800 border-emerald-200 hover:bg-emerald-100'
                         }`}
                         title="Click to toggle publish status"
                       >
@@ -250,10 +250,10 @@ export default function AdminProductsPage() {
                       <button
                         type="button"
                         onClick={() => handleToggleFeatured(item)}
-                        className={`p-1.5 rounded-lg border transition-colors ${
+                        className={`p-1.5 rounded-lg border transition-all active:scale-95 ${
                           item.is_featured
-                            ? 'bg-blue-50 border-blue-200 text-brand-blue'
-                            : 'border-slate-200 text-slate-300 hover:text-slate-500'
+                            ? 'bg-blue-50 border-blue-200 text-brand-blue skeuo-badge'
+                            : 'border-slate-200 text-slate-300 hover:text-slate-500 skeuo-btn-light'
                         }`}
                         title="Toggle featured flag"
                       >
@@ -272,7 +272,7 @@ export default function AdminProductsPage() {
                         <Link
                           to={`/products/${item.slug}`}
                           target="_blank"
-                          className="p-1.5 rounded-lg text-slate-400 hover:text-brand-blue hover:bg-slate-100"
+                          className="p-1.5 rounded-lg text-slate-500 hover:text-brand-blue skeuo-btn-light active:scale-95"
                           title="View on Public Website"
                         >
                           <ExternalLink className="w-3.5 h-3.5" />
@@ -280,7 +280,7 @@ export default function AdminProductsPage() {
 
                         <Link
                           to={`/admin/products/edit/${item.id}`}
-                          className="p-1.5 rounded-lg text-slate-400 hover:text-brand-navy hover:bg-slate-100"
+                          className="p-1.5 rounded-lg text-slate-600 hover:text-brand-navy skeuo-btn-light active:scale-95"
                           title="Edit Product"
                         >
                           <Edit className="w-3.5 h-3.5" />
@@ -289,7 +289,7 @@ export default function AdminProductsPage() {
                         <button
                           type="button"
                           onClick={() => setDeleteCandidate(item)}
-                          className="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50"
+                          className="p-1.5 rounded-lg text-rose-500 hover:text-rose-700 hover:bg-rose-50 skeuo-btn-light active:scale-95"
                           title="Delete Product"
                         >
                           <Trash2 className="w-3.5 h-3.5" />
@@ -307,8 +307,8 @@ export default function AdminProductsPage() {
       {/* Delete Confirmation Modal */}
       {deleteCandidate && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs animate-in fade-in duration-200">
-          <div className="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-brand-border space-y-4">
-            <div className="w-12 h-12 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center">
+          <div className="bg-white rounded-3xl max-w-md w-full p-6 skeuo-modal space-y-4">
+            <div className="w-12 h-12 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center skeuo-icon-well border-rose-200">
               <AlertTriangle className="w-6 h-6" />
             </div>
             <div>
@@ -321,7 +321,7 @@ export default function AdminProductsPage() {
               <button
                 type="button"
                 onClick={() => setDeleteCandidate(null)}
-                className="px-4 py-2 rounded-xl text-xs font-semibold text-slate-700 hover:bg-slate-100"
+                className="px-4 py-2 rounded-xl text-xs font-semibold skeuo-btn-light active:scale-95"
               >
                 Cancel
               </button>
@@ -329,7 +329,7 @@ export default function AdminProductsPage() {
                 type="button"
                 disabled={actionLoading}
                 onClick={handleDeleteConfirm}
-                className="px-4 py-2 rounded-xl text-xs font-semibold bg-rose-600 text-white hover:bg-rose-700 shadow-subtle disabled:opacity-50"
+                className="px-4 py-2 rounded-xl text-xs font-semibold bg-rose-600 text-white hover:bg-rose-700 shadow-[inset_0_1px_0_rgba(255,255,255,0.2),0_1px_2px_rgba(225,29,72,0.3)] active:translate-y-[1px] disabled:opacity-50 transition-all"
               >
                 {actionLoading ? 'Deleting...' : 'Confirm Delete'}
               </button>

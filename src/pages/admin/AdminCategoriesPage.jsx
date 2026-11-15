@@ -153,7 +153,7 @@ export default function AdminCategoriesPage() {
 
         <button
           onClick={openAddModal}
-          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-brand-navy text-white text-xs font-semibold hover:bg-brand-blue shadow-subtle transition-colors self-start sm:self-auto"
+          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl skeuo-btn-navy text-xs font-semibold self-start sm:self-auto active:scale-[0.98]"
         >
           <Plus className="w-4 h-4" />
           <span>Add New Category</span>
@@ -170,17 +170,17 @@ export default function AdminCategoriesPage() {
           return (
             <div
               key={cat.id}
-              className="bg-white rounded-2xl border border-brand-border overflow-hidden shadow-subtle hover:shadow-card transition-all flex flex-col justify-between"
+              className="bg-white rounded-2xl border border-brand-border overflow-hidden skeuo-card hover:-translate-y-0.5 transition-transform flex flex-col justify-between"
             >
               <div>
-                <div className="relative h-44 bg-slate-100 overflow-hidden">
+                <div className="relative h-44 bg-slate-100 overflow-hidden shadow-[inset_0_2px_4px_rgba(20,43,69,0.06)] border-b border-brand-border/60">
                   <img
                     src={cat.image_url || getCategoryFallbackImage(cat.slug)}
                     alt={cat.name}
                     className="w-full h-full object-cover"
                     onError={(e) => handleImageError(e, getCategoryFallbackImage(cat.slug))}
                   />
-                  <div className="absolute top-3 right-3 bg-white/90 backdrop-blur-sm px-2.5 py-1 rounded-lg text-[10px] font-bold text-brand-navy border border-brand-border">
+                  <div className="absolute top-3 right-3 bg-white/95 backdrop-blur-sm px-2.5 py-1 rounded-lg text-[10px] font-bold text-brand-navy skeuo-badge">
                     {productCount} Products
                   </div>
                 </div>
@@ -212,14 +212,14 @@ export default function AdminCategoriesPage() {
                 <div className="flex items-center gap-1">
                   <button
                     onClick={() => openEditModal(cat)}
-                    className="p-1.5 rounded-lg text-slate-500 hover:text-brand-navy hover:bg-slate-200"
+                    className="p-1.5 rounded-lg text-slate-600 hover:text-brand-navy skeuo-btn-light active:scale-95"
                     title="Edit Category"
                   >
                     <Edit className="w-4 h-4" />
                   </button>
                   <button
                     onClick={() => setDeleteCandidate(cat)}
-                    className="p-1.5 rounded-lg text-slate-500 hover:text-rose-600 hover:bg-rose-50"
+                    className="p-1.5 rounded-lg text-rose-500 hover:text-rose-700 skeuo-btn-light active:scale-95"
                     title="Delete Category"
                   >
                     <Trash2 className="w-4 h-4" />
@@ -234,14 +234,14 @@ export default function AdminCategoriesPage() {
       {/* Add / Edit Category Modal */}
       {isModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs animate-in fade-in duration-200">
-          <div className="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl border border-brand-border space-y-5">
+          <div className="bg-white rounded-3xl max-w-lg w-full p-6 skeuo-modal space-y-5">
             <div className="flex items-center justify-between border-b border-brand-border pb-3">
               <h3 className="text-base font-bold text-brand-navy">
                 {editingCategory ? 'Edit Category' : 'Create New Category'}
               </h3>
               <button
                 onClick={() => setIsModalOpen(false)}
-                className="p-1 rounded-lg text-slate-400 hover:text-slate-600"
+                className="p-1.5 rounded-xl text-slate-400 hover:text-slate-600 skeuo-btn-light active:scale-95"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -265,7 +265,7 @@ export default function AdminCategoriesPage() {
                       slug: !editingCategory ? slugify(name) : prev.slug,
                     }));
                   }}
-                  className="w-full px-3.5 py-2 text-xs rounded-xl border border-brand-border focus:outline-none focus:border-brand-blue"
+                  className="w-full px-3.5 py-2 text-xs rounded-xl skeuo-input"
                 />
               </div>
 
@@ -278,7 +278,7 @@ export default function AdminCategoriesPage() {
                   placeholder="electrical-lab-equipment"
                   value={formData.slug}
                   onChange={(e) => setFormData({ ...formData, slug: slugify(e.target.value) })}
-                  className="w-full px-3.5 py-2 text-xs font-mono rounded-xl border border-brand-border focus:outline-none focus:border-brand-blue bg-brand-bg text-slate-700"
+                  className="w-full px-3.5 py-2 text-xs font-mono rounded-xl skeuo-input bg-brand-bg text-slate-700"
                 />
               </div>
 
@@ -291,7 +291,7 @@ export default function AdminCategoriesPage() {
                   placeholder="Summary of equipment included in this trade or category..."
                   value={formData.description}
                   onChange={(e) => setFormData({ ...formData, description: e.target.value })}
-                  className="w-full p-3 text-xs rounded-xl border border-brand-border focus:outline-none focus:border-brand-blue"
+                  className="w-full p-3 text-xs rounded-xl skeuo-input"
                 />
               </div>
 
@@ -304,7 +304,7 @@ export default function AdminCategoriesPage() {
                   placeholder="https://..."
                   value={formData.image_url}
                   onChange={(e) => setFormData({ ...formData, image_url: e.target.value })}
-                  className="w-full px-3.5 py-2 text-xs rounded-xl border border-brand-border focus:outline-none focus:border-brand-blue"
+                  className="w-full px-3.5 py-2 text-xs rounded-xl skeuo-input"
                 />
               </div>
 
@@ -312,14 +312,14 @@ export default function AdminCategoriesPage() {
                 <button
                   type="button"
                   onClick={() => setIsModalOpen(false)}
-                  className="px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-100"
+                  className="px-4 py-2 rounded-xl text-xs font-semibold skeuo-btn-light active:scale-95"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={loading}
-                  className="px-5 py-2 rounded-xl text-xs font-semibold bg-brand-navy text-white hover:bg-brand-blue shadow-subtle disabled:opacity-50"
+                  className="px-5 py-2 rounded-xl text-xs font-semibold skeuo-btn-navy disabled:opacity-50 active:scale-[0.98]"
                 >
                   {loading ? 'Saving...' : editingCategory ? 'Update Category' : 'Save Category'}
                 </button>
@@ -332,8 +332,8 @@ export default function AdminCategoriesPage() {
       {/* Delete Warning Modal */}
       {deleteCandidate && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs animate-in fade-in duration-200">
-          <div className="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-brand-border space-y-4">
-            <div className="w-12 h-12 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center">
+          <div className="bg-white rounded-3xl max-w-md w-full p-6 skeuo-modal space-y-4">
+            <div className="w-12 h-12 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center skeuo-icon-well border-rose-200">
               <AlertTriangle className="w-6 h-6" />
             </div>
             <div>
@@ -346,7 +346,7 @@ export default function AdminCategoriesPage() {
               <button
                 type="button"
                 onClick={() => setDeleteCandidate(null)}
-                className="px-4 py-2 rounded-xl text-xs font-semibold text-slate-700 hover:bg-slate-100"
+                className="px-4 py-2 rounded-xl text-xs font-semibold skeuo-btn-light active:scale-95"
               >
                 Cancel
               </button>
@@ -354,7 +354,7 @@ export default function AdminCategoriesPage() {
                 type="button"
                 disabled={loading}
                 onClick={handleDelete}
-                className="px-4 py-2 rounded-xl text-xs font-semibold bg-rose-600 text-white hover:bg-rose-700 shadow-subtle disabled:opacity-50"
+                className="px-4 py-2 rounded-xl text-xs font-semibold bg-rose-600 text-white hover:bg-rose-700 shadow-[inset_0_1px_0_rgba(255,255,255,0.2),0_1px_2px_rgba(225,29,72,0.3)] active:translate-y-[1px] disabled:opacity-50 transition-all"
               >
                 {loading ? 'Checking...' : 'Delete Category'}
               </button>
