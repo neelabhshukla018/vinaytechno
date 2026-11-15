@@ -17,6 +17,7 @@ import {
   Factory
 } from 'lucide-react';
 import { useData } from '../context/DataContext';
+import { DEFAULT_OWNER_IMAGE, FALLBACK_EXECUTIVE_IMAGE, handleImageError } from '../lib/imageFallbacks';
 
 export default function AboutPage() {
   const { companyProfile } = useData();
@@ -119,40 +120,76 @@ export default function AboutPage() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <div className="bg-white p-7 rounded-2xl border border-brand-border shadow-subtle hover:shadow-card transition-all">
-              <div className="w-12 h-12 rounded-xl bg-blue-50 text-brand-blue flex items-center justify-center mb-5">
-                <Building2 className="w-6 h-6" />
+            <div className="bg-white rounded-2xl border border-brand-border shadow-subtle hover:shadow-card transition-all overflow-hidden flex flex-col group">
+              <div className="h-44 bg-slate-900 overflow-hidden relative">
+                <img
+                  src="https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=600&q=80"
+                  alt="Turnkey Lab Setup & Procurement"
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  loading="lazy"
+                />
+                <div className="absolute top-3 left-3 w-10 h-10 rounded-xl bg-white/90 backdrop-blur-sm text-brand-blue flex items-center justify-center shadow">
+                  <Building2 className="w-5 h-5" />
+                </div>
               </div>
-              <h3 className="text-lg font-bold text-brand-navy mb-2">
-                Turnkey Lab Setup &amp; Procurement
-              </h3>
-              <p className="text-sm text-brand-muted leading-relaxed">
-                Complete design, Bill of Quantities (BOQ) planning, and supply of entire electrician labs, electrical machine labs, and fitter workshops from a single trusted partner.
-              </p>
+              <div className="p-6 flex-1 flex flex-col justify-between">
+                <div>
+                  <h3 className="text-lg font-bold text-brand-navy mb-2 group-hover:text-brand-blue transition-colors">
+                    Turnkey Lab Setup &amp; Procurement
+                  </h3>
+                  <p className="text-sm text-brand-muted leading-relaxed">
+                    Complete design, Bill of Quantities (BOQ) planning, and supply of entire electrician labs, electrical machine labs, and fitter workshops from a single trusted partner.
+                  </p>
+                </div>
+              </div>
             </div>
 
-            <div className="bg-white p-7 rounded-2xl border border-brand-border shadow-subtle hover:shadow-card transition-all">
-              <div className="w-12 h-12 rounded-xl bg-blue-50 text-brand-blue flex items-center justify-center mb-5">
-                <ShieldCheck className="w-6 h-6" />
+            <div className="bg-white rounded-2xl border border-brand-border shadow-subtle hover:shadow-card transition-all overflow-hidden flex flex-col group">
+              <div className="h-44 bg-slate-900 overflow-hidden relative">
+                <img
+                  src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=600&q=80"
+                  alt="GeM Tender & Institutional Supply"
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  loading="lazy"
+                />
+                <div className="absolute top-3 left-3 w-10 h-10 rounded-xl bg-white/90 backdrop-blur-sm text-brand-blue flex items-center justify-center shadow">
+                  <ShieldCheck className="w-5 h-5" />
+                </div>
               </div>
-              <h3 className="text-lg font-bold text-brand-navy mb-2">
-                GeM Tender &amp; Institutional Supply
-              </h3>
-              <p className="text-sm text-brand-muted leading-relaxed">
-                Registered seller on Government e-Marketplace (GeM). We fulfill state and central technical education department procurement bids with verified compliance.
-              </p>
+              <div className="p-6 flex-1 flex flex-col justify-between">
+                <div>
+                  <h3 className="text-lg font-bold text-brand-navy mb-2 group-hover:text-brand-blue transition-colors">
+                    GeM Tender &amp; Institutional Supply
+                  </h3>
+                  <p className="text-sm text-brand-muted leading-relaxed">
+                    Registered seller on Government e-Marketplace (GeM). We fulfill state and central technical education department procurement bids with verified compliance.
+                  </p>
+                </div>
+              </div>
             </div>
 
-            <div className="bg-white p-7 rounded-2xl border border-brand-border shadow-subtle hover:shadow-card transition-all">
-              <div className="w-12 h-12 rounded-xl bg-blue-50 text-brand-blue flex items-center justify-center mb-5">
-                <Headphones className="w-6 h-6" />
+            <div className="bg-white rounded-2xl border border-brand-border shadow-subtle hover:shadow-card transition-all overflow-hidden flex flex-col group">
+              <div className="h-44 bg-slate-900 overflow-hidden relative">
+                <img
+                  src="https://images.unsplash.com/photo-1581092335397-9583fe92d232?auto=format&fit=crop&w=600&q=80"
+                  alt="On-Site Commissioning & Manuals"
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  loading="lazy"
+                />
+                <div className="absolute top-3 left-3 w-10 h-10 rounded-xl bg-white/90 backdrop-blur-sm text-brand-blue flex items-center justify-center shadow">
+                  <Headphones className="w-5 h-5" />
+                </div>
               </div>
-              <h3 className="text-lg font-bold text-brand-navy mb-2">
-                On-Site Commissioning &amp; Manuals
-              </h3>
-              <p className="text-sm text-brand-muted leading-relaxed">
-                Comprehensive training manuals, wiring schematics, teacher demonstration guides, and field technician support for safe, trouble-free student experimentation.
-              </p>
+              <div className="p-6 flex-1 flex flex-col justify-between">
+                <div>
+                  <h3 className="text-lg font-bold text-brand-navy mb-2 group-hover:text-brand-blue transition-colors">
+                    On-Site Commissioning &amp; Manuals
+                  </h3>
+                  <p className="text-sm text-brand-muted leading-relaxed">
+                    Comprehensive training manuals, wiring schematics, teacher demonstration guides, and field technician support for safe, trouble-free student experimentation.
+                  </p>
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -242,9 +279,10 @@ export default function AboutPage() {
               {/* Owner Photograph Frame */}
               <div className="md:col-span-5 h-80 md:h-full bg-slate-100 relative overflow-hidden">
                 <img
-                  src={companyProfile?.owner_image || "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=80"}
+                  src={companyProfile?.owner_image || DEFAULT_OWNER_IMAGE}
                   alt={companyProfile?.owner_name || "Company Owner"}
                   className="w-full h-full object-cover object-top"
+                  onError={(e) => handleImageError(e, FALLBACK_EXECUTIVE_IMAGE)}
                 />
                 <div className="absolute bottom-3 left-3 bg-white/90 backdrop-blur-sm px-3 py-1 rounded-lg border border-brand-border text-[11px] font-semibold text-brand-navy">
                   Verified Leadership Record

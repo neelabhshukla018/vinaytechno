@@ -185,6 +185,28 @@ export default function ContactPage() {
               </div>
             </div>
 
+            {/* Facility & Operations Center Visual */}
+            <div className="bg-white rounded-3xl border border-brand-border overflow-hidden shadow-subtle p-3">
+              <div className="w-full h-44 rounded-2xl overflow-hidden bg-slate-900 relative group">
+                <img
+                  src="https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=800&q=80"
+                  alt="SS Technology Equipment & Supply Facility"
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  loading="lazy"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-brand-navy/80 via-transparent to-transparent flex items-end p-4">
+                  <div>
+                    <span className="text-[10px] font-bold text-brand-blueLight uppercase tracking-wider block">
+                      Central Facility &amp; Dispatch
+                    </span>
+                    <span className="text-sm font-bold text-white">
+                      Sultanpur Testing &amp; Operations Hub
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
             {/* Google Map Box */}
             <div className="bg-white rounded-3xl border border-brand-border overflow-hidden shadow-subtle p-3">
               <div className="w-full h-56 rounded-2xl overflow-hidden bg-slate-100 relative">

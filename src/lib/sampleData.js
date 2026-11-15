@@ -6,10 +6,10 @@ export const INITIAL_COMPANY_PROFILE = {
   email: "sst3052020@gmail.com",
   phone: "+91 87074 86915",
   whatsapp: "+918707486915",
-  owner_name: "Director & Technical Lead",
-  owner_designation: "Managing Director",
+  owner_name: "Raghvendra Prasad Pandey",
+  owner_designation: "Founder & Proprietor of SS Technology",
   owner_bio: "With over two decades of dedicated service in engineering education infrastructure, leading procurement, custom test rig fabrication, and turnkey laboratory installations for technical institutes across India.",
-  owner_image: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=80",
+  owner_image: "https://aqqcvwemegpvdrnahwgs.supabase.co/storage/v1/object/public/company-assets/company/owner-1794717254284.jpeg",
   logo_url: "/logo.svg",
   mission: "To empower technicians, engineers, and educational institutions with durable, calibrated, industry-grade training and testing equipment that bridges academic theory and real-world industrial practice.",
   vision: "To be India's most trusted, accredited laboratory equipment and technical training solutions partner, renowned for unyielding quality, precision, and customer-first support.",
@@ -72,7 +72,8 @@ export const INITIAL_PRODUCTS = [
     main_image: "https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=1200&q=80",
     images: [
       "https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1581092335397-9583fe92d232?auto=format&fit=crop&w=1200&q=80"
+      "https://images.unsplash.com/photo-1581092335397-9583fe92d232?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1581092162384-8987c1d64718?auto=format&fit=crop&w=1200&q=80"
     ],
     is_featured: true,
     status: "published",
@@ -101,7 +102,9 @@ export const INITIAL_PRODUCTS = [
     ],
     main_image: "https://images.unsplash.com/photo-1581092335397-9583fe92d232?auto=format&fit=crop&w=1200&q=80",
     images: [
-      "https://images.unsplash.com/photo-1581092335397-9583fe92d232?auto=format&fit=crop&w=1200&q=80"
+      "https://images.unsplash.com/photo-1581092335397-9583fe92d232?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1581092580497-e0d23cbdf1dc?auto=format&fit=crop&w=1200&q=80"
     ],
     is_featured: true,
     status: "published",
@@ -130,7 +133,9 @@ export const INITIAL_PRODUCTS = [
     ],
     main_image: "https://images.unsplash.com/photo-1581092580497-e0d23cbdf1dc?auto=format&fit=crop&w=1200&q=80",
     images: [
-      "https://images.unsplash.com/photo-1581092580497-e0d23cbdf1dc?auto=format&fit=crop&w=1200&q=80"
+      "https://images.unsplash.com/photo-1581092580497-e0d23cbdf1dc?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1581092162384-8987c1d64718?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1581092335397-9583fe92d232?auto=format&fit=crop&w=1200&q=80"
     ],
     is_featured: true,
     status: "published",
@@ -159,7 +164,9 @@ export const INITIAL_PRODUCTS = [
     ],
     main_image: "https://images.unsplash.com/photo-1581092162384-8987c1d64718?auto=format&fit=crop&w=1200&q=80",
     images: [
-      "https://images.unsplash.com/photo-1581092162384-8987c1d64718?auto=format&fit=crop&w=1200&q=80"
+      "https://images.unsplash.com/photo-1581092162384-8987c1d64718?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1581092580497-e0d23cbdf1dc?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=1200&q=80"
     ],
     is_featured: false,
     status: "published",
@@ -188,7 +195,9 @@ export const INITIAL_PRODUCTS = [
     ],
     main_image: "https://images.unsplash.com/photo-1504917599217-d4dc5ebe6122?auto=format&fit=crop&w=1200&q=80",
     images: [
-      "https://images.unsplash.com/photo-1504917599217-d4dc5ebe6122?auto=format&fit=crop&w=1200&q=80"
+      "https://images.unsplash.com/photo-1504917599217-d4dc5ebe6122?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1581092580497-e0d23cbdf1dc?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1581092162384-8987c1d64718?auto=format&fit=crop&w=1200&q=80"
     ],
     is_featured: true,
     status: "published",
@@ -215,9 +224,11 @@ export const INITIAL_PRODUCTS = [
       "Working table rotates 360 degrees and tilts ±45 degrees for bevel drilling",
       "Supplied with drill chuck, arbor, drift key, and transparent safety guard"
     ],
-    main_image: "https://images.unsplash.com/photo-1581092580497-e0d23cbdf1dc?auto=format&fit=crop&w=1200&q=80",
+    main_image: "https://images.unsplash.com/photo-1504917599217-d4dc5ebe6122?auto=format&fit=crop&w=1200&q=80",
     images: [
-      "https://images.unsplash.com/photo-1581092580497-e0d23cbdf1dc?auto=format&fit=crop&w=1200&q=80"
+      "https://images.unsplash.com/photo-1504917599217-d4dc5ebe6122?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1581092580497-e0d23cbdf1dc?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=1200&q=80"
     ],
     is_featured: true,
     status: "published",

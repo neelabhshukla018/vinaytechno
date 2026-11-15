@@ -14,6 +14,7 @@ import { useData } from '../../context/DataContext';
 import { supabase, isSupabaseConfigured } from '../../lib/supabase';
 import { slugify } from '../../lib/utils';
 import { toast } from 'sonner';
+import { getCategoryFallbackImage, handleImageError } from '../../lib/imageFallbacks';
 
 export default function AdminCategoriesPage() {
   const { categories, products, refreshCategories, setCategories } = useData();
@@ -174,9 +175,10 @@ export default function AdminCategoriesPage() {
               <div>
                 <div className="relative h-44 bg-slate-100 overflow-hidden">
                   <img
-                    src={cat.image_url}
+                    src={cat.image_url || getCategoryFallbackImage(cat.slug)}
                     alt={cat.name}
                     className="w-full h-full object-cover"
+                    onError={(e) => handleImageError(e, getCategoryFallbackImage(cat.slug))}
                   />
                   <div className="absolute top-3 right-3 bg-white/90 backdrop-blur-sm px-2.5 py-1 rounded-lg text-[10px] font-bold text-brand-navy border border-brand-border">
                     {productCount} Products

@@ -17,6 +17,7 @@ import {
 import { useData } from '../../context/DataContext';
 import { formatDate } from '../../lib/utils';
 import { isSupabaseConfigured } from '../../lib/supabase';
+import { DEFAULT_PRODUCT_IMAGE, handleImageError } from '../../lib/imageFallbacks';
 
 export default function AdminDashboardPage() {
   const { products, categories, certifications, enquiries } = useData();
@@ -180,9 +181,10 @@ export default function AdminDashboardPage() {
               <div key={p.id} className="p-4 flex items-center justify-between gap-4 hover:bg-slate-50 transition-colors">
                 <div className="flex items-center gap-3 min-w-0">
                   <img
-                    src={p.main_image}
+                    src={p.main_image || DEFAULT_PRODUCT_IMAGE}
                     alt={p.name}
                     className="w-10 h-10 rounded-lg object-cover bg-slate-100 flex-shrink-0 border border-brand-border"
+                    onError={(e) => handleImageError(e, DEFAULT_PRODUCT_IMAGE)}
                   />
                   <div className="min-w-0">
                     <p className="text-xs font-bold text-brand-navy truncate">

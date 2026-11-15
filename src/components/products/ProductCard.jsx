@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, MessageSquare, Zap, Eye } from 'lucide-react';
+import { DEFAULT_PRODUCT_IMAGE, handleImageError } from '../../lib/imageFallbacks';
 
 export default function ProductCard({ product, onEnquire }) {
   if (!product) return null;
@@ -11,10 +12,11 @@ export default function ProductCard({ product, onEnquire }) {
       {/* Product Image Frame */}
       <div className="relative h-60 bg-slate-100 overflow-hidden">
         <img
-          src={product.main_image || "https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=800&q=80"}
+          src={product.main_image || DEFAULT_PRODUCT_IMAGE}
           alt={product.name}
           className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
           loading="lazy"
+          onError={(e) => handleImageError(e, DEFAULT_PRODUCT_IMAGE)}
         />
         
         {/* Category Pill */}

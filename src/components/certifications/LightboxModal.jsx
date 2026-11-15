@@ -193,9 +193,13 @@ export default function LightboxModal({ certificate, onClose }) {
             /* Standard Image Preview */
             <div className="flex-1 overflow-auto p-4 sm:p-6 flex items-center justify-center min-h-[300px]">
               <img
-                src={certificate.image_url}
+                src={certificate.image_url || "https://images.unsplash.com/photo-1607604276583-eef5d076aa5f?auto=format&fit=crop&w=1000&q=80"}
                 alt={certificate.title}
                 className="max-h-[62vh] max-w-full object-contain rounded-lg shadow-card border border-brand-border bg-white"
+                onError={(e) => {
+                  e.currentTarget.onerror = null;
+                  e.currentTarget.src = "https://images.unsplash.com/photo-1607604276583-eef5d076aa5f?auto=format&fit=crop&w=1000&q=80";
+                }}
               />
             </div>
           )}

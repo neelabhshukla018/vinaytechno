@@ -18,6 +18,7 @@ import { useData } from '../../context/DataContext';
 import { supabase, isSupabaseConfigured } from '../../lib/supabase';
 import { slugify } from '../../lib/utils';
 import { toast } from 'sonner';
+import { DEFAULT_PRODUCT_IMAGE, handleImageError } from '../../lib/imageFallbacks';
 
 export default function AdminProductFormPage() {
   const { id } = useParams();
@@ -533,6 +534,7 @@ export default function AdminProductFormPage() {
                         src={imgUrl}
                         alt={`Photo ${idx + 1}`}
                         className="w-full h-full object-cover"
+                        onError={(e) => handleImageError(e, DEFAULT_PRODUCT_IMAGE)}
                       />
                       
                       {/* Top actions */}

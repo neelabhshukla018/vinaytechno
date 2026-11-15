@@ -139,9 +139,20 @@ export default function Footer() {
 
         {/* Bottom Bar */}
         <div className="mt-12 pt-8 border-t border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
-          <div>
-            &copy; {currentYear} SS Technology. All rights reserved. Engineering Excellence &amp; Quality Equipment.
-          </div>
+       
+<div>
+  &copy; {currentYear} SS Technology. All rights reserved.{" "}
+  Designed & Developed by{" "}
+  <a
+    href="https://neel-xdev-ipu2.vercel.app/"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="font-semibold text-blue-600 transition-colors"
+  >
+    Neelabh Shukla
+  </a>
+</div>
+
           <div className="flex items-center gap-6">
             <Link to="/about" className="hover:text-slate-400 transition-colors">Privacy &amp; Terms</Link>
             <span className="text-slate-700">•</span>

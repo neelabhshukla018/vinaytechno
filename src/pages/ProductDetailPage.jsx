@@ -18,6 +18,7 @@ import { useData } from '../context/DataContext';
 import ProductCard from '../components/products/ProductCard';
 import EnquiryModal from '../components/products/EnquiryModal';
 import { toast } from 'sonner';
+import { DEFAULT_PRODUCT_IMAGE, handleImageError } from '../lib/imageFallbacks';
 
 export default function ProductDetailPage() {
   const { slug } = useParams();
@@ -29,9 +30,19 @@ export default function ProductDetailPage() {
   const [isEnquiryOpen, setIsEnquiryOpen] = useState(false);
   const [copied, setCopied] = useState(false);
 
+  // Normalize gallery images whether strings or Supabase image objects
+  const rawImages = product?.images && product.images.length > 0
+    ? product.images
+    : (product?.main_image ? [product.main_image] : [DEFAULT_PRODUCT_IMAGE]);
+
+  const gallery = rawImages
+    .map(img => (typeof img === 'string' ? img : img?.image_url))
+    .filter(Boolean);
+
   useEffect(() => {
     if (product) {
-      setActiveImage(product.main_image || (product.images && product.images[0]) || '');
+      const firstImg = product.main_image || gallery[0] || DEFAULT_PRODUCT_IMAGE;
+      setActiveImage(typeof firstImg === 'string' ? firstImg : firstImg?.image_url || DEFAULT_PRODUCT_IMAGE);
       window.scrollTo(0, 0);
     }
   }, [product, slug]);
@@ -62,11 +73,6 @@ export default function ProductDetailPage() {
       </div>
     );
   }
-
-  // Gallery images array
-  const gallery = product.images && product.images.length > 0
-    ? product.images
-    : [product.main_image].filter(Boolean);
 
   // Specifications array
   const specs = Array.isArray(product.specifications) ? product.specifications : [];
@@ -122,9 +128,10 @@ export default function ProductDetailPage() {
               {/* Primary Active Image */}
               <div className="relative h-[360px] sm:h-[440px] rounded-2xl bg-slate-50 border border-brand-border overflow-hidden flex items-center justify-center p-4">
                 <img
-                  src={activeImage || product.main_image}
+                  src={activeImage || product.main_image || DEFAULT_PRODUCT_IMAGE}
                   alt={product.name}
                   className="max-h-full max-w-full object-contain transition-all duration-300"
+                  onError={(e) => handleImageError(e, DEFAULT_PRODUCT_IMAGE)}
                 />
                 
                 {product.is_featured && (
@@ -153,6 +160,7 @@ export default function ProductDetailPage() {
                         src={imgUrl}
                         alt={`Thumbnail ${index + 1}`}
                         className="w-full h-full object-cover"
+                        onError={(e) => handleImageError(e, DEFAULT_PRODUCT_IMAGE)}
                       />
                     </button>
                   ))}

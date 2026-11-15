@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Zap, Cpu, Wrench } from 'lucide-react';
 import { useData } from '../../context/DataContext';
+import { getCategoryFallbackImage, handleImageError } from '../../lib/imageFallbacks';
 
 export default function CategoryCards() {
   const { categories } = useData();
@@ -65,10 +66,11 @@ export default function CategoryCards() {
                 {/* Image Container with 16:10 aspect ratio */}
                 <div className="relative h-56 overflow-hidden bg-slate-900">
                   <img
-                    src={cat.image_url}
+                    src={cat.image_url || getCategoryFallbackImage(cat.slug)}
                     alt={cat.name}
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 brightness-[0.95]"
                     loading="lazy"
+                    onError={(e) => handleImageError(e, getCategoryFallbackImage(cat.slug))}
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
                   

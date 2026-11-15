@@ -15,6 +15,7 @@ import {
 import { useData } from '../context/DataContext';
 import ProductCard from '../components/products/ProductCard';
 import EnquiryModal from '../components/products/EnquiryModal';
+import { DEFAULT_PRODUCT_IMAGE, handleImageError } from '../lib/imageFallbacks';
 
 export default function ProductsPage() {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -340,9 +341,10 @@ export default function ProductsPage() {
               >
                 <div className="w-full md:w-56 h-48 bg-slate-100 rounded-xl overflow-hidden flex-shrink-0">
                   <img
-                    src={product.main_image}
+                    src={product.main_image || DEFAULT_PRODUCT_IMAGE}
                     alt={product.name}
                     className="w-full h-full object-cover"
+                    onError={(e) => handleImageError(e, DEFAULT_PRODUCT_IMAGE)}
                   />
                 </div>
                 <div className="flex-1 space-y-2">

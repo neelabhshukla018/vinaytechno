@@ -18,6 +18,7 @@ import { useData } from '../../context/DataContext';
 import { supabase, isSupabaseConfigured } from '../../lib/supabase';
 import { formatDate } from '../../lib/utils';
 import { toast } from 'sonner';
+import { DEFAULT_PRODUCT_IMAGE, handleImageError } from '../../lib/imageFallbacks';
 
 export default function AdminProductsPage() {
   const { products, categories, refreshProducts, setProducts } = useData();
@@ -197,9 +198,10 @@ export default function AdminProductsPage() {
                     <td className="px-5 py-3.5">
                       <div className="flex items-center gap-3">
                         <img
-                          src={item.main_image}
+                          src={item.main_image || DEFAULT_PRODUCT_IMAGE}
                           alt={item.name}
                           className="w-12 h-12 rounded-lg object-cover bg-slate-100 border border-brand-border flex-shrink-0"
+                          onError={(e) => handleImageError(e, DEFAULT_PRODUCT_IMAGE)}
                         />
                         <div className="min-w-0">
                           <p className="font-bold text-brand-navy truncate max-w-xs sm:max-w-sm">

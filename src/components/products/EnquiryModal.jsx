@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { X, Send, CheckCircle2, AlertCircle, Building, Mail, Phone, User, Package } from 'lucide-react';
 import { toast } from 'sonner';
 import { useData } from '../../context/DataContext';
+import { DEFAULT_PRODUCT_IMAGE, handleImageError } from '../../lib/imageFallbacks';
 
 export default function EnquiryModal({ product, isOpen, onClose }) {
   const { submitEnquiry } = useData();
@@ -117,9 +118,10 @@ export default function EnquiryModal({ product, isOpen, onClose }) {
               {product && (
                 <div className="p-3 bg-brand-bg rounded-xl border border-brand-border flex items-center gap-3">
                   <img
-                    src={product.main_image}
+                    src={product.main_image || DEFAULT_PRODUCT_IMAGE}
                     alt={product.name}
                     className="w-12 h-12 object-cover rounded-lg border border-brand-border"
+                    onError={(e) => handleImageError(e, DEFAULT_PRODUCT_IMAGE)}
                   />
                   <div>
                     <span className="text-[10px] uppercase font-bold text-brand-blue tracking-wider block">Selected Item</span>

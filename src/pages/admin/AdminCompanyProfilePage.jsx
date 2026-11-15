@@ -15,6 +15,7 @@ import {
 import { useData } from '../../context/DataContext';
 import { supabase, isSupabaseConfigured } from '../../lib/supabase';
 import { toast } from 'sonner';
+import { DEFAULT_OWNER_IMAGE, FALLBACK_EXECUTIVE_IMAGE, handleImageError } from '../../lib/imageFallbacks';
 
 export default function AdminCompanyProfilePage() {
   const { companyProfile, refreshCompanyProfile, setCompanyProfile } = useData();
@@ -249,9 +250,10 @@ export default function AdminCompanyProfilePage() {
             <div className="sm:col-span-4 space-y-3 text-center">
               <div className="relative w-36 h-44 mx-auto rounded-2xl overflow-hidden bg-slate-100 border-2 border-brand-border shadow-subtle">
                 <img
-                  src={formData.owner_image || "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=80"}
+                  src={formData.owner_image || DEFAULT_OWNER_IMAGE}
                   alt="Owner"
                   className="w-full h-full object-cover"
+                  onError={(e) => handleImageError(e, FALLBACK_EXECUTIVE_IMAGE)}
                 />
               </div>
 
