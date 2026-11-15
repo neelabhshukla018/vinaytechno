@@ -2,7 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { ArrowRight, ShieldCheck, CheckCircle2, ChevronRight, Award, Zap, Factory } from 'lucide-react';
-import TextBlurFade from '../ui/TextBlurFade';
+import RotatingHeadline from '../ui/RotatingHeadline';
 
 export default function Hero() {
   return (
@@ -27,18 +27,12 @@ export default function Hero() {
             {/* Pill Tag */}
 
 
-            {/* Main Headline with Aceternity UI Blur Fade In Text Animation */}
-            <TextBlurFade
+            {/* Main Headline with Continuously Rotating Upward Sliding Text Animation */}
+            <RotatingHeadline
               as="h1"
               className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-brand-navy leading-[1.12]"
-              segments={[
-                { text: "Precision Engineering.", className: "text-brand-navy" },
-                { text: "Quality Equipment.", className: "text-brand-blue", wrapperClassName: "block sm:inline" },
-                { text: "Trusted Solutions.", className: "text-slate-800" },
-              ]}
-              delay={0.15}
-              staggerDelay={0.08}
-              duration={0.45}
+              interval={1300}
+              transitionDuration={0.35}
             />
 
             {/* Supporting Text */}
