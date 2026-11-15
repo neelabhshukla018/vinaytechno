@@ -12,6 +12,9 @@ export const isSupabaseConfigured = Boolean(
   supabaseUrl && 
   supabaseAnonKey && 
   !isSecretKey &&
+  supabaseAnonKey !== 'PASTE_COPIED_PUBLISHABLE_KEY_HERE' &&
+  !supabaseAnonKey.includes('placeholder') &&
+  !supabaseAnonKey.includes('...') &&
   supabaseUrl !== 'https://your-project-id.supabase.co' &&
   !supabaseUrl.includes('example.com')
 );
