@@ -49,7 +49,7 @@ export const INITIAL_CATEGORIES = [
 
 export const INITIAL_PRODUCTS = [
   {
-    id: "p1111111-1111-1111-1111-111111111111",
+    id: "a1111111-1111-1111-1111-111111111111",
     name: "Electrician Practical Training Board",
     slug: "electrician-practical-training-board",
     category_id: "c1111111-1111-1111-1111-111111111111",
@@ -79,7 +79,7 @@ export const INITIAL_PRODUCTS = [
     created_at: "2024-01-10T10:00:00Z"
   },
   {
-    id: "p2222222-2222-2222-2222-222222222222",
+    id: "a2222222-2222-2222-2222-222222222222",
     name: "Digital True-RMS Multimeter & Clamp Kit",
     slug: "digital-true-rms-multimeter-clamp-kit",
     category_id: "c1111111-1111-1111-1111-111111111111",
@@ -108,7 +108,7 @@ export const INITIAL_PRODUCTS = [
     created_at: "2024-01-12T10:00:00Z"
   },
   {
-    id: "p3333333-3333-3333-3333-333333333333",
+    id: "a3333333-3333-3333-3333-333333333333",
     name: "3-Phase Squirrel Cage Induction Motor Test Bench",
     slug: "3-phase-squirrel-cage-induction-motor-test-bench",
     category_id: "c2222222-2222-2222-2222-222222222222",
@@ -137,7 +137,7 @@ export const INITIAL_PRODUCTS = [
     created_at: "2024-01-15T10:00:00Z"
   },
   {
-    id: "p4444444-4444-4444-4444-444444444444",
+    id: "a4444444-4444-4444-4444-444444444444",
     name: "Single Phase & Three Phase Transformer Lab Setup",
     slug: "single-three-phase-transformer-lab-setup",
     category_id: "c2222222-2222-2222-2222-222222222222",
@@ -166,7 +166,7 @@ export const INITIAL_PRODUCTS = [
     created_at: "2024-01-18T10:00:00Z"
   },
   {
-    id: "p5555555-5555-5555-5555-555555555555",
+    id: "a5555555-5555-5555-5555-555555555555",
     name: "Heavy-Duty Industrial Bench Vice (150mm / 6-Inch)",
     slug: "heavy-duty-industrial-bench-vice-150mm",
     category_id: "c3333333-3333-3333-3333-333333333333",
@@ -195,7 +195,7 @@ export const INITIAL_PRODUCTS = [
     created_at: "2024-01-20T10:00:00Z"
   },
   {
-    id: "p6666666-6666-6666-6666-666666666666",
+    id: "a6666666-6666-6666-6666-666666666666",
     name: "Motorized Heavy Pillar Drilling Machine (20mm)",
     slug: "motorized-heavy-pillar-drilling-machine-20mm",
     category_id: "c3333333-3333-3333-3333-333333333333",

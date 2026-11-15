@@ -338,7 +338,7 @@ INSERT INTO public.products (
     id, name, slug, category_id, subcategory, short_description, description, specifications, features, main_image, is_featured, status
 ) VALUES
 (
-    'p1111111-1111-1111-1111-111111111111',
+    'a1111111-1111-1111-1111-111111111111',
     'Electrician Practical Training Board',
     'electrician-practical-training-board',
     'c1111111-1111-1111-1111-111111111111',
@@ -352,7 +352,7 @@ INSERT INTO public.products (
     'published'
 ),
 (
-    'p2222222-2222-2222-2222-222222222222',
+    'a2222222-2222-2222-2222-222222222222',
     'Digital True-RMS Multimeter & Clamp Kit',
     'digital-true-rms-multimeter-clamp-kit',
     'c1111111-1111-1111-1111-111111111111',
@@ -366,7 +366,7 @@ INSERT INTO public.products (
     'published'
 ),
 (
-    'p3333333-3333-3333-3333-333333333333',
+    'a3333333-3333-3333-3333-333333333333',
     '3-Phase Squirrel Cage Induction Motor Test Bench',
     '3-phase-squirrel-cage-induction-motor-test-bench',
     'c2222222-2222-2222-2222-222222222222',
@@ -380,7 +380,7 @@ INSERT INTO public.products (
     'published'
 ),
 (
-    'p4444444-4444-4444-4444-444444444444',
+    'a4444444-4444-4444-4444-444444444444',
     'Single Phase & Three Phase Transformer Lab Setup',
     'single-three-phase-transformer-lab-setup',
     'c2222222-2222-2222-2222-222222222222',
@@ -394,7 +394,7 @@ INSERT INTO public.products (
     'published'
 ),
 (
-    'p5555555-5555-5555-5555-555555555555',
+    'a5555555-5555-5555-5555-555555555555',
     'Heavy-Duty Industrial Bench Vice (150mm / 6-Inch)',
     'heavy-duty-industrial-bench-vice-150mm',
     'c3333333-3333-3333-3333-333333333333',
@@ -408,7 +408,7 @@ INSERT INTO public.products (
     'published'
 ),
 (
-    'p6666666-6666-6666-6666-666666666666',
+    'a6666666-6666-6666-6666-666666666666',
     'Motorized Heavy Pillar Drilling Machine (20mm)',
     'motorized-heavy-pillar-drilling-machine-20mm',
     'c3333333-3333-3333-3333-333333333333',
@@ -458,11 +458,11 @@ ON CONFLICT DO NOTHING;
 
 -- ============================================================
 -- AUTHORIZED SS TECHNOLOGY ADMINISTRATOR PROFILE
--- (Admin: pv108202@gmail.com | UUID: 0179c4a2-0cdb-4c0f-b983-0cba89bf931e)
+-- (Admin: pv108202@gmail.com | UUID: 643c373b-6532-4105-a231-acd22653307f)
 -- ============================================================
 INSERT INTO public.profiles (id, email, role)
 VALUES (
-    '0179c4a2-0cdb-4c0f-b983-0cba89bf931e',
+    '643c373b-6532-4105-a231-acd22653307f',
     'pv108202@gmail.com',
     'admin'
 )

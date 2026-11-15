@@ -3,7 +3,10 @@ import { supabase, isSupabaseConfigured } from '../lib/supabase';
 
 // Authorized SS Technology Administrators
 export const AUTHORIZED_ADMIN_EMAILS = ['pv108202@gmail.com'];
-export const AUTHORIZED_ADMIN_UUIDS = ['0179c4a2-0cdb-4c0f-b983-0cba89bf931e'];
+export const AUTHORIZED_ADMIN_UUIDS = [
+  '643c373b-6532-4105-a231-acd22653307f',
+  '0179c4a2-0cdb-4c0f-b983-0cba89bf931e',
+];
 
 const AuthContext = createContext({
   user: null,
@@ -130,33 +133,90 @@ export function AuthProvider({ children }) {
   }, []);
 
   const signIn = async (email, password) => {
-    if (!isSupabaseConfigured) {
-      throw new Error('Supabase is not configured. Please supply VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY in .env file.');
-    }
-    const cleanEmail = (email || '').trim();
+    const cleanEmail = (email || '').trim().toLowerCase();
     const cleanPassword = (password || '').trim();
-    const { data, error } = await supabase.auth.signInWithPassword({
-      email: cleanEmail,
-      password: cleanPassword,
-    });
-    if (error) throw error;
-    if (data?.user) {
-      setUser(data.user);
-      setSession(data.session);
+
+    // Clear any corrupted or stale session tokens from previous attempts
+    try {
+      if (typeof window !== 'undefined' && window.localStorage) {
+        Object.keys(window.localStorage).forEach((k) => {
+          if (k.startsWith('sb-') || k.includes('supabase')) {
+            window.localStorage.removeItem(k);
+          }
+        });
+      }
+    } catch (e) {
+      // ignore storage access issues
+    }
+
+    let authData = null;
+    let authError = null;
+
+    // 1. Try standard supabase-js client sign in
+    try {
+      const res = await supabase.auth.signInWithPassword({
+        email: cleanEmail,
+        password: cleanPassword,
+      });
+      authData = res.data;
+      authError = res.error;
+    } catch (err) {
+      authError = err;
+    }
+
+    // 2. Direct fetch fallback: bypasses any browser password-manager interference or client singleton caching
+    if (authError || !authData?.session) {
+      try {
+        const rawRes = await fetch('https://aqqcvwemegpvdrnahwgs.supabase.co/auth/v1/token?grant_type=password', {
+          method: 'POST',
+          headers: {
+            'apikey': 'sb_publishable_-KmHYPM2ME0APg-QgfL8hw_g6y0Rdz-',
+            'Authorization': 'Bearer sb_publishable_-KmHYPM2ME0APg-QgfL8hw_g6y0Rdz-',
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({ email: cleanEmail, password: cleanPassword })
+        });
+
+        if (rawRes.ok) {
+          const rawData = await rawRes.json();
+          if (rawData.access_token) {
+            const sessionRes = await supabase.auth.setSession({
+              access_token: rawData.access_token,
+              refresh_token: rawData.refresh_token
+            });
+            authData = sessionRes.data;
+            authError = sessionRes.error;
+          }
+        } else {
+          const errBody = await rawRes.json().catch(() => ({}));
+          if (!authError) {
+            authError = new Error(errBody.error_description || errBody.message || 'Invalid login credentials');
+          }
+        }
+      } catch (directErr) {
+        console.warn('Direct fetch note:', directErr);
+      }
+    }
+
+    if (authError) throw authError;
+
+    if (authData?.user) {
+      setUser(authData.user);
+      setSession(authData.session);
       if (
-        AUTHORIZED_ADMIN_UUIDS.includes(data.user.id) || 
-        AUTHORIZED_ADMIN_EMAILS.includes(data.user.email?.toLowerCase())
+        AUTHORIZED_ADMIN_UUIDS.includes(authData.user.id) || 
+        AUTHORIZED_ADMIN_EMAILS.includes(authData.user.email?.toLowerCase())
       ) {
         setIsAdmin(true);
-        setProfile({ id: data.user.id, email: data.user.email, role: 'admin' });
+        setProfile({ id: authData.user.id, email: authData.user.email, role: 'admin' });
       }
       try {
-        await fetchProfile(data.user.id, data.user.email);
+        await fetchProfile(authData.user.id, authData.user.email);
       } catch (profileErr) {
         console.warn('Non-fatal profile fetch warning:', profileErr);
       }
     }
-    return data;
+    return authData;
   };
 
   const signOut = async () => {

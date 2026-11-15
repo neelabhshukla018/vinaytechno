@@ -11,7 +11,7 @@ export default function AdminLoginPage() {
   const navigate = useNavigate();
   const location = useLocation();
 
-  const [email, setEmail] = useState('pv108202@gmail.com');
+  const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -28,25 +28,24 @@ export default function AdminLoginPage() {
     e.preventDefault();
     setErrorMsg('');
 
-    if (!isSupabaseConfigured) {
-      setErrorMsg('Supabase credentials (VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY) are not configured. Please supply them in your .env file.');
-      toast.error('Supabase is not configured yet.');
-      return;
-    }
+    const cleanEmail = (email || '').trim();
+    const cleanPassword = (password || '').trim();
 
-    if (!email || !password) {
+    if (!cleanEmail || !cleanPassword) {
       setErrorMsg('Please enter both your admin email and password.');
       return;
     }
 
     try {
       setLoading(true);
-      await signIn(email, password);
-      toast.success('Signed in successfully!');
+      await signIn(cleanEmail, cleanPassword);
+      toast.success('Signed in successfully! Welcome to Admin CMS.');
       navigate('/admin/dashboard', { replace: true });
     } catch (err) {
-      setErrorMsg(err.message || 'Invalid login credentials. Please check your email and password.');
-      toast.error('Authentication failed.');
+      console.error('Sign-in error:', err);
+      const msg = err.message || 'Invalid login credentials. Please verify your email and password.';
+      setErrorMsg(msg);
+      toast.error('Authentication failed: ' + msg);
     } finally {
       setLoading(false);
     }
@@ -105,13 +104,13 @@ export default function AdminLoginPage() {
           {errorMsg && (
             <div className="mb-6 p-4 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-xs flex items-start gap-2.5">
               <AlertCircle className="w-4 h-4 text-rose-600 flex-shrink-0 mt-0.5" />
-              <span>{errorMsg}</span>
+              <span className="font-semibold">{errorMsg}</span>
             </div>
           )}
 
           <form onSubmit={handleSubmit} className="space-y-5">
             <div>
-              <label className="block text-xs font-semibold text-brand-navy mb-1">
+              <label className="block text-xs font-semibold text-brand-navy mb-1.5">
                 Admin Email
               </label>
               <div className="relative">
@@ -121,38 +120,31 @@ export default function AdminLoginPage() {
                   required
                   placeholder="admin@sstechlab.com"
                   value={email}
-                  onChange={(e) => setEmail(e.target.value)}
+                  onChange={(e) => {
+                    setEmail(e.target.value);
+                    if (errorMsg) setErrorMsg('');
+                  }}
                   className="w-full pl-10 pr-3.5 py-2.5 text-sm rounded-xl border border-brand-border focus:outline-none focus:border-brand-blue focus:ring-1 focus:ring-brand-blue"
                 />
               </div>
             </div>
 
             <div>
-              <div className="flex items-center justify-between mb-1">
-                <label className="block text-xs font-semibold text-brand-navy">
-                  Password
-                </label>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setEmail('pv108202@gmail.com');
-                    setPassword('T9#vL2@qX7!mR4$k');
-                    toast.info('Credentials populated');
-                  }}
-                  className="text-[11px] text-brand-blue font-semibold hover:underline"
-                >
-                  Auto-fill Admin Credentials
-                </button>
-              </div>
+              <label className="block text-xs font-semibold text-brand-navy mb-1.5">
+                Password
+              </label>
               <div className="relative">
                 <Lock className="w-4 h-4 text-slate-400 absolute left-3.5 top-3.5" />
                 <input
                   type={showPassword ? 'text' : 'password'}
                   required
-                  placeholder="Enter password"
+                  placeholder="Enter your password"
                   value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  className="w-full pl-10 pr-10 py-2.5 text-sm rounded-xl border border-brand-border focus:outline-none focus:border-brand-blue focus:ring-1 focus:ring-brand-blue font-mono"
+                  onChange={(e) => {
+                    setPassword(e.target.value);
+                    if (errorMsg) setErrorMsg('');
+                  }}
+                  className="w-full pl-10 pr-10 py-2.5 text-sm rounded-xl border border-brand-border focus:outline-none focus:border-brand-blue focus:ring-1 focus:ring-brand-blue"
                 />
                 <button
                   type="button"
@@ -171,7 +163,10 @@ export default function AdminLoginPage() {
               className="w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-brand-navy text-white text-sm font-semibold hover:bg-brand-blue shadow-subtle transition-all disabled:opacity-70 active:scale-[0.98]"
             >
               {loading ? (
-                <span>Authenticating with Supabase...</span>
+                <div className="flex items-center gap-2">
+                  <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
+                  <span>Verifying credentials...</span>
+                </div>
               ) : (
                 <>
                   <span>Sign In to Admin CMS</span>
