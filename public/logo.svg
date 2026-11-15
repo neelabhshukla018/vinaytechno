@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 64" fill="none">
+  <defs>
+    <linearGradient id="logoSsGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2563EB" />
+      <stop offset="100%" stop-color="#142B45" />
+    </linearGradient>
+    <linearGradient id="logoCircuitGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38BDF8" />
+      <stop offset="100%" stop-color="#2563EB" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Emblem Icon -->
+  <g transform="translate(4, 4)">
+    <rect width="56" height="56" rx="12" fill="#142B45" />
+    <rect x="1.5" y="1.5" width="53" height="53" rx="10.5" stroke="#2563EB" stroke-opacity="0.4" stroke-width="1.5" />
+    
+    <!-- Circuit accents -->
+    <circle cx="12" cy="15" r="2" fill="#38BDF8" />
+    <path d="M12 15 L20 15" stroke="#38BDF8" stroke-width="1.2" stroke-linecap="round" stroke-dasharray="2 2" />
+    <circle cx="44" cy="41" r="2" fill="#38BDF8" />
+    <path d="M36 41 L44 41" stroke="#38BDF8" stroke-width="1.2" stroke-linecap="round" stroke-dasharray="2 2" />
+    
+    <!-- First S -->
+    <path d="M26 15 C19 15, 15 19, 15 23 C15 29, 24 30, 24 35 C24 39, 19 41, 15 40" 
+          stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+    <!-- Second S -->
+    <path d="M41 17 C37 16, 32 18, 32 22 C32 27, 41 28, 41 33 C41 38, 37 41, 30 41" 
+          stroke="url(#logoCircuitGrad)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="28" cy="28" r="1.8" fill="#FFFFFF" />
+  </g>
+  
+  <!-- Typography -->
+  <text x="74" y="32" font-family="'Manrope', sans-serif" font-size="22" font-weight="800" fill="#142B45" letter-spacing="0.04em">
+    SS <tspan fill="#2563EB">TECHNOLOGY</tspan>
+  </text>
+  <text x="74" y="47" font-family="'Inter', sans-serif" font-size="9.5" font-weight="600" fill="#667085" letter-spacing="0.12em">
+    PRECISION LAB &amp; INDUSTRIAL SYSTEMS
+  </text>
+</svg>

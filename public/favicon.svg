@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="ssGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2563EB" />
+      <stop offset="100%" stop-color="#142B45" />
+    </linearGradient>
+    <linearGradient id="circuitGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38BDF8" />
+      <stop offset="100%" stop-color="#2563EB" />
+    </linearGradient>
+  </defs>
+  <!-- Industrial Octagon Badge -->
+  <rect width="64" height="64" rx="14" fill="#142B45" />
+  <rect x="2" y="2" width="60" height="60" rx="12" stroke="#2563EB" stroke-opacity="0.3" stroke-width="2" />
+  
+  <!-- Circuit Nodes & Traces -->
+  <circle cx="14" cy="18" r="2.5" fill="#38BDF8" />
+  <path d="M14 18 L24 18" stroke="#38BDF8" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="2 2" />
+  <circle cx="50" cy="46" r="2.5" fill="#38BDF8" />
+  <path d="M40 46 L50 46" stroke="#38BDF8" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="2 2" />
+  
+  <!-- Interlocking S monogram with precision electrical path -->
+  <!-- First S -->
+  <path d="M30 18 C22 18, 17 22, 17 27 C17 33, 27 34, 27 39 C27 43, 22 45, 17 44" 
+        stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
+  <!-- Second S interlocking/offset with electric blue accent -->
+  <path d="M47 20 C42 19, 37 21, 37 25 C37 30, 47 31, 47 37 C47 42, 42 46, 34 46" 
+        stroke="url(#circuitGrad)" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
+        
+  <!-- Center tech nexus dot -->
+  <circle cx="32" cy="32" r="2" fill="#FFFFFF" />
+</svg>

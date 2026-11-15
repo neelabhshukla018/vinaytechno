@@ -1,0 +1,133 @@
+import React from 'react';
+import { Link } from 'react-router-dom';
+import { ArrowRight, Zap, Cpu, Wrench } from 'lucide-react';
+import { useData } from '../../context/DataContext';
+
+export default function CategoryCards() {
+  const { categories } = useData();
+
+  const categoryVisuals = {
+    'electrician-lab-equipment': {
+      icon: Zap,
+      badge: "Vocational & Trade Labs",
+      items: ["Wiring Boards", "Training Kits", "True-RMS Multimeters", "Safety Panels"]
+    },
+    'electrical-lab-equipment': {
+      icon: Cpu,
+      badge: "Heavy Machines & Testing",
+      items: ["Induction Motors", "Multi-tap Transformers", "Relay Trainers", "Dynamometers"]
+    },
+    'fitter-workshop-equipment': {
+      icon: Wrench,
+      badge: "Machining & Mechanical Tools",
+      items: ["Bench Vices", "Pillar Drills", "Micrometers", "Workshop Hacksaws"]
+    }
+  };
+
+  return (
+    <section className="py-20 bg-brand-bg border-b border-brand-border">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        {/* Section Header */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+          <div>
+            <span className="text-xs font-bold uppercase tracking-widest text-brand-blue mb-2 block">
+              Core Equipment Domains
+            </span>
+            <h2 className="text-3xl sm:text-4xl font-extrabold text-brand-navy tracking-tight">
+              Specialized Laboratory &amp; Workshop Categories
+            </h2>
+          </div>
+          <Link
+            to="/products"
+            className="inline-flex items-center gap-2 text-sm font-semibold text-brand-navy hover:text-brand-blue transition-colors group"
+          >
+            <span>View Full Product Catalogue</span>
+            <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+          </Link>
+        </div>
+
+        {/* 3 Premium Category Cards */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          {categories.slice(0, 3).map((cat) => {
+            const visual = categoryVisuals[cat.slug] || {
+              icon: Zap,
+              badge: "Equipment Solutions",
+              items: ["Industrial Grade", "Customizable Specs", "Certified Standard"]
+            };
+            const Icon = visual.icon;
+
+            return (
+              <div
+                key={cat.id}
+                className="bg-white rounded-2xl border border-brand-border overflow-hidden shadow-card hover:shadow-card-hover transition-all duration-300 flex flex-col group"
+              >
+                {/* Image Container with 16:10 aspect ratio */}
+                <div className="relative h-56 overflow-hidden bg-slate-900">
+                  <img
+                    src={cat.image_url}
+                    alt={cat.name}
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 brightness-[0.95]"
+                    loading="lazy"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
+                  
+                  {/* Top Badge */}
+                  <div className="absolute top-4 left-4">
+                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/90 backdrop-blur-md text-brand-navy text-xs font-bold shadow-subtle">
+                      <Icon className="w-3.5 h-3.5 text-brand-blue" />
+                      {visual.badge}
+                    </span>
+                  </div>
+
+                  {/* Title on Image */}
+                  <div className="absolute bottom-4 left-4 right-4">
+                    <h3 className="text-xl font-extrabold text-white leading-snug drop-shadow-sm">
+                      {cat.name}
+                    </h3>
+                  </div>
+                </div>
+
+                {/* Card Body */}
+                <div className="p-6 flex-1 flex flex-col justify-between space-y-5">
+                  <p className="text-sm text-brand-muted leading-relaxed">
+                    {cat.description}
+                  </p>
+
+                  {/* Key items preview tags */}
+                  <div className="space-y-2">
+                    <div className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
+                      Standard Inclusions
+                    </div>
+                    <div className="flex flex-wrap gap-1.5">
+                      {visual.items.map((item, idx) => (
+                        <span
+                          key={idx}
+                          className="px-2.5 py-1 rounded-md bg-brand-bg text-slate-700 text-xs font-medium border border-brand-border/80"
+                        >
+                          {item}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Button */}
+                  <div className="pt-2 border-t border-brand-border/60">
+                    <Link
+                      to={`/products?category=${cat.slug}`}
+                      className="w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-brand-navy text-white text-sm font-semibold hover:bg-brand-blue transition-colors shadow-subtle group-hover:shadow"
+                    >
+                      <span>Explore {cat.name.split(' ')[0]} Products</span>
+                      <ArrowRight className="w-4 h-4" />
+                    </Link>
+                  </div>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+
+      </div>
+    </section>
+  );
+}
