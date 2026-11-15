@@ -15,10 +15,14 @@ export default function CompanyIntro() {
           <div className="lg:col-span-5 relative">
             <div className="relative rounded-2xl overflow-hidden shadow-card border border-brand-border bg-white p-3">
               <img
-                src="https://images.unsplash.com/photo-1581092335397-9583fe92d232?auto=format&fit=crop&w=800&q=80"
+                src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=800&q=80"
                 alt="SS Technology Laboratory Testing"
                 className="w-full h-80 sm:h-96 object-cover rounded-xl"
                 loading="lazy"
+                onError={(e) => {
+                  e.currentTarget.onerror = null;
+                  e.currentTarget.src = "https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=800&q=80";
+                }}
               />
               <div className="absolute top-7 left-7 bg-white/95 backdrop-blur-sm rounded-xl py-2.5 px-4 shadow-subtle border border-brand-border flex items-center gap-2">
                 <Building2 className="w-4 h-4 text-brand-blue" />

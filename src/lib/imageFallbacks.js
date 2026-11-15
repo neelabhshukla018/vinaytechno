@@ -6,9 +6,9 @@ export const DEFAULT_CATEGORY_IMAGES = {
   "electrician-lab-equipment": 
     "https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=1200&q=80",
   "electrical-lab-equipment": 
-    "https://images.unsplash.com/photo-1581092335397-9583fe92d232?auto=format&fit=crop&w=1200&q=80",
+    "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=1200&q=80",
   "fitter-workshop-equipment": 
-    "https://images.unsplash.com/photo-1504917599217-d4dc5ebe6122?auto=format&fit=crop&w=1200&q=80"
+    "https://images.unsplash.com/photo-1581092446327-9b52bd1570c2?auto=format&fit=crop&w=1200&q=80"
 };
 
 export const DEFAULT_OWNER_IMAGE = 

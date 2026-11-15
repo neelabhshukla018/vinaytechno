@@ -45,7 +45,7 @@ export default function Footer() {
               {companyProfile?.description ||
                 "Precision engineering solutions, electrical laboratory trainers, and workshop equipment built for excellence in technical institutions and industrial facilities across India."}
             </p>
-            
+
             <div className="pt-2 flex items-center gap-3 text-xs text-slate-400">
               <span className="inline-block px-2.5 py-1 rounded bg-slate-800 text-slate-300 border border-slate-700 font-mono">
                 GeM Verified
@@ -139,19 +139,19 @@ export default function Footer() {
 
         {/* Bottom Bar */}
         <div className="mt-12 pt-8 border-t border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
-       
-<div>
-  &copy; {currentYear} SS Technology. All rights reserved.{" "}
-  Designed & Developed by{" "}
-  <a
-    href="https://neel-xdev-ipu2.vercel.app/"
-    target="_blank"
-    rel="noopener noreferrer"
-    className="font-semibold text-blue-600 transition-colors"
-  >
-    Neelabh Shukla
-  </a>
-</div>
+
+          <div>
+            &copy; {currentYear} SS Technology. All rights reserved.{" "}
+            Designed & Developed by{" "}
+            <a
+              href="https://neel-xdev-ipu2.vercel.app/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-blue-600 transition-colors"
+            >
+              Neelabh Shukla
+            </a>
+          </div>
 
           <div className="flex items-center gap-6">
             <Link to="/about" className="hover:text-slate-400 transition-colors">Privacy &amp; Terms</Link>

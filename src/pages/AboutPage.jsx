@@ -171,10 +171,11 @@ export default function AboutPage() {
             <div className="bg-white rounded-2xl border border-brand-border shadow-subtle hover:shadow-card transition-all overflow-hidden flex flex-col group">
               <div className="h-44 bg-slate-900 overflow-hidden relative">
                 <img
-                  src="https://images.unsplash.com/photo-1581092335397-9583fe92d232?auto=format&fit=crop&w=600&q=80"
+                  src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=600&q=80"
                   alt="On-Site Commissioning & Manuals"
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                   loading="lazy"
+                  onError={(e) => handleImageError(e, DEFAULT_PRODUCT_IMAGE)}
                 />
                 <div className="absolute top-3 left-3 w-10 h-10 rounded-xl bg-white/90 backdrop-blur-sm text-brand-blue flex items-center justify-center shadow">
                   <Headphones className="w-5 h-5" />

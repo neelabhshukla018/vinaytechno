@@ -329,8 +329,8 @@ INSERT INTO public.company_profile (
 -- Initial Categories
 INSERT INTO public.categories (id, name, slug, description, image_url) VALUES
 ('c1111111-1111-1111-1111-111111111111', 'Electrician Lab Equipment', 'electrician-lab-equipment', 'Comprehensive electrical trade kits, domestic & industrial wiring boards, calibration meters, and safety apparatus for electrician trade training.', 'https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=1200&q=80'),
-('c2222222-2222-2222-2222-222222222222', 'Electrical Lab Equipment', 'electrical-lab-equipment', 'Heavy-duty industrial motors, multi-tap transformers, relay protection trainers, AC/DC drives, and precision power measurement setups.', 'https://images.unsplash.com/photo-1581092335397-9583fe92d232?auto=format&fit=crop&w=1200&q=80'),
-('c3333333-3333-3333-3333-333333333333', 'Fitter Workshop Equipment', 'fitter-workshop-equipment', 'Heavy-duty bench vices, motorized pillar drill presses, hacksaw frames, micrometer calipers, and complete mechanical workshop toolsets.', 'https://images.unsplash.com/photo-1504917599217-d4dc5ebe6122?auto=format&fit=crop&w=1200&q=80')
+('c2222222-2222-2222-2222-222222222222', 'Electrical Lab Equipment', 'electrical-lab-equipment', 'Heavy-duty industrial motors, multi-tap transformers, relay protection trainers, AC/DC drives, and precision power measurement setups.', 'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=1200&q=80'),
+('c3333333-3333-3333-3333-333333333333', 'Fitter Workshop Equipment', 'fitter-workshop-equipment', 'Heavy-duty bench vices, motorized pillar drill presses, hacksaw frames, micrometer calipers, and complete mechanical workshop toolsets.', 'https://images.unsplash.com/photo-1581092446327-9b52bd1570c2?auto=format&fit=crop&w=1200&q=80')
 ON CONFLICT (slug) DO NOTHING;
 
 -- Initial Products
@@ -361,7 +361,7 @@ INSERT INTO public.products (
     'Industrial grade handheld True-RMS multimeters with 6000-count backlit display, frequency measurement, capacitance, temperature probe, and non-contact voltage detection (NCV). Essential test instrument for technical training labs and industrial field testing.',
     '[{"label": "DC Voltage Range", "value": "600mV to 1000V ±(0.5%+3)"}, {"label": "AC Voltage Range", "value": "600mV to 750V True RMS ±(0.8%+3)"}, {"label": "Current Range", "value": "600uA to 10A (clamp up to 600A AC)"}, {"label": "Safety Category", "value": "CAT III 1000V / CAT IV 600V"}]'::jsonb,
     '["True-RMS accurate measurement for distorted waveforms", "Auto-ranging with fast response bargraph", "Built-in double insulation and ceramic fuse protection", "Supplied with test leads, thermocouple, and calibration report"]'::jsonb,
-    'https://images.unsplash.com/photo-1581092335397-9583fe92d232?auto=format&fit=crop&w=1200&q=80',
+    'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=1200&q=80',
     true,
     'published'
 ),
@@ -403,7 +403,7 @@ INSERT INTO public.products (
     'Built for rigorous engineering training workshops, manufacturing lines, and fitting operations. Cast from close-grained SG iron / forged alloy steel with precision CNC machined guide surfaces for flawless clamping accuracy.',
     '[{"label": "Jaw Width", "value": "150 mm (6 Inches)"}, {"label": "Jaw Opening", "value": "180 mm"}, {"label": "Body Material", "value": "Spheroidal Graphite (SG) Ductile Iron (min 60,000 PSI)"}, {"label": "Lead Screw", "value": "Acme thread rolled carbon steel screw with cast iron nut"}]'::jsonb,
     '["Hardened & tempered serrated steel jaws for non-slip grip", "Heavy anvil surface for light hammering and forming", "Smooth glide frictionless screw movement", "Meets IS:2586 specifications"]'::jsonb,
-    'https://images.unsplash.com/photo-1504917599217-d4dc5ebe6122?auto=format&fit=crop&w=1200&q=80',
+    'https://images.unsplash.com/photo-1581092446327-9b52bd1570c2?auto=format&fit=crop&w=1200&q=80',
     true,
     'published'
 ),

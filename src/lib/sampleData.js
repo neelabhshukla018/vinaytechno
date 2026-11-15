@@ -34,7 +34,7 @@ export const INITIAL_CATEGORIES = [
     name: "Electrical Lab Equipment",
     slug: "electrical-lab-equipment",
     description: "Heavy-duty industrial motors, multi-tap transformers, relay protection trainers, AC/DC drives, and precision power measurement setups.",
-    image_url: "https://images.unsplash.com/photo-1581092335397-9583fe92d232?auto=format&fit=crop&w=1200&q=80",
+    image_url: "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=1200&q=80",
     subcategories: ["Industrial Electrical Machines", "Transformers", "Motors", "Relay Trainers", "Measuring Instruments", "Testing Setups"]
   },
   {
@@ -42,7 +42,7 @@ export const INITIAL_CATEGORIES = [
     name: "Fitter Workshop Equipment",
     slug: "fitter-workshop-equipment",
     description: "Heavy-duty bench vices, motorized pillar drill presses, hacksaw frames, micrometer calipers, and complete mechanical workshop toolsets.",
-    image_url: "https://images.unsplash.com/photo-1504917599217-d4dc5ebe6122?auto=format&fit=crop&w=1200&q=80",
+    image_url: "https://images.unsplash.com/photo-1581092446327-9b52bd1570c2?auto=format&fit=crop&w=1200&q=80",
     subcategories: ["Bench Vice", "Hacksaw Frames", "Drills", "Measuring Tools", "Engineering Workshop Tools", "Training Kits"]
   }
 ];
@@ -72,7 +72,7 @@ export const INITIAL_PRODUCTS = [
     main_image: "https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=1200&q=80",
     images: [
       "https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1581092335397-9583fe92d232?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=1200&q=80",
       "https://images.unsplash.com/photo-1581092162384-8987c1d64718?auto=format&fit=crop&w=1200&q=80"
     ],
     is_featured: true,
@@ -100,10 +100,10 @@ export const INITIAL_PRODUCTS = [
       "Built-in double insulation, drop-tested body, and ceramic fuse protection",
       "Supplied with test leads, temperature thermocouple, and calibration report"
     ],
-    main_image: "https://images.unsplash.com/photo-1581092335397-9583fe92d232?auto=format&fit=crop&w=1200&q=80",
+    main_image: "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=1200&q=80",
     images: [
-      "https://images.unsplash.com/photo-1581092335397-9583fe92d232?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1581092795360-fd1ca04f0952?auto=format&fit=crop&w=1200&q=80",
       "https://images.unsplash.com/photo-1581092580497-e0d23cbdf1dc?auto=format&fit=crop&w=1200&q=80"
     ],
     is_featured: true,
@@ -135,7 +135,7 @@ export const INITIAL_PRODUCTS = [
     images: [
       "https://images.unsplash.com/photo-1581092580497-e0d23cbdf1dc?auto=format&fit=crop&w=1200&q=80",
       "https://images.unsplash.com/photo-1581092162384-8987c1d64718?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1581092335397-9583fe92d232?auto=format&fit=crop&w=1200&q=80"
+      "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=1200&q=80"
     ],
     is_featured: true,
     status: "published",
@@ -193,9 +193,9 @@ export const INITIAL_PRODUCTS = [
       "Smooth glide frictionless screw movement with twin clamping handles",
       "Meets IS:2586 specifications for industrial workshop vices"
     ],
-    main_image: "https://images.unsplash.com/photo-1504917599217-d4dc5ebe6122?auto=format&fit=crop&w=1200&q=80",
+    main_image: "https://images.unsplash.com/photo-1581092446327-9b52bd1570c2?auto=format&fit=crop&w=1200&q=80",
     images: [
-      "https://images.unsplash.com/photo-1504917599217-d4dc5ebe6122?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1581092446327-9b52bd1570c2?auto=format&fit=crop&w=1200&q=80",
       "https://images.unsplash.com/photo-1581092580497-e0d23cbdf1dc?auto=format&fit=crop&w=1200&q=80",
       "https://images.unsplash.com/photo-1581092162384-8987c1d64718?auto=format&fit=crop&w=1200&q=80"
     ],
@@ -224,11 +224,11 @@ export const INITIAL_PRODUCTS = [
       "Working table rotates 360 degrees and tilts ±45 degrees for bevel drilling",
       "Supplied with drill chuck, arbor, drift key, and transparent safety guard"
     ],
-    main_image: "https://images.unsplash.com/photo-1504917599217-d4dc5ebe6122?auto=format&fit=crop&w=1200&q=80",
+    main_image: "https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1200&q=80",
     images: [
-      "https://images.unsplash.com/photo-1504917599217-d4dc5ebe6122?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1581092580497-e0d23cbdf1dc?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=1200&q=80"
+      "https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1581092446327-9b52bd1570c2?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1581092580497-e0d23cbdf1dc?auto=format&fit=crop&w=1200&q=80"
     ],
     is_featured: true,
     status: "published",
