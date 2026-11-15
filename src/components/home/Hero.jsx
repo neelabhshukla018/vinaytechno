@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { ArrowRight, ShieldCheck, CheckCircle2, ChevronRight, Award, Zap, Factory } from 'lucide-react';
+import TextBlurFade from '../ui/TextBlurFade';
 
 export default function Hero() {
   return (
@@ -26,12 +27,19 @@ export default function Hero() {
             {/* Pill Tag */}
 
 
-            {/* Main Headline */}
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-brand-navy leading-[1.12]">
-              Precision Engineering.{' '}
-              <span className="text-brand-blue block sm:inline">Quality Equipment.</span>{' '}
-              <span className="text-slate-800">Trusted Solutions.</span>
-            </h1>
+            {/* Main Headline with Aceternity UI Blur Fade In Text Animation */}
+            <TextBlurFade
+              as="h1"
+              className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-brand-navy leading-[1.12]"
+              segments={[
+                { text: "Precision Engineering.", className: "text-brand-navy" },
+                { text: "Quality Equipment.", className: "text-brand-blue", wrapperClassName: "block sm:inline" },
+                { text: "Trusted Solutions.", className: "text-slate-800" },
+              ]}
+              delay={0.15}
+              staggerDelay={0.08}
+              duration={0.45}
+            />
 
             {/* Supporting Text */}
             <p className="text-lg sm:text-xl text-brand-muted font-normal leading-relaxed max-w-2xl">
