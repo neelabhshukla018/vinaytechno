@@ -77,7 +77,7 @@ export default function AdminLayout() {
       >
         <div>
           {/* Sidebar Header */}
-          <div className="h-20 flex items-center justify-between px-4 sm:px-5 border-b border-brand-border bg-gradient-to-b from-white to-brand-bg/30">
+          <div className="h-16 sm:h-20 flex items-center justify-between px-4 sm:px-5 border-b border-brand-border bg-gradient-to-b from-white to-brand-bg/30">
             <Logo size="sm" />
             <button
               onClick={() => setSidebarOpen(false)}
@@ -174,7 +174,7 @@ export default function AdminLayout() {
       <div className="flex-1 flex flex-col min-w-0">
         
         {/* Top Navbar */}
-        <header className="h-20 bg-white/95 backdrop-blur-md border-b border-brand-border px-4 sm:px-8 flex items-center justify-between sticky top-0 z-30 shadow-[0_1px_2px_rgba(41,39,37,0.02),inset_0_1px_0_rgba(255,255,255,0.95)]">
+        <header className="h-16 sm:h-20 bg-white/95 backdrop-blur-md border-b border-brand-border px-3.5 sm:px-8 flex items-center justify-between sticky top-0 z-30 shadow-[0_1px_2px_rgba(41,39,37,0.02),inset_0_1px_0_rgba(255,255,255,0.95)]">
           <div className="flex items-center gap-4">
             <button
               onClick={() => setSidebarOpen(true)}
@@ -218,7 +218,7 @@ export default function AdminLayout() {
         </header>
 
         {/* Page Body */}
-        <main className="flex-1 p-4 sm:p-8 max-w-7xl w-full mx-auto">
+        <main className="flex-1 p-3.5 sm:p-6 lg:p-8 max-w-7xl w-full mx-auto">
           <Outlet />
         </main>
       </div>

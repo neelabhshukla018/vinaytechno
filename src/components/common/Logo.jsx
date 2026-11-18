@@ -20,12 +20,12 @@ export default function Logo({ className = "", isDark = false, iconOnly = false,
       subtitle: "text-[10px] sm:text-[11px] mt-0.5",
     },
     lg: {
-      icon: "w-13 h-13 sm:w-14 sm:h-14",
+      icon: "w-12 h-12 sm:w-14 sm:h-14",
       badgePadding: "p-1 sm:p-1.5",
       badgeRadius: "rounded-2xl",
-      gap: "gap-3.5 sm:gap-4",
-      title: "text-xl sm:text-2xl",
-      subtitle: "text-xs mt-1",
+      gap: "gap-3 sm:gap-4",
+      title: "text-lg sm:text-2xl",
+      subtitle: "text-[11px] sm:text-xs mt-0.5 sm:mt-1",
     },
   };
 
